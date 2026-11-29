@@ -2,15 +2,19 @@ using UnityEngine;
 
 public class GameHandler : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public static GameHandler Instance;
+    private void Awake()
     {
-        
-    }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+        //don't delete this script!
+        if (Instance == null)
+        {
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else
+        {
+            Destroy(gameObject); // Prevents duplicates 
+        }
     }
 }

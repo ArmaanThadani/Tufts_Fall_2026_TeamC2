@@ -8,7 +8,6 @@ public class ControllerLobbyManager : MonoBehaviour
 {
     [Header("Lobby UI")]
     [SerializeField] private TMP_Text[] playerLabels;
-    [SerializeField] private Button startButton;
 
     private void Awake()
     {
@@ -67,16 +66,5 @@ public class ControllerLobbyManager : MonoBehaviour
                     " - Press any button to join";
             }
         }
-
-        startButton.interactable =
-            GameSession.JoinedControllerSlots.Count > 0;
-    }
-
-    public void StartMatch()
-    {
-        if (GameSession.JoinedControllerSlots.Count == 0)
-            return;
-
-        SceneManager.LoadScene("GameRoom");
     }
 }

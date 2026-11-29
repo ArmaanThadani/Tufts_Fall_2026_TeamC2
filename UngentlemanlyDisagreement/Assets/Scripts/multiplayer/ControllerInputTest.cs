@@ -3,7 +3,9 @@ using UnityEngine;
 
 public class ControllerInputTest : MonoBehaviour
 {
-    private void Update()
+
+    /*
+    private void Update() //disabled update for now
     {
         string[] joysticks = Input.GetJoystickNames();
 
@@ -33,4 +35,5 @@ public class ControllerInputTest : MonoBehaviour
             Debug.Log("Default axes: " + horizontal + ", " + vertical);
         }
     }
+    */
 }

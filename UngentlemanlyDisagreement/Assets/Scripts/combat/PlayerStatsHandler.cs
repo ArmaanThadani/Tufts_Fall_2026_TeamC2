@@ -17,8 +17,6 @@ public class PlayerStatsHandler : MonoBehaviour
             playerStats.Add(new PlayerStats());
             playerStats[i].playerNumber = i + 1;
         }
-
-        DontDestroyOnLoad(gameObject); 
     }
 
     public void ApplyUpgradeToPlayer(int playerIndex, UpgradeCardStats cardData)
