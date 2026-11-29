@@ -3,6 +3,8 @@ using UnityEngine;
 public class GameHandler : MonoBehaviour
 {
     public static GameHandler Instance;
+
+    public bool devTesting = false;
     private void Awake()
     {
 

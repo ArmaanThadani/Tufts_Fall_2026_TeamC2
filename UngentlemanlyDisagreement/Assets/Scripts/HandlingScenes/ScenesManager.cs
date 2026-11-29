@@ -6,8 +6,6 @@ using UnityEngine.SceneManagement;
 
 public class ScenesManager : MonoBehaviour
 {
-    private bool devTesting = false;
-
 	public AudioSource soundFX1;
 	public AudioSource soundFX2;
 	public AudioSource soundFX3;
@@ -17,7 +15,7 @@ public class ScenesManager : MonoBehaviour
 	{
         Debug.Log("MAIN MENU START BUTTON CLICKED!");
 
-		StartCoroutine(PlaySound(soundFX1));
+		//StartCoroutine(PlaySound(soundFX1));
         
 		SceneManager.LoadScene("ControllerLobby");
 	}
@@ -26,19 +24,19 @@ public class ScenesManager : MonoBehaviour
 	{
         Debug.Log("Hit Settings Button");
 
-        StartCoroutine(PlaySound(soundFX2));
+        //StartCoroutine(PlaySound(soundFX2));
 	}
 
 	public void Credits()
 	{
         Debug.Log("Hit Settings Button");
 
-		StartCoroutine(PlaySound(soundFX3));
+		//StartCoroutine(PlaySound(soundFX3));
 	}
 
 	public void QuitGame()
 	{
-		StartCoroutine(PlaySound(soundFX4));
+		//StartCoroutine(PlaySound(soundFX4));
 
         Application.Quit();	
 	}
@@ -49,7 +47,7 @@ public class ScenesManager : MonoBehaviour
 
         SceneManager.LoadScene("ControllerLobby");
 
-        devTesting = true;
+        FindFirstObjectByType<GameHandler>().devTesting = true;
 	}
 
     public void Level1()
@@ -84,9 +82,7 @@ public class ScenesManager : MonoBehaviour
 	{
         Debug.Log("Hit StartMatch Button");
 
-        Debug.Log("DevTesting: " + devTesting);
-
-        if (devTesting == false) {
+        if (FindFirstObjectByType<GameHandler>().devTesting == false) {
 		    SceneManager.LoadScene("GameRoom");
         } else {
             SceneManager.LoadScene("DevTest");
