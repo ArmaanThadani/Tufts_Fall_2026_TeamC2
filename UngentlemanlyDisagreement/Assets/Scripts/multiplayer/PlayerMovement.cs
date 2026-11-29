@@ -59,16 +59,20 @@ public class PlayerMovement : MonoBehaviour
             "Vertical_P" + controllerSlot
         );
 
+        int buttonIndex = 16; 
         #if !(UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX || UNITY_WEBGL)
             moveInput.y = - moveInput.y;
+            buttonIndex = 0
         #endif
 
         moveInput = Vector2.ClampMagnitude(moveInput, 1f);
 
         // Xbox A button for the assigned controller.
+        
         KeyCode jumpButton = (KeyCode)(
             (int)KeyCode.Joystick1Button0
             + (controllerSlot - 1) * 20
+            + buttonIndex
         );
 
         if (Input.GetKeyDown(jumpButton))

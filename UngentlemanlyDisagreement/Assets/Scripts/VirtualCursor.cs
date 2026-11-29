@@ -30,8 +30,11 @@ public class VirtualCursor : MonoBehaviour
         float x = Input.GetAxis("Horizontal_P" + controllerSlot);
         float y = Input.GetAxis("Vertical_P" + controllerSlot);
 
+
+        int buttonIndex = 16; 
         #if !(UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX || UNITY_WEBGL)
                 y = -y;
+                buttonIndex = 0;
         #endif
 
         cursor.anchoredPosition += new Vector2(x, y)
@@ -50,10 +53,15 @@ public class VirtualCursor : MonoBehaviour
         KeyCode aButton = (KeyCode)(
             (int)KeyCode.Joystick1Button0
             + (controllerSlot - 1) * 20
+            + buttonIndex
         );
 
-        if (Input.GetKeyDown(aButton))
+        if (Input.GetKeyDown(aButton)) {
+            Debug.Log("A is clicked!\n");
+            Debug.Log("Button Index: " + buttonIndex);
+
             ClickUI();
+        }
     }
 
     void ClickUI()
