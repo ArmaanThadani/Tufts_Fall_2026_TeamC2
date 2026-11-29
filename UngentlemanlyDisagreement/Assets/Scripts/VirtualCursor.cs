@@ -30,6 +30,10 @@ public class VirtualCursor : MonoBehaviour
         float x = Input.GetAxis("Horizontal_P" + controllerSlot);
         float y = Input.GetAxis("Vertical_P" + controllerSlot);
 
+        #if !(UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX || UNITY_WEBGL)
+                y = -y;
+        #endif
+
         cursor.anchoredPosition += new Vector2(x, y)
             * cursorSpeed * Time.unscaledDeltaTime;
 
