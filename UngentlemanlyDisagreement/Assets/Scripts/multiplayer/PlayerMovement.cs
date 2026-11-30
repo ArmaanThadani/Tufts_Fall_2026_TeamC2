@@ -62,7 +62,7 @@ public class PlayerMovement : MonoBehaviour
         int buttonIndex = 16; 
         #if !(UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX || UNITY_WEBGL)
             moveInput.y = - moveInput.y;
-            buttonIndex = 0
+            buttonIndex = 0;
         #endif
 
         moveInput = Vector2.ClampMagnitude(moveInput, 1f);
