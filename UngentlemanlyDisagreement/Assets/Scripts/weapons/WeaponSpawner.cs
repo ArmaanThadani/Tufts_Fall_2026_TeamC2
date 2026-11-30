@@ -84,6 +84,9 @@ public class WeaponSpawner : MonoBehaviour
                 point.position,
                 point.rotation);
 
+			displayedWeapon.transform.localScale = new Vector3(80,80,80);
+			displayedWeapon.transform.rotation = Quaternion.Euler(-90f, 0f, 0f);
+
             // The display is decorative; pickup is range-based.
             foreach (Collider col in
                      displayedWeapon.GetComponentsInChildren<Collider>())

@@ -408,16 +408,18 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3062953755708817196}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 73e1b4831a4c5304c84ed500d58f2e93, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerGear
+  gun: {fileID: 8692156137563194666}
+  sword: {fileID: 4546459551434024312}
   playerNumber: 1
   startingSlots: 2
-  holdPoint: {fileID: 5324951090300497338}
-  attackPoint: {fileID: 5324951090300497338}
-  dropPoint: {fileID: 5324951090300497338}
+  holdPoint: {fileID: 7142716279908391545}
+  attackPoint: {fileID: 7142716279908391545}
+  dropPoint: {fileID: 7142716279908391545}
   dropLifetime: 7.5
   dropForwardForce: 2
   dropUpwardForce: 2
@@ -1549,6 +1551,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 633d4d712c57e5a40878bf87f3b6aa05, type: 3}
   m_PrefabInstance: {fileID: 3736066905390520361}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &4546459551434024312 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 633d4d712c57e5a40878bf87f3b6aa05, type: 3}
+  m_PrefabInstance: {fileID: 3736066905390520361}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8386217240204327035
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1621,6 +1628,11 @@ PrefabInstance:
 --- !u!4 &8352890161383595920 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 508f49b0076c29048a26127203321175, type: 3}
+  m_PrefabInstance: {fileID: 8386217240204327035}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &8692156137563194666 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 508f49b0076c29048a26127203321175, type: 3}
   m_PrefabInstance: {fileID: 8386217240204327035}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &9183470049790349125

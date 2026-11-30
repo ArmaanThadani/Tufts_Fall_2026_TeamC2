@@ -4,6 +4,9 @@ using UnityEngine;
 public class PlayerGear : MonoBehaviour
 {
 	private Animator anim;
+	public GameObject gun;
+	public GameObject sword;
+
     [Header("Player Settings")]
     [SerializeField] private int playerNumber = 1;
 
@@ -57,6 +60,8 @@ public class PlayerGear : MonoBehaviour
     {
         RefreshHeldModel();
 		anim = GetComponentInChildren<Animator>();
+		gun.SetActive(false);
+		sword.SetActive(false);
 
 	}
 	
