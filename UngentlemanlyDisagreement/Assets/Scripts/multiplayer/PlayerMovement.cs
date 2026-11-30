@@ -14,7 +14,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private int controllerSlot = 1;
 
     [Header("Jump Settings")]
-    public float jumpForce = 15;
+    public float jumpForce;
     [SerializeField] private float groundCheckDistance = 0.15f;
 
     private Rigidbody rb;
@@ -52,7 +52,6 @@ public class PlayerMovement : MonoBehaviour
 
 	void Start(){
 		anim = GetComponentInChildren<Animator>();
-		jumpForce = 15;
 	}
 
     private void Update()

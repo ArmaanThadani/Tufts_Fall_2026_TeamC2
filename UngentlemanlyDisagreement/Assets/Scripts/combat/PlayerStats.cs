@@ -16,7 +16,7 @@ public class PlayerStats
 
     [Header("Movement")]
     public float moveSpeed = 5f;
-    public float jumpForce = 50f;
+    public float jumpForce = 10f;
 
     [Header("Punch")]
     public float punchRange = 1.2f;

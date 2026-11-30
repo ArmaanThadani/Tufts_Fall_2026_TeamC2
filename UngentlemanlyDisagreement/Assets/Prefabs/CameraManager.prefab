@@ -28,7 +28,7 @@ Transform:
   m_GameObject: {fileID: 2294511119696866756}
   serializedVersion: 2
   m_LocalRotation: {x: 0.25881913, y: -5.985763e-15, z: 1.8925911e-15, w: 0.9659258}
-  m_LocalPosition: {x: 0, y: 0, z: -10}
+  m_LocalPosition: {x: 0, y: -40, z: -80}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -90,12 +90,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineFollow
   TrackerSettings:
-    BindingMode: 5
+    BindingMode: 4
     PositionDamping: {x: 1, y: 1, z: 1}
     AngularDampingMode: 0
     RotationDamping: {x: 1, y: 1, z: 1}
     QuaternionDamping: 1
-  FollowOffset: {x: 0, y: 0, z: -10}
+  FollowOffset: {x: 0, y: -40, z: -80}
 --- !u!114 &8842670194035320396
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -109,13 +109,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineGroupFraming
   FramingMode: 2
-  FramingSize: 0.8
-  CenterOffset: {x: 0, y: 0}
+  FramingSize: 1
+  CenterOffset: {x: 0, y: -0.2}
   Damping: 2
-  SizeAdjustment: 2
+  SizeAdjustment: 0
   LateralAdjustment: 0
-  FovRange: {x: 1, y: 100}
-  DollyRange: {x: -100, y: 100}
+  FovRange: {x: 10, y: 100}
+  DollyRange: {x: 0, y: 100}
   OrthoSizeRange: {x: 1, y: 1000}
 --- !u!1 &5953676906990266644
 GameObject:
@@ -145,8 +145,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5953676906990266644}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.25881913, y: -5.902419e-15, z: 1.581549e-15, w: 0.9659258}
-  m_LocalPosition: {x: 9.166103e-17, y: 0.0043300693, z: -0.007499695}
+  m_LocalRotation: {x: 0.25881913, y: -5.985763e-15, z: 1.8925911e-15, w: 0.9659258}
+  m_LocalPosition: {x: 5.157727e-13, y: 25.387817, z: -42.24831}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -185,7 +185,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 60.001423
+  field of view: 10
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
