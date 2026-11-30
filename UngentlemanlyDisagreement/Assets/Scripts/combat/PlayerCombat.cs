@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class PlayerCombat : MonoBehaviour
 {
+	private Animator anim;
     [Header("Controller")]
     [SerializeField] private int controllerSlot = 1;
     [SerializeField] private float triggerThreshold = 0.5f;
@@ -34,6 +35,12 @@ public class PlayerCombat : MonoBehaviour
 
         playerGear = GetComponent<PlayerGear>();
     }
+
+	void Start(){
+		anim = GetComponentInChildren<Animator>();
+
+	}
+		
 
     public void SetControllerSlot(int slot)
     {
@@ -78,6 +85,8 @@ public class PlayerCombat : MonoBehaviour
             );
             return;
         }
+
+		anim.SetTrigger("Punch");
 
         Debug.Log(name + " punched!");
 

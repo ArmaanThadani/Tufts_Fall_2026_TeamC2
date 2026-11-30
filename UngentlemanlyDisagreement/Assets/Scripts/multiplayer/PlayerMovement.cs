@@ -4,6 +4,7 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody))]
 public class PlayerMovement : MonoBehaviour
 {
+	private Animator anim;
     [Header("Player Settings")]
     [SerializeField] private int playerNumber = 1;
     public float moveSpeed;
@@ -13,7 +14,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private int controllerSlot = 1;
 
     [Header("Jump Settings")]
-    public float jumpForce;
+    public float jumpForce = 15;
     [SerializeField] private float groundCheckDistance = 0.15f;
 
     private Rigidbody rb;
@@ -48,6 +49,11 @@ public class PlayerMovement : MonoBehaviour
                        | RigidbodyConstraints.FreezeRotationZ;
 
     }
+
+	void Start(){
+		anim = GetComponentInChildren<Animator>();
+		jumpForce = 15;
+	}
 
     private void Update()
     {
@@ -90,6 +96,14 @@ public class PlayerMovement : MonoBehaviour
         );
 
         Vector3 velocity = rb.linearVelocity;
+
+		if (moveInput.x != 0 || moveInput.y != 0 ){
+			anim.SetBool("Run", true);
+		}
+		else {
+			anim.SetBool("Run", false);
+		}
+
 
         if (knockbackTimer > 0f)
         {
