@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class PlayerGear : MonoBehaviour
 {
+	private Animator anim;
     [Header("Player Settings")]
     [SerializeField] private int playerNumber = 1;
 
@@ -55,7 +56,10 @@ public class PlayerGear : MonoBehaviour
     private void Start()
     {
         RefreshHeldModel();
-    }
+		anim = GetComponentInChildren<Animator>();
+
+	}
+	
 
     private void Update()
     {
@@ -297,6 +301,8 @@ public class PlayerGear : MonoBehaviour
             Debug.LogWarning(name + ": Pistol bullet setup is missing.");
             return;
         }
+
+		anim.SetTrigger("PistolFire");
 
         GameObject bullet = Instantiate(
             weapon.bulletPrefab,
