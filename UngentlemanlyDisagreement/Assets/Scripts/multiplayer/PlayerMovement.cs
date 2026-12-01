@@ -95,6 +95,7 @@ public class PlayerMovement : MonoBehaviour
         );
 
         Vector3 velocity = rb.linearVelocity;
+        
 
 		if (moveInput.x != 0 || moveInput.y != 0 ){
 			anim.SetBool("Run", true);
@@ -115,6 +116,7 @@ public class PlayerMovement : MonoBehaviour
         }
 
         rb.linearVelocity = velocity;
+        rb.angularVelocity = Vector3.zero;
 
         if (movement.sqrMagnitude > 0.01f)
         {
