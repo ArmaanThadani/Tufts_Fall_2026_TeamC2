@@ -32,7 +32,7 @@ public class VirtualCursor : MonoBehaviour
 
 
         int buttonIndex = 16; 
-        #if !(UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX || UNITY_WEBGL)
+        #if !(UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX)
                 y = -y;
                 buttonIndex = 0;
         #endif
