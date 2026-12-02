@@ -65,7 +65,8 @@ public class PlayerMovement : MonoBehaviour
         );
 
         int buttonIndex = 16; 
-        #if !(UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX || UNITY_WEBGL)
+        #if !(UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX)
+            //for windows
             moveInput.y = - moveInput.y;
             buttonIndex = 0;
         #endif
@@ -95,6 +96,7 @@ public class PlayerMovement : MonoBehaviour
         );
 
         Vector3 velocity = rb.linearVelocity;
+        
 
 		if (moveInput.x != 0 || moveInput.y != 0 ){
 			anim.SetBool("Run", true);
@@ -115,6 +117,7 @@ public class PlayerMovement : MonoBehaviour
         }
 
         rb.linearVelocity = velocity;
+        rb.angularVelocity = Vector3.zero;
 
         if (movement.sqrMagnitude > 0.01f)
         {

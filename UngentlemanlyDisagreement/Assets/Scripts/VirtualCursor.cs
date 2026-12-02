@@ -8,7 +8,7 @@ public class VirtualCursor : MonoBehaviour
     [Header("Cursor Settings")]
     public RectTransform cursor;
     public Canvas canvas;
-    public float cursorSpeed = 700f;
+    public float cursorSpeed = 600f;
     public int controllerSlot = 1;
 
     private GraphicRaycaster raycaster;
@@ -32,7 +32,7 @@ public class VirtualCursor : MonoBehaviour
 
 
         int buttonIndex = 16; 
-        #if !(UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX || UNITY_WEBGL)
+        #if !(UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX)
                 y = -y;
                 buttonIndex = 0;
         #endif
