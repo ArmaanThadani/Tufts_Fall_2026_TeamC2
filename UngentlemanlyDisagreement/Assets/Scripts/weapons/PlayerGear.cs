@@ -11,7 +11,7 @@ public class PlayerGear : MonoBehaviour
     [SerializeField] private int playerNumber = 1;
 
     [Header("Gear Settings")]
-    [SerializeField] private int startingSlots = 2;
+    [SerializeField] private int startingSlots = 1;
 
     [Header("Weapon Positions")]
     [SerializeField] private Transform holdPoint;
@@ -87,12 +87,12 @@ public class PlayerGear : MonoBehaviour
 
     private void HandlePickupInput()
     {
-        KeyCode pickupButton = (KeyCode)(
-            (int)KeyCode.Joystick1Button2
-            + (playerNumber - 1) * 20);
+        //KeyCode pickupButton = (KeyCode)(
+        //    (int)KeyCode.Joystick1Button2
+        //    + (playerNumber - 1) * 20);
 
-        if (!Input.GetKeyDown(pickupButton))
-            return;
+        //if (!Input.GetKeyDown(pickupButton))
+        //    return;
 
         WeaponSpawner nearest = FindNearestAvailableSpawner();
 

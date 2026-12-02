@@ -49,6 +49,11 @@ public class PlayerCombat : MonoBehaviour
 
     private void Update()
     {
+        int buttonIndex = 0;
+        #if !(UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX)
+                buttonIndex = 0;
+#endif
+
         float triggerValue = Input.GetAxisRaw(
             "RightTrigger_P" + controllerSlot
         );
@@ -58,6 +63,7 @@ public class PlayerCombat : MonoBehaviour
         if (triggerPressed && !triggerWasPressed)
         {
             TryAttack();
+            //Debug.Log("Trigger pressed: " + triggerValue);
         }
 
         triggerWasPressed = triggerPressed;
