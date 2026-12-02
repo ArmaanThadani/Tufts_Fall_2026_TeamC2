@@ -8,7 +8,7 @@ public class VirtualCursor : MonoBehaviour
     [Header("Cursor Settings")]
     public RectTransform cursor;
     public Canvas canvas;
-    public float cursorSpeed = 700f;
+    public float cursorSpeed = 600f;
     public int controllerSlot = 1;
 
     private GraphicRaycaster raycaster;

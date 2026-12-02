@@ -66,6 +66,7 @@ public class PlayerMovement : MonoBehaviour
 
         int buttonIndex = 16; 
         #if !(UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX)
+            //for windows
             moveInput.y = - moveInput.y;
             buttonIndex = 0;
         #endif
