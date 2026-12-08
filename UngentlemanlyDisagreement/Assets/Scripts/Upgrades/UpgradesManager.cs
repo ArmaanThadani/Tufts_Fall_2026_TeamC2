@@ -7,17 +7,7 @@ public class UpgradesManager : MonoBehaviour
     private UpgradeCardSpacing upgradeCardSpacing;
     public UpgradesDatabase upgradesDatabase;
 
-    void Awake()
-    {
-        
-    }
-
-    private void Start() {
-        
-        //StartUpgradePhase();
-    }
-
-    void StartUpgradePhase() 
+    public void StartUpgradePhase() 
     {
         upgradeCardSpacing = FindFirstObjectByType<UpgradeCardSpacing>();
         
