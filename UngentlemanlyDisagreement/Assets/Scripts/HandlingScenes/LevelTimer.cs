@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 
 public class LevelTimer : MonoBehaviour
 {
-    public float timeRemaining = 180f;
+    private float timeRemaining = 180f;
 
     private TMP_Text timerText;
 
@@ -19,7 +19,7 @@ public class LevelTimer : MonoBehaviour
 
         if (timeRemaining <= 0f)
         {
-            SceneManager.LoadScene("MainMenu");
+            FindFirstObjectByType<ScenesManager>().NextLevel();
             return;
         }
 
