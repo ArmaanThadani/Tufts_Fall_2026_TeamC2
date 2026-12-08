@@ -8,14 +8,21 @@ public class PlayerStatsHandler : MonoBehaviour
 
     private void Awake() 
     {
+
+    }
+
+    public void makePlayerStats()
+    {
         if (playerStats.Count != 0) {
             return;
         }
 
-        for (int i = 0; i < 4/*GameSession.JoinedControllerSlots.Count*/; i++) 
+        for (int i = 0; i < GameSession.JoinedControllerSlots.Count; i++) 
         {
             playerStats.Add(new PlayerStats());
             playerStats[i].playerNumber = i + 1;
+
+            Debug.Log("Added Player Stats!");
         }
     }
 

@@ -295,7 +295,7 @@ public class PlayerGear : MonoBehaviour
                 target.transform.position - transform.position;
 
             direction.y = 0f;
-            target.TakeDamage(weapon.damage, direction);
+            target.TakeDamage(weapon.damage, direction, GetComponent<PlayerHealth>());
         }
     }
 

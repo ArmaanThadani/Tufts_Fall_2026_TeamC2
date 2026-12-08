@@ -8,6 +8,11 @@ public class PlayerHealth : MonoBehaviour
     private float knockbackForce;
     private float knockbackUpwardForce;
 
+    [SerializeField] public int controllerSlot = 1;
+
+    public int hits;
+    public int kills;
+
     private float currentHealth;
     private Rigidbody rb;
     private PlayerDeath death;
@@ -19,7 +24,7 @@ public class PlayerHealth : MonoBehaviour
 
     private void Awake()
     {
-        stats = PlayerStatsHandler.playerStats[0];//for testing
+        stats = PlayerStatsHandler.playerStats[controllerSlot - 1];
         rb = GetComponent<Rigidbody>();
         death = GetComponent<PlayerDeath>();
 
@@ -35,10 +40,13 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
-    public void TakeDamage(float damage, Vector3 hitDirection)
+    public void TakeDamage(float damage, Vector3 hitDirection, PlayerHealth attacker = null)
     {
         if (IsDead || damage <= 0f)
             return;
+
+        if (attacker != null && attacker != this)
+            attacker.hits++;
 
         currentHealth = Mathf.Max(0f, currentHealth - damage);
 
@@ -68,9 +76,14 @@ public class PlayerHealth : MonoBehaviour
         {
             IsDead = true;
 
+            if (attacker != null && attacker != this)
+                attacker.kills++;
+
             if (pointsManager != null)
             {
-                pointsManager.deathPoints(stats.points);
+                int number = GetComponent<PlayerControllerAssignment>().PlayerNumber;
+                if (number > 0)
+                    pointsManager.deathPoints(number);
             }
             else
             {

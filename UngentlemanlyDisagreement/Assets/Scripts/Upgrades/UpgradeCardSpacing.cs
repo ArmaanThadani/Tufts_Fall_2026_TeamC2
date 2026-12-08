@@ -12,13 +12,22 @@ public class UpgradeCardSpacing : MonoBehaviour
     public int maxCardsPerRow = 5;
 
     private PlayerStatsHandler statsHandler;
+    UpgradesManager upgradesManager;
 
     private void Awake() 
     {
+        upgradesManager = FindFirstObjectByType<UpgradesManager>();
+        
         statsHandler = FindFirstObjectByType<PlayerStatsHandler>();
 
         cardContainer = transform; //own game object's transform
     }
+
+    public void Start() 
+    {
+        upgradesManager.StartUpgradePhase();
+    }
+
     public void SpawnAndCenterCards(List<UpgradeCardStats> cards)
     {
         foreach (Transform child in cardContainer) 
@@ -72,9 +81,14 @@ public class UpgradeCardSpacing : MonoBehaviour
                             clickedCardData.cardName);
                         
                         //Apply the upgrade to the player here
-                        statsHandler.ApplyUpgradeToPlayer(0, clickedCardData);
+                        int playerNumber = 
+                            FindFirstObjectByType<VirtualCursor>().controllerSlot - 1;
+
+                        statsHandler.ApplyUpgradeToPlayer(
+                            playerNumber, 
+                            clickedCardData);
                         
-                        Debug.Log("I got here!");
+                        Debug.Log("Upgrades Applied!");
                     });
                 }
 

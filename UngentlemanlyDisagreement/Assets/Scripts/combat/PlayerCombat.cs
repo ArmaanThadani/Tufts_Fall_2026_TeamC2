@@ -6,7 +6,7 @@ public class PlayerCombat : MonoBehaviour
 {
 	private Animator anim;
     [Header("Controller")]
-    [SerializeField] private int controllerSlot = 1;
+    [SerializeField] public int controllerSlot = 1;
     [SerializeField] private float triggerThreshold = 0.5f;
 
     [Header("Punch Settings")]
@@ -27,7 +27,7 @@ public class PlayerCombat : MonoBehaviour
 
     private void Awake()
     {
-        stats = PlayerStatsHandler.playerStats[0];//for testing
+        stats = PlayerStatsHandler.playerStats[controllerSlot - 1];
 
         punchRange = stats.punchRange;
         punchDamage = stats.punchDamage;
@@ -124,7 +124,7 @@ public class PlayerCombat : MonoBehaviour
             if (!hitPlayers.Add(target))
                 continue;
 
-            target.TakeDamage(punchDamage, direction);
+            target.TakeDamage(punchDamage, direction, GetComponent<PlayerHealth>());
 
             Debug.Log(name + " hit " + target.name);
         }

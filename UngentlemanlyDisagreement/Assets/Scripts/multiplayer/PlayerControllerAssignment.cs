@@ -16,9 +16,16 @@ public class PlayerControllerAssignment : MonoBehaviour
         if (movement != null)
             movement.SetControllerSlot(controllerSlot);
 
+        movement.controllerSlot = controllerSlot;
+
         PlayerCombat combat = GetComponent<PlayerCombat>();
 
         if (combat != null)
             combat.SetControllerSlot(controllerSlot);
+
+        combat.controllerSlot = controllerSlot;
+
+        PlayerHealth health = GetComponent<PlayerHealth>();
+        health.controllerSlot = controllerSlot;
     }
 }

@@ -8,6 +8,7 @@ public class Bullet : MonoBehaviour
     private Rigidbody rb;
     private float damage;
     private GameObject owner;
+    private bool hasHit;
 
     private void Awake()
     {
@@ -28,9 +29,13 @@ public class Bullet : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        if (hasHit) return;
+
         if (owner != null &&
             other.transform.root.gameObject == owner)
             return;
+
+        hasHit = true;
 
         PlayerHealth target =
             other.GetComponentInParent<PlayerHealth>();
@@ -43,7 +48,7 @@ public class Bullet : MonoBehaviour
                                     : transform.position);
 
             direction.y = 0f;
-            target.TakeDamage(damage, direction);
+            target.TakeDamage(damage, direction, owner != null ? owner.GetComponent<PlayerHealth>() : null);
         }
 
         Destroy(gameObject);

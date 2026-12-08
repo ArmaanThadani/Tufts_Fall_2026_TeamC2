@@ -79,7 +79,7 @@ public class BearTrap : MonoBehaviour
 
         health.TakeDamage(
             definition != null ? definition.damage : 15f,
-            direction);
+            direction, owner != null ? owner.GetComponent<PlayerHealth>() : null);
 
         // A lethal hit should not leave a dead player waiting to escape.
         if (health.IsDead)
