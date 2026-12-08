@@ -2,6 +2,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using TMPro;
 
 public class VirtualCursor : MonoBehaviour
 {
@@ -13,6 +14,8 @@ public class VirtualCursor : MonoBehaviour
 
     private GraphicRaycaster raycaster;
     private EventSystem eventSystem;
+
+    public TMP_Text playerChoosingText;
 
     void Awake()
     {
@@ -95,5 +98,18 @@ public class VirtualCursor : MonoBehaviour
         }
 
         Debug.Log("Virtual cursor: No button found under cursor.");
+    }
+
+    public void NextPlayer()
+    {
+        if (controllerSlot < GameSession.JoinedControllerSlots.Count) {
+            controllerSlot++;
+        } else {
+            controllerSlot = 1;
+        }
+
+        if (playerChoosingText != null) {
+            playerChoosingText.text = "Player Choosing: " + controllerSlot;
+        }
     }
 }

@@ -96,7 +96,7 @@ public class ScenesManager : MonoBehaviour
 		if (FindFirstObjectByType<GameHandler>().devTesting == false) {
 			FindFirstObjectByType<ScenesManager>().NextLevel();
 		} else {
-		SceneManager.LoadScene("DevTest");
+			SceneManager.LoadScene("DevTest");
 		}
 	}
 
