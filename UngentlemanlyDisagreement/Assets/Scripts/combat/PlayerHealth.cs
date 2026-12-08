@@ -8,6 +8,8 @@ public class PlayerHealth : MonoBehaviour
     private float knockbackForce;
     private float knockbackUpwardForce;
 
+    [SerializeField] public int controllerSlot = 1;
+
     public int hits;
     public int kills;
 

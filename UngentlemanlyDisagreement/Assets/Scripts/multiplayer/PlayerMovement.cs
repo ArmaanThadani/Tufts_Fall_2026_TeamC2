@@ -6,12 +6,11 @@ public class PlayerMovement : MonoBehaviour
 {
 	private Animator anim;
     [Header("Player Settings")]
-    [SerializeField] private int playerNumber = 1;
     public float moveSpeed;
     [SerializeField] private float rotationSpeed = 720f;
 
     [Header("Controller")]
-    [SerializeField] private int controllerSlot = 1;
+    [SerializeField] public int controllerSlot = 1;
 
     [Header("Jump Settings")]
     public float jumpForce;
@@ -38,7 +37,7 @@ public class PlayerMovement : MonoBehaviour
     private void Awake()
     {
 
-        stats = PlayerStatsHandler.playerStats[0];//for testing
+        stats = PlayerStatsHandler.playerStats[controllerSlot];//for testing
 
         jumpForce = stats.jumpForce;
         moveSpeed = stats.moveSpeed;

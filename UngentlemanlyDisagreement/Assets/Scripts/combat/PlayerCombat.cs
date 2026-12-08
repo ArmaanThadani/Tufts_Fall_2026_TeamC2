@@ -6,7 +6,7 @@ public class PlayerCombat : MonoBehaviour
 {
 	private Animator anim;
     [Header("Controller")]
-    [SerializeField] private int controllerSlot = 1;
+    [SerializeField] public int controllerSlot = 1;
     [SerializeField] private float triggerThreshold = 0.5f;
 
     [Header("Punch Settings")]
