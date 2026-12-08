@@ -8,6 +8,11 @@ public class PlayerStatsHandler : MonoBehaviour
 
     private void Awake() 
     {
+
+    }
+
+    public void makePlayerStats()
+    {
         if (playerStats.Count != 0) {
             return;
         }
@@ -16,6 +21,8 @@ public class PlayerStatsHandler : MonoBehaviour
         {
             playerStats.Add(new PlayerStats());
             playerStats[i].playerNumber = i + 1;
+
+            Debug.Log("Added Player Stats!");
         }
     }
 

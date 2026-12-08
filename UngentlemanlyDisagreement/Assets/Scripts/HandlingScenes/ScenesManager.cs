@@ -104,6 +104,8 @@ public class ScenesManager : MonoBehaviour
 		} else {
 			SceneManager.LoadScene("DevTest");
 		}
+
+		FindFirstObjectByType<PlayerStatsHandler>().makePlayerStats();
 	}
 
 	IEnumerator PlaySound(AudioSource soundFX)
