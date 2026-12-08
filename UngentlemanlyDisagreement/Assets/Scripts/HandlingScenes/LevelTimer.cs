@@ -19,7 +19,7 @@ public class LevelTimer : MonoBehaviour
 
         if (timeRemaining <= 0f)
         {
-            FindFirstObjectByType<ScenesManager>().NextLevel();
+            FindFirstObjectByType<ScenesManager>().UpgradeScene();
             return;
         }
 

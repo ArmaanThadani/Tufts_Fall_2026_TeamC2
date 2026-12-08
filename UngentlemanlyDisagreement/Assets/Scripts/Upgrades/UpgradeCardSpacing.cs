@@ -81,9 +81,14 @@ public class UpgradeCardSpacing : MonoBehaviour
                             clickedCardData.cardName);
                         
                         //Apply the upgrade to the player here
-                        statsHandler.ApplyUpgradeToPlayer(0, clickedCardData);
+                        int playerNumber = 
+                            FindFirstObjectByType<VirtualCursor>().controllerSlot - 1;
+
+                        statsHandler.ApplyUpgradeToPlayer(
+                            playerNumber, 
+                            clickedCardData);
                         
-                        Debug.Log("I got here!");
+                        Debug.Log("Upgrades Applied!");
                     });
                 }
 

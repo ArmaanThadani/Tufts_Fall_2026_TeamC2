@@ -104,12 +104,11 @@ public class VirtualCursor : MonoBehaviour
     {
         if (controllerSlot < GameSession.JoinedControllerSlots.Count) {
             controllerSlot++;
+            if (playerChoosingText != null) {
+                playerChoosingText.text = "Player Choosing: " + controllerSlot;
+            }
         } else {
-            controllerSlot = 1;
-        }
-
-        if (playerChoosingText != null) {
-            playerChoosingText.text = "Player Choosing: " + controllerSlot;
+            FindFirstObjectByType<ScenesManager>().NextLevel();
         }
     }
 }

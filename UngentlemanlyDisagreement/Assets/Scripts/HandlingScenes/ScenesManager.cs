@@ -22,6 +22,12 @@ public class ScenesManager : MonoBehaviour
 		Debug.Log("LevelCounter: " + levelCounter);
 	}
 
+	public void UpgradeScene()
+	{
+		SceneManager.LoadScene("UpgradeSelection");
+		Debug.Log("Loaded Upgrade Scene");
+	}
+
 	public void StartGame()
 	{
         	Debug.Log("MAIN MENU START BUTTON CLICKED!");
