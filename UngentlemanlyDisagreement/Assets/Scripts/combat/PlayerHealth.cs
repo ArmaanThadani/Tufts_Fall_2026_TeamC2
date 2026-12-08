@@ -24,7 +24,7 @@ public class PlayerHealth : MonoBehaviour
 
     private void Awake()
     {
-        stats = PlayerStatsHandler.playerStats[controllerSlot];
+        stats = PlayerStatsHandler.playerStats[controllerSlot - 1];
         rb = GetComponent<Rigidbody>();
         death = GetComponent<PlayerDeath>();
 

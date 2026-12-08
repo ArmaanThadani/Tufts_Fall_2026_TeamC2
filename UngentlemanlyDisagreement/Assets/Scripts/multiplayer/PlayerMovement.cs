@@ -37,7 +37,7 @@ public class PlayerMovement : MonoBehaviour
     private void Awake()
     {
 
-        stats = PlayerStatsHandler.playerStats[controllerSlot];//for testing
+        stats = PlayerStatsHandler.playerStats[controllerSlot - 1];//for testing
 
         jumpForce = stats.jumpForce;
         moveSpeed = stats.moveSpeed;
