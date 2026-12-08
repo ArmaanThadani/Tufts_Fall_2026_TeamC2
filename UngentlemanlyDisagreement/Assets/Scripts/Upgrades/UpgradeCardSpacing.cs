@@ -12,13 +12,22 @@ public class UpgradeCardSpacing : MonoBehaviour
     public int maxCardsPerRow = 5;
 
     private PlayerStatsHandler statsHandler;
+    UpgradesManager upgradesManager;
 
     private void Awake() 
     {
+        upgradesManager = FindFirstObjectByType<UpgradesManager>();
+        
         statsHandler = FindFirstObjectByType<PlayerStatsHandler>();
 
         cardContainer = transform; //own game object's transform
     }
+
+    public void Start() 
+    {
+        upgradesManager.StartUpgradePhase();
+    }
+
     public void SpawnAndCenterCards(List<UpgradeCardStats> cards)
     {
         foreach (Transform child in cardContainer) 
