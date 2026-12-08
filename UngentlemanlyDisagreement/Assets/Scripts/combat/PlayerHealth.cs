@@ -13,7 +13,7 @@ public class PlayerHealth : MonoBehaviour
     public int hits;
     public int kills;
 
-    private float currentHealth;
+    public float currentHealth;
     private Rigidbody rb;
     private PlayerDeath death;
     public bool IsDead { get; private set; }

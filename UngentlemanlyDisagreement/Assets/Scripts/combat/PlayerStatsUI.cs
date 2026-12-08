@@ -7,6 +7,7 @@ public class PlayerStatsUI : MonoBehaviour
     public TMP_Text playerLabel;
     public TMP_Text hitsText;
     public TMP_Text killsText;
+    public TMP_Text healthText;
 
     private PlayerHealth player;
 
@@ -33,6 +34,7 @@ public class PlayerStatsUI : MonoBehaviour
 
         hitsText.text = "HITS\n" + player.hits;
         killsText.text = "KILLS\n" + player.kills;
+        healthText.text = "HP\n" + Mathf.CeilToInt(player.currentHealth);
 
     }
 }
