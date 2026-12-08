@@ -27,7 +27,7 @@ public class PlayerCombat : MonoBehaviour
 
     private void Awake()
     {
-        stats = PlayerStatsHandler.playerStats[0];//for testing
+        stats = PlayerStatsHandler.playerStats[controllerSlot];
 
         punchRange = stats.punchRange;
         punchDamage = stats.punchDamage;
