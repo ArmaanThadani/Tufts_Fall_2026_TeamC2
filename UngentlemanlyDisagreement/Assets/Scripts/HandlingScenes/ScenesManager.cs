@@ -6,14 +6,25 @@ using UnityEngine.SceneManagement;
 
 public class ScenesManager : MonoBehaviour
 {
+	string[] levels = {"Level1Courtyard", "Level2Alleyway", "Level3Casino",
+			   "Level4Train", "MainMenu"};
+
+	int levelCounter = 0;
 	public AudioSource soundFX1;
 	public AudioSource soundFX2;
 	public AudioSource soundFX3;
 	public AudioSource soundFX4;
 
+	public void NextLevel()
+	{
+		SceneManager.LoadScene(levels[levelCounter]);
+		levelCounter++;
+		Debug.Log("LevelCounter: " + levelCounter);
+	}
+
 	public void StartGame()
 	{
-        Debug.Log("MAIN MENU START BUTTON CLICKED!");
+        	Debug.Log("MAIN MENU START BUTTON CLICKED!");
 
 		//StartCoroutine(PlaySound(soundFX1));
         
@@ -22,14 +33,14 @@ public class ScenesManager : MonoBehaviour
 
 	public void Settings()
 	{
-        Debug.Log("Hit Settings Button");
+        	Debug.Log("Hit Settings Button");
 
-        //StartCoroutine(PlaySound(soundFX2));
+        	//StartCoroutine(PlaySound(soundFX2));
 	}
 
 	public void Credits()
 	{
-        Debug.Log("Hit Settings Button");
+		Debug.Log("Hit Settings Button");
 
 		//StartCoroutine(PlaySound(soundFX3));
 	}
@@ -38,55 +49,55 @@ public class ScenesManager : MonoBehaviour
 	{
 		//StartCoroutine(PlaySound(soundFX4));
 
-        Application.Quit();	
+		Application.Quit();	
 	}
 
 	public void DevTest()
 	{
-        Debug.Log("Hit DevTest Button");
+		Debug.Log("Hit DevTest Button");
 
-        SceneManager.LoadScene("ControllerLobby");
+		SceneManager.LoadScene("ControllerLobby");
 
-        FindFirstObjectByType<GameHandler>().devTesting = true;
+		FindFirstObjectByType<GameHandler>().devTesting = true;
 	}
 
     public void Level1()
 	{
-        Debug.Log("Hit Level1 Button");
+		Debug.Log("Hit Level1 Button");
 
 		SceneManager.LoadScene("Level1Courtyard");
 	}
 
     public void Level2()
 	{
-        Debug.Log("Hit Level2 Button");
+        	Debug.Log("Hit Level2 Button");
 
 		SceneManager.LoadScene("Level2Alleyway");
 	}
 
     public void Level3()
 	{
-        Debug.Log("Hit Level3 Button");
+        	Debug.Log("Hit Level3 Button");
 
 		SceneManager.LoadScene("Level3Casino");
 	}
 
     public void Level4()
 	{
-        Debug.Log("Hit Level4 Button");
+        	Debug.Log("Hit Level4 Button");
 
 		SceneManager.LoadScene("Level4Train");
 	}
 
     public void StartMatch()
 	{
-        Debug.Log("Hit StartMatch Button");
+		Debug.Log("Hit StartMatch Button");
 
-        if (FindFirstObjectByType<GameHandler>().devTesting == false) {
-		    SceneManager.LoadScene("GameRoom");
-        } else {
-            SceneManager.LoadScene("DevTest");
-        }
+		if (FindFirstObjectByType<GameHandler>().devTesting == false) {
+			FindFirstObjectByType<ScenesManager>().NextLevel();
+		} else {
+		SceneManager.LoadScene("DevTest");
+		}
 	}
 
 	IEnumerator PlaySound(AudioSource soundFX)
