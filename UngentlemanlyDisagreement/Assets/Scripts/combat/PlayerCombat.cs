@@ -124,7 +124,7 @@ public class PlayerCombat : MonoBehaviour
             if (!hitPlayers.Add(target))
                 continue;
 
-            target.TakeDamage(punchDamage, direction);
+            target.TakeDamage(punchDamage, direction, GetComponent<PlayerHealth>());
 
             Debug.Log(name + " hit " + target.name);
         }
