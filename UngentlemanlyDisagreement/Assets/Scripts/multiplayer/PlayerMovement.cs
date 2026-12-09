@@ -37,16 +37,21 @@ public class PlayerMovement : MonoBehaviour
     private void Awake()
     {
 
-        stats = PlayerStatsHandler.playerStats[controllerSlot - 1];//for testing
+        
 
-        jumpForce = stats.jumpForce;
-        moveSpeed = stats.moveSpeed;
 
         rb = GetComponent<Rigidbody>();
 
         rb.constraints = RigidbodyConstraints.FreezeRotationX
                        | RigidbodyConstraints.FreezeRotationZ;
 
+    }
+
+    public void SetStats()
+    {
+        stats = PlayerStatsHandler.playerStats[controllerSlot - 1];
+        jumpForce = stats.jumpForce;
+        moveSpeed = stats.moveSpeed;
     }
 
 	void Start(){

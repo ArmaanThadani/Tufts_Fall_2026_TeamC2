@@ -24,10 +24,15 @@ public class PlayerStats
     public float attackCooldown = 1f;
 
     [Header("Upgrades")]
-    public List<UpgradeCardStats> playerUpgrades;
+    public List<UpgradeCardStats> playerUpgrades = new List<UpgradeCardStats>();
 
     public void ApplyUpgrade(UpgradeCardStats cardData) 
     {
+        if (cardData == null) {
+            Debug.Log("Card data is null!");
+            return;
+        }
+
         playerUpgrades.Add(cardData);
 
         // 2. Modify the actual stat using a switch statement

@@ -6,6 +6,7 @@ public class PlayerControllerAssignment : MonoBehaviour
     public int PlayerNumber { get; private set; }
     public int ControllerSlot { get; private set; }
 
+
     public void SetAssignment(int playerNumber, int controllerSlot)
     {
         PlayerNumber = playerNumber;
@@ -16,16 +17,17 @@ public class PlayerControllerAssignment : MonoBehaviour
         if (movement != null)
             movement.SetControllerSlot(controllerSlot);
 
-        movement.controllerSlot = controllerSlot;
+        movement.SetStats();
 
         PlayerCombat combat = GetComponent<PlayerCombat>();
 
         if (combat != null)
             combat.SetControllerSlot(controllerSlot);
 
-        combat.controllerSlot = controllerSlot;
+        combat.SetStats();
 
         PlayerHealth health = GetComponent<PlayerHealth>();
         health.controllerSlot = controllerSlot;
+        health.SetStats();
     }
 }
