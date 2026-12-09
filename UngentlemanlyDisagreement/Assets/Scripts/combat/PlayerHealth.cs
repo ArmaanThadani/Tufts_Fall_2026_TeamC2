@@ -5,8 +5,8 @@ using UnityEngine;
 public class PlayerHealth : MonoBehaviour
 {
     private float maxHealth;
-    private float knockbackForce;
-    private float knockbackUpwardForce;
+    [SerializeField] private float knockbackForce = 15f;
+    [SerializeField] private float knockbackUpwardForce = 8f;
 
     [SerializeField] public int controllerSlot = 1;
 
@@ -73,7 +73,7 @@ public class PlayerHealth : MonoBehaviour
                     direction * knockbackForce
                     + Vector3.up * knockbackUpwardForce;
 
-                movement.ApplyKnockback(force, 0.2f);
+                movement.ApplyKnockback(force, 0.4f);
             }
         }
 

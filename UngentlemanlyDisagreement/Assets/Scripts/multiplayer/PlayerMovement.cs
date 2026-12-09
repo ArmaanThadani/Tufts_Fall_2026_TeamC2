@@ -5,6 +5,15 @@ using UnityEngine;
 public class PlayerMovement : MonoBehaviour
 {
 	private Animator anim;
+
+    [SerializeField] private float jumpAnimationDelay = 0.2f;
+    private float jumpAnimationTimer = 0f;
+
+    private bool hasLeftGround = false;
+    private bool waitingForLanding = false;
+
+    private bool hasJumped = false;
+
     [Header("Player Settings")]
     public float moveSpeed;
     [SerializeField] private float rotationSpeed = 720f;
@@ -19,7 +28,7 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody rb;
     private Vector2 moveInput;
     private bool jumpPressed;
-    private float knockbackTimer;
+    private float knockbackTimer = 0f;
 
     private PlayerStats stats;
     
@@ -32,6 +41,8 @@ public class PlayerMovement : MonoBehaviour
     {
         rb.AddForce(force, ForceMode.Impulse);
         knockbackTimer = duration;
+
+
     }
 
     private void Awake()
@@ -113,6 +124,9 @@ public class PlayerMovement : MonoBehaviour
         if (knockbackTimer > 0f)
         {
             knockbackTimer -= Time.fixedDeltaTime;
+
+            // Keep the existing knockback velocity.
+            // Do not override it with controller input.
         }
         else
         {
@@ -139,22 +153,34 @@ public class PlayerMovement : MonoBehaviour
 
         }
 
-        if (jumpPressed && IsGrounded())
+        if (jumpPressed && IsGrounded() && !waitingForLanding)
         {
             velocity = rb.linearVelocity;
             velocity.y = 0f;
             rb.linearVelocity = velocity;
 
             rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+
             anim.SetBool("jumping", true);
-          
-            //rb.linearVelocity = Vector3.up * jumpForce;
+
+            waitingForLanding = true;
+            hasLeftGround = false;
         }
 
-        //if (jumpPressed && IsGrounded())
-        //{
-        //    anim.SetBool("jumping", false);
-        //}
+        // Wait until the player has actually left the ground.
+        if (waitingForLanding && !IsGrounded())
+        {
+            hasLeftGround = true;
+        }
+
+        // Once the player has left the ground and landed, end the animation.
+        if (waitingForLanding && hasLeftGround && IsGrounded())
+        {
+            anim.SetBool("jumping", false);
+
+            waitingForLanding = false;
+            hasLeftGround = false;
+        }
 
         jumpPressed = false;
     }
