@@ -65,15 +65,28 @@ public class PlayerHealth : MonoBehaviour
         {
             direction.Normalize();
 
-            PlayerMovement movement = GetComponent<PlayerMovement>();
+            PlayerRagdoll ragdoll = GetComponent<PlayerRagdoll>();
 
-            if (movement != null)
+            if (ragdoll != null)
             {
-                Vector3 force =
-                    direction * knockbackForce
-                    + Vector3.up * knockbackUpwardForce;
+                ragdoll.TakeHit(
+                    direction,
+                    knockbackForce,
+                    knockbackUpwardForce
+                );
+            }
+            else
+            {
+                PlayerMovement movement = GetComponent<PlayerMovement>();
 
-                movement.ApplyKnockback(force, 0.4f);
+                if (movement != null)
+                {
+                    Vector3 force =
+                        direction * knockbackForce
+                        + Vector3.up * knockbackUpwardForce;
+
+                    movement.ApplyKnockback(force, 1f);
+                }
             }
         }
 
