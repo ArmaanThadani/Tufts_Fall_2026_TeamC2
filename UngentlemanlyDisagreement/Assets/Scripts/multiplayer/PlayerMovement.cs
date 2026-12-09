@@ -146,8 +146,15 @@ public class PlayerMovement : MonoBehaviour
             rb.linearVelocity = velocity;
 
             rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
-			//rb.linearVelocity = Vector3.up * jumpForce;
+            anim.SetBool("jumping", true);
+          
+            //rb.linearVelocity = Vector3.up * jumpForce;
         }
+
+        //if (jumpPressed && IsGrounded())
+        //{
+        //    anim.SetBool("jumping", false);
+        //}
 
         jumpPressed = false;
     }

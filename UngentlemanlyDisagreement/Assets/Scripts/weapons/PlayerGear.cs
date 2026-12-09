@@ -276,6 +276,8 @@ public class PlayerGear : MonoBehaviour
             return;
         }
 
+        anim.SetTrigger("sword");
+
         Collider[] hits = Physics.OverlapSphere(
             attackPoint.position, weapon.attackRange);
 

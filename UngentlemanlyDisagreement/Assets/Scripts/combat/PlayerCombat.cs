@@ -118,14 +118,14 @@ public class PlayerCombat : MonoBehaviour
             Vector3 direction =
                 target.transform.position - transform.position;
 
-            direction.y = 0f;
+            //direction.y = 0f;
 
-            // Only hit opponents in front of this player.
-            if (Vector3.Dot(transform.forward, direction) <= 0f)
-                continue;
+            //// Only hit opponents in front of this player.
+            //if (Vector3.Dot(transform.forward, direction) <= 0f)
+            //    continue;
 
-            if (!hitPlayers.Add(target))
-                continue;
+            //if (!hitPlayers.Add(target))
+            //    continue;
 
             target.TakeDamage(punchDamage, direction, GetComponent<PlayerHealth>());
 
