@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4148467403856619782}
   - component: {fileID: 8336466968514121269}
   - component: {fileID: 4593248317190115562}
+  - component: {fileID: 7813972145199802857}
   - component: {fileID: 8842670194035320396}
   m_Layer: 0
   m_Name: CinemachineCamera
@@ -27,8 +28,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2294511119696866756}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.25881913, y: -5.985763e-15, z: 1.8925911e-15, w: 0.9659258}
-  m_LocalPosition: {x: 0, y: -40, z: -80}
+  m_LocalRotation: {x: 0.34202015, y: 0, z: 0, w: 0.9396927}
+  m_LocalPosition: {x: 0, y: 20, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -58,7 +59,7 @@ MonoBehaviour:
     LookAtTarget: {fileID: 0}
     CustomLookAtTarget: 0
   Lens:
-    FieldOfView: 60.000004
+    FieldOfView: 60
     OrthographicSize: 5
     NearClipPlane: 0.3
     FarClipPlane: 1000
@@ -95,7 +96,41 @@ MonoBehaviour:
     AngularDampingMode: 0
     RotationDamping: {x: 1, y: 1, z: 1}
     QuaternionDamping: 1
-  FollowOffset: {x: 0, y: -40, z: -80}
+  FollowOffset: {x: 0, y: 20, z: 0}
+--- !u!114 &7813972145199802857
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2294511119696866756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62d54399b04b4fa48a73e121d4937dd4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachinePanTilt
+  ReferenceFrame: 0
+  RecenterTarget: 0
+  PanAxis:
+    Value: 0
+    Center: 0
+    Range: {x: -180, y: 180}
+    Wrap: 1
+    Recentering:
+      Enabled: 0
+      Wait: 1
+      Time: 2
+    Restrictions: 0
+  TiltAxis:
+    Value: 40
+    Center: 0
+    Range: {x: -70, y: 70}
+    Wrap: 0
+    Recentering:
+      Enabled: 0
+      Wait: 1
+      Time: 2
+    Restrictions: 0
 --- !u!114 &8842670194035320396
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -108,8 +143,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4eb4843bae7d24943842ea23130dcd55, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineGroupFraming
-  FramingMode: 2
-  FramingSize: 1
+  FramingMode: 0
+  FramingSize: 0.2
   CenterOffset: {x: 0, y: -0.2}
   Damping: 2
   SizeAdjustment: 0
@@ -145,8 +180,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5953676906990266644}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.25881913, y: -5.985763e-15, z: 1.8925911e-15, w: 0.9659258}
-  m_LocalPosition: {x: 5.157727e-13, y: 25.387817, z: -42.24831}
+  m_LocalRotation: {x: 0.34202015, y: 0, z: 0, w: 0.9396927}
+  m_LocalPosition: {x: 0, y: 8.435836, z: -9.703485}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

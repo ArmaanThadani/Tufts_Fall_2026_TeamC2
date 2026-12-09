@@ -703,33 +703,45 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 38.8
       objectReference: {fileID: 0}
+    - target: {fileID: 2085237784837228688, guid: f703a04da0188f347a39eb72503752db, type: 3}
+      propertyPath: FramingSize
+      value: 0.3
+      objectReference: {fileID: 0}
     - target: {fileID: 4882466018251822192, guid: f703a04da0188f347a39eb72503752db, type: 3}
       propertyPath: m_LocalPosition.x
       value: 16.89975
       objectReference: {fileID: 0}
     - target: {fileID: 4882466018251822192, guid: f703a04da0188f347a39eb72503752db, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 25.387817
+      value: 5.151537
       objectReference: {fileID: 0}
     - target: {fileID: 4882466018251822192, guid: f703a04da0188f347a39eb72503752db, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -23.90189
+      value: 9.773653
       objectReference: {fileID: 0}
     - target: {fileID: 5049574338325685352, guid: f703a04da0188f347a39eb72503752db, type: 3}
       propertyPath: m_Name
       value: KEY_GAMEPLAY
       objectReference: {fileID: 0}
+    - target: {fileID: 6483290127465315894, guid: f703a04da0188f347a39eb72503752db, type: 3}
+      propertyPath: FollowOffset.y
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 6483290127465315894, guid: f703a04da0188f347a39eb72503752db, type: 3}
+      propertyPath: FollowOffset.z
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6905540058769770458, guid: f703a04da0188f347a39eb72503752db, type: 3}
       propertyPath: m_LocalPosition.x
       value: 16.89975
       objectReference: {fileID: 0}
     - target: {fileID: 6905540058769770458, guid: f703a04da0188f347a39eb72503752db, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -40
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 6905540058769770458, guid: f703a04da0188f347a39eb72503752db, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -61.65358
+      value: 18.34642
       objectReference: {fileID: 0}
     - target: {fileID: 8154965336220595279, guid: f703a04da0188f347a39eb72503752db, type: 3}
       propertyPath: m_LocalPosition.x
