@@ -27,12 +27,6 @@ public class PlayerCombat : MonoBehaviour
 
     private void Awake()
     {
-        stats = PlayerStatsHandler.playerStats[controllerSlot - 1];
-
-        punchRange = stats.punchRange;
-        punchDamage = stats.punchDamage;
-        attackCooldown = stats.attackCooldown;
-
         playerGear = GetComponent<PlayerGear>();
     }
 
@@ -40,6 +34,15 @@ public class PlayerCombat : MonoBehaviour
 		anim = GetComponentInChildren<Animator>();
 
 	}
+
+    public void SetStats() 
+    {
+        stats = PlayerStatsHandler.playerStats[controllerSlot - 1];
+
+        punchRange = stats.punchRange;
+        punchDamage = stats.punchDamage;
+        attackCooldown = stats.attackCooldown;
+    }
 		
 
     public void SetControllerSlot(int slot)

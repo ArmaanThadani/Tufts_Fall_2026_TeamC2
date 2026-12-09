@@ -24,20 +24,27 @@ public class PlayerHealth : MonoBehaviour
 
     private void Awake()
     {
-        stats = PlayerStatsHandler.playerStats[controllerSlot - 1];
+        
         rb = GetComponent<Rigidbody>();
         death = GetComponent<PlayerDeath>();
+
+
+
+        if (pointsManager == null)
+        {
+            pointsManager = FindFirstObjectByType<PointsManager>();
+        }
+    }
+
+    public void SetStats()
+    {
+        stats = PlayerStatsHandler.playerStats[controllerSlot - 1];
 
         maxHealth = stats.maxHealth;
         knockbackForce = stats.knockbackForce;
         knockbackUpwardForce = stats.knockbackUpwardForce;
 
         currentHealth = maxHealth;
-
-        if (pointsManager == null)
-        {
-            pointsManager = FindFirstObjectByType<PointsManager>();
-        }
     }
 
     public void TakeDamage(float damage, Vector3 hitDirection, PlayerHealth attacker = null)

@@ -104,6 +104,7 @@ public class VirtualCursor : MonoBehaviour
     {
         if (controllerSlot < GameSession.JoinedControllerSlots.Count) {
             controllerSlot++;
+            
             if (playerChoosingText != null) {
                 playerChoosingText.text = "Player Choosing: " + controllerSlot;
             }

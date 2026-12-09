@@ -14,6 +14,8 @@ public class UpgradeCardSpacing : MonoBehaviour
     private PlayerStatsHandler statsHandler;
     UpgradesManager upgradesManager;
 
+    private VirtualCursor virtualCursor;
+
     private void Awake() 
     {
         upgradesManager = FindFirstObjectByType<UpgradesManager>();
@@ -21,6 +23,8 @@ public class UpgradeCardSpacing : MonoBehaviour
         statsHandler = FindFirstObjectByType<PlayerStatsHandler>();
 
         cardContainer = transform; //own game object's transform
+
+        virtualCursor = FindFirstObjectByType<VirtualCursor>();
     }
 
     public void Start() 
@@ -81,13 +85,16 @@ public class UpgradeCardSpacing : MonoBehaviour
                             clickedCardData.cardName);
                         
                         //Apply the upgrade to the player here
-                        int playerNumber = 
+                        int playerIndex = 
                             FindFirstObjectByType<VirtualCursor>().controllerSlot - 1;
 
                         statsHandler.ApplyUpgradeToPlayer(
-                            playerNumber, 
+                            playerIndex, 
                             clickedCardData);
                         
+                        virtualCursor.NextPlayer();
+
+                        Debug.Log("Player Index: " + playerIndex);
                         Debug.Log("Upgrades Applied!");
                     });
                 }

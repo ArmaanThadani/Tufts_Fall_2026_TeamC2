@@ -4,7 +4,6 @@ using UnityEngine;
 public class PlayerStatsUI : MonoBehaviour
 {
     public int playerNumber = 1;
-    public TMP_Text playerLabel;
     public TMP_Text hitsText;
     public TMP_Text killsText;
     public TMP_Text healthText;
@@ -13,7 +12,7 @@ public class PlayerStatsUI : MonoBehaviour
 
     void Start()
     {
-        playerLabel.text = "PLAYER " + playerNumber;
+
     }
 
     void Update()
