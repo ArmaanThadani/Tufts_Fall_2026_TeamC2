@@ -26,6 +26,7 @@ public class WeaponDefinition : ScriptableObject
 
     [Header("Dueling Pistol")]
     public GameObject bulletPrefab;
+    public GameObject aimPrefab;
     public float bulletSpeed = 25f;
 
     [Header("Bear Trap")]

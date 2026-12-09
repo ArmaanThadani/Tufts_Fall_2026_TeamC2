@@ -20,6 +20,7 @@ MonoBehaviour:
   uses: 1
   attackRange: 1.5
   bulletPrefab: {fileID: 675941175684493755, guid: 2d151189845ac344f91bb0cc80aec6f6, type: 3}
+  aimPrefab: {fileID: 3877253068506615929, guid: 66e2103b28af1428ca6560a09e6ade69, type: 3}
   bulletSpeed: 25
   trapPrefab: {fileID: 0}
   throwForce: 8
