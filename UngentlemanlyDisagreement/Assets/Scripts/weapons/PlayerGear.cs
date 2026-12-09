@@ -6,6 +6,7 @@ public class PlayerGear : MonoBehaviour
 	private Animator anim;
 	public GameObject gun;
 	public GameObject sword;
+    private GameObject heldAim;
 
     [Header("Player Settings")]
     [SerializeField] private int playerNumber = 1;
@@ -219,6 +220,11 @@ public class PlayerGear : MonoBehaviour
 
         heldModel = null;
 
+        if (heldAim != null)
+            Destroy(heldAim);
+
+        heldAim = null;
+
         WeaponDefinition weapon = GetSelectedWeapon();
 
         if (weapon == null || weapon.heldPrefab == null ||
@@ -228,6 +234,18 @@ public class PlayerGear : MonoBehaviour
         heldModel = Instantiate(weapon.heldPrefab, holdPoint);
         heldModel.transform.localPosition = Vector3.zero;
         heldModel.transform.localRotation = Quaternion.identity;
+
+        if (weapon.weaponType == WeaponType.DuelingPistol &&
+            weapon.aimPrefab != null && attackPoint != null)
+        {
+            // Keep the guide its normal size on the scaled hand bone.
+            heldAim = Instantiate(weapon.aimPrefab,
+                attackPoint.position, attackPoint.rotation);
+            heldAim.transform.Rotate(90f, 0f, 0f);
+            heldAim.transform.position += attackPoint.forward *
+                weapon.aimPrefab.transform.localScale.y;
+            heldAim.transform.SetParent(attackPoint);
+        }
     }
 
     public bool HasActiveWeapon()
