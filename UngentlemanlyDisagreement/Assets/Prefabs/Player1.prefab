@@ -1208,7 +1208,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 3
 --- !u!144 &4560558313021956026
 CharacterJoint:
   m_ObjectHideFlags: 0
@@ -1309,7 +1309,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 3
 --- !u!144 &2426062679866902495
 CharacterJoint:
   m_ObjectHideFlags: 0
@@ -1410,7 +1410,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 3
 --- !u!144 &2713130700954688584
 CharacterJoint:
   m_ObjectHideFlags: 0
@@ -1509,7 +1509,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 3
 --- !u!144 &1057517428984362246
 CharacterJoint:
   m_ObjectHideFlags: 0
@@ -1610,7 +1610,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 3
 --- !u!144 &8993993083920829067
 CharacterJoint:
   m_ObjectHideFlags: 0
@@ -1711,7 +1711,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 3
 --- !u!144 &6182465052692538181
 CharacterJoint:
   m_ObjectHideFlags: 0
@@ -1810,7 +1810,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 3
 --- !u!144 &5784956237861848720
 CharacterJoint:
   m_ObjectHideFlags: 0
@@ -1909,7 +1909,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 3
 --- !u!4 &7142716279908391545 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -7182612732898208452, guid: b34c76ca46862bb438757617d4ea55a3, type: 3}
@@ -1969,7 +1969,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 3
 --- !u!144 &6251367348721412343
 CharacterJoint:
   m_ObjectHideFlags: 0
@@ -2097,7 +2097,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 3
 --- !u!144 &3287567406511716014
 CharacterJoint:
   m_ObjectHideFlags: 0
@@ -2198,7 +2198,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 3
 --- !u!144 &2977485974625318680
 CharacterJoint:
   m_ObjectHideFlags: 0
