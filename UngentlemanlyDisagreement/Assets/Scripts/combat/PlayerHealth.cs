@@ -5,8 +5,7 @@ using UnityEngine;
 public class PlayerHealth : MonoBehaviour
 {
     private float maxHealth;
-    [SerializeField] private float knockbackForce = 15f;
-    [SerializeField] private float knockbackUpwardForce = 8f;
+    
 
     [SerializeField] public int controllerSlot = 1;
 
@@ -41,13 +40,11 @@ public class PlayerHealth : MonoBehaviour
         stats = PlayerStatsHandler.playerStats[controllerSlot - 1];
 
         maxHealth = stats.maxHealth;
-        knockbackForce = stats.knockbackForce;
-        knockbackUpwardForce = stats.knockbackUpwardForce;
 
         currentHealth = maxHealth;
     }
 
-    public void TakeDamage(float damage, Vector3 hitDirection, PlayerHealth attacker = null)
+    public void TakeDamage(float damage, Vector3 hitDirection, PlayerHealth attacker = null, float knockbackForce = 5f, float knockbackUpwardForce = 1.5f)
     {
         if (IsDead || damage <= 0f)
             return;
@@ -69,25 +66,30 @@ public class PlayerHealth : MonoBehaviour
 
             if (ragdoll != null)
             {
+                Debug.Log(
+    name + " received knockback: " +
+    "Force = " + knockbackForce +
+    ", Upward = " + knockbackUpwardForce
+);
+
                 ragdoll.TakeHit(
                     direction,
                     knockbackForce,
-                    knockbackUpwardForce
-                );
+                    knockbackUpwardForce);
             }
-            else
-            {
-                PlayerMovement movement = GetComponent<PlayerMovement>();
+            //else
+            //{
+            //    PlayerMovement movement = GetComponent<PlayerMovement>();
 
-                if (movement != null)
-                {
-                    Vector3 force =
-                        direction * knockbackForce
-                        + Vector3.up * knockbackUpwardForce;
+            //    if (movement != null)
+            //    {
+            //        Vector3 force =
+            //            direction * knockbackForce
+            //            + Vector3.up * knockbackUpwardForce;
 
-                    movement.ApplyKnockback(force, 1f);
-                }
-            }
+            //        movement.ApplyKnockback(force, 1f);
+            //    }
+            //}
         }
 
         Debug.Log(name + " health: " + currentHealth);

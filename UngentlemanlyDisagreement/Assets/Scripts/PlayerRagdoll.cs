@@ -88,10 +88,14 @@ public class PlayerRagdoll : MonoBehaviour
     }
 
     public void TakeHit(
-        Vector3 direction,
-        float force,
-        float upwardForce)
+    Vector3 direction,
+    float force,
+    float upwardForce)
     {
+        // A hit with no force should not activate the ragdoll.
+        if (force <= 0f && upwardForce <= 0f)
+            return;
+
         if (!isRagdolled)
         {
             isRagdolled = true;
@@ -114,6 +118,7 @@ public class PlayerRagdoll : MonoBehaviour
             rootRb.isKinematic = true;
 
             SetRagdollPhysics(true);
+
         }
 
         Rigidbody targetBody = hipsBody;
@@ -121,19 +126,47 @@ public class PlayerRagdoll : MonoBehaviour
         if (targetBody == null && ragdollBodies.Length > 0)
             targetBody = ragdollBodies[0];
 
-        if (targetBody != null)
-        {
-            direction.y = 0f;
+        if (targetBody == null)
+            return;
 
-            if (direction.sqrMagnitude > 0.001f)
-                direction.Normalize();
+        // The incoming direction must be in world space.
+        direction.y = 0f;
 
-            Vector3 impact =
-                direction * force +
-                Vector3.up * upwardForce;
+        if (direction.sqrMagnitude < 0.001f)
+            return;
 
-            targetBody.AddForce(impact, ForceMode.Impulse);
-        }
+        direction.Normalize();
+
+        // Apply the horizontal and vertical impact in world space.
+        //Vector3 impact =
+        //    direction * force +
+        //    Vector3.up * upwardForce;
+
+        Vector3 impact = direction * force;
+
+        Debug.Log(
+    "RAGDOLL IMPACT | " +
+    "Target body: " + targetBody.name +
+    " | Direction: " + direction +
+    " | Force: " + force +
+    " | Impact vector: " + impact +
+    " | Target kinematic: " + targetBody.isKinematic
+);
+
+
+        targetBody.AddForce(impact, ForceMode.Impulse);
+
+        //// Add a small rotational impulse so the ragdoll can topple.
+        //Vector3 torqueAxis =
+        //    Vector3.Cross(Vector3.up, direction);
+
+        //if (torqueAxis.sqrMagnitude > 0.001f)
+        //{
+        //    targetBody.AddTorque(
+        //        torqueAxis.normalized * force * 0.2f,
+        //        ForceMode.Impulse
+        //    );
+        //}
     }
 
     private void FixedUpdate()
@@ -264,6 +297,7 @@ public class PlayerRagdoll : MonoBehaviour
         slowTimer = 0f;
     }
 
+
     private void SetRagdollPhysics(bool active)
     {
         foreach (Collider col in ragdollColliders)
@@ -271,13 +305,26 @@ public class PlayerRagdoll : MonoBehaviour
 
         foreach (Rigidbody body in ragdollBodies)
         {
-            body.isKinematic = !active;
-
+            // Clear velocities while the body is still dynamic.
             if (!active)
             {
+                if (!body.isKinematic)
+                {
+                    body.linearVelocity = Vector3.zero;
+                    body.angularVelocity = Vector3.zero;
+                }
+            }
+            else
+            {
+                // Start each ragdoll body without inherited motion.
+                body.isKinematic = false;
                 body.linearVelocity = Vector3.zero;
                 body.angularVelocity = Vector3.zero;
+                continue;
             }
+
+            body.isKinematic = true;
         }
     }
+
 }

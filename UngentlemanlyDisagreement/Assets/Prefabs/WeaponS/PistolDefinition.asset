@@ -16,8 +16,10 @@ MonoBehaviour:
   weaponType: 1
   worldPrefab: {fileID: 6897159692544166364, guid: 7bdf351266737c241bde30e0c4d74fd3, type: 3}
   heldPrefab: {fileID: 6897159692544166364, guid: 7bdf351266737c241bde30e0c4d74fd3, type: 3}
-  damage: 15
+  damage: 20
   uses: 1
+  knockbackForce: 5
+  knockbackUpwardForce: 1.5
   attackRange: 1.5
   bulletPrefab: {fileID: 675941175684493755, guid: 2d151189845ac344f91bb0cc80aec6f6, type: 3}
   aimPrefab: {fileID: 3877253068506615929, guid: 66e2103b28af1428ca6560a09e6ade69, type: 3}

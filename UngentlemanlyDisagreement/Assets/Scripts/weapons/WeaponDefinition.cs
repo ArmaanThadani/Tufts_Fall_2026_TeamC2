@@ -21,6 +21,9 @@ public class WeaponDefinition : ScriptableObject
     public float damage = 10f;
     public int uses = 1;
 
+    public float knockbackForce = 5f;
+    public float knockbackUpwardForce = 1.5f;
+
     [Header("Sword")]
     public float attackRange = 1.5f;
 

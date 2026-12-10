@@ -37,13 +37,13 @@ public class PlayerMovement : MonoBehaviour
         controllerSlot = slot;
     }
 
-    public void ApplyKnockback(Vector3 force, float duration)
-    {
-        rb.AddForce(force, ForceMode.Impulse);
-        knockbackTimer = duration;
+    //public void ApplyKnockback(Vector3 force, float duration)
+    //{
+    //    rb.AddForce(force, ForceMode.Impulse);
+    //    knockbackTimer = duration;
 
 
-    }
+    //}
 
     private void Awake()
     {

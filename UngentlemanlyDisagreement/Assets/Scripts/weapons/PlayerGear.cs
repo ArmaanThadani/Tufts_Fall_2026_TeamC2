@@ -312,10 +312,17 @@ public class PlayerGear : MonoBehaviour
                 continue;
 
             Vector3 direction =
-                target.transform.position - transform.position;
+            target.transform.position - transform.position;
 
             direction.y = 0f;
-            target.TakeDamage(weapon.damage, direction, GetComponent<PlayerHealth>());
+
+            target.TakeDamage(
+                weapon.damage,
+                direction,
+                GetComponent<PlayerHealth>(),
+                weapon.knockbackForce,
+                weapon.knockbackUpwardForce
+            );
         }
     }
 

@@ -15,6 +15,9 @@ public class PlayerCombat : MonoBehaviour
     private float punchDamage;
     private float attackCooldown;
 
+    [Header("Punch Knockback")]
+    [SerializeField] private float PunchKnockbackForce = 5f;
+    [SerializeField] private float PunchUpwardForce = 2f;
     private PlayerGear playerGear;
 
     private float nextAttackTime;
@@ -116,9 +119,16 @@ public class PlayerCombat : MonoBehaviour
                 continue;
 
             Vector3 direction =
-                target.transform.position - transform.position;
+    target.transform.position - transform.position;
 
-            //direction.y = 0f;
+            direction.y = 0f;
+
+            Debug.Log(
+                "ATTACKER position: " + transform.position +
+                " | VICTIM position: " + target.transform.position +
+                " | VICTIM forward: " + target.transform.forward +
+                " | HIT direction: " + direction.normalized
+            );
 
             //// Only hit opponents in front of this player.
             //if (Vector3.Dot(transform.forward, direction) <= 0f)
@@ -127,7 +137,7 @@ public class PlayerCombat : MonoBehaviour
             //if (!hitPlayers.Add(target))
             //    continue;
 
-            target.TakeDamage(punchDamage, direction, GetComponent<PlayerHealth>());
+            target.TakeDamage(punchDamage, direction, GetComponent<PlayerHealth>(), PunchKnockbackForce, PunchUpwardForce);
 
             Debug.Log(name + " hit " + target.name);
         }
