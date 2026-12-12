@@ -23,6 +23,8 @@ public class PlayerRagdoll : MonoBehaviour
 
     private Rigidbody[] ragdollBodies;
     private Collider[] ragdollColliders;
+    private Collider[] rootColliders;
+
     [SerializeField] private Rigidbody hipsBody;
 
     private bool isRagdolled;
@@ -56,7 +58,8 @@ public class PlayerRagdoll : MonoBehaviour
 
             if (hipsBody == null &&
                 (boneName.Contains("hips") ||
-                 boneName.Contains("pelvis")))
+                 boneName.Contains("pelvis") ||
+                 boneName.Contains("boneroot")))
             {
                 hipsBody = body;
             }
@@ -74,7 +77,6 @@ public class PlayerRagdoll : MonoBehaviour
             if (col.attachedRigidbody == rootRb)
                 continue;
 
-            // Only use colliders belonging to ragdoll bodies.
             if (col.attachedRigidbody != null &&
                 bodies.Contains(col.attachedRigidbody))
             {
@@ -84,15 +86,25 @@ public class PlayerRagdoll : MonoBehaviour
 
         ragdollColliders = colliders.ToArray();
 
+        // Keep the main player collider from fighting the ragdoll bones.
+        List<Collider> mainColliders = new List<Collider>();
+        foreach (Collider col in allColliders)
+        {
+            if (col.attachedRigidbody == rootRb)
+                mainColliders.Add(col);
+        }
+        rootColliders = mainColliders.ToArray();
+
+        // Ragdoll bones should collide with the environment, not each other.
+        IgnoreRagdollSelfCollisions();
         SetRagdollPhysics(false);
     }
 
     public void TakeHit(
-    Vector3 direction,
-    float force,
-    float upwardForce)
+        Vector3 direction,
+        float force,
+        float upwardForce)
     {
-        // A hit with no force should not activate the ragdoll.
         if (force <= 0f && upwardForce <= 0f)
             return;
 
@@ -115,10 +127,21 @@ public class PlayerRagdoll : MonoBehaviour
             if (movement != null)
                 movement.enabled = false;
 
+            // Clear root motion before enabling ragdoll physics.
+            rootRb.linearVelocity = Vector3.zero;
+            rootRb.angularVelocity = Vector3.zero;
             rootRb.isKinematic = true;
 
+            // Activate the ragdoll while avoiding collisions between its own
+            // bones and between the bones and the main player collider.
             SetRagdollPhysics(true);
 
+            // Start the ragdoll without carrying over old motion.
+            foreach (Rigidbody body in ragdollBodies)
+            {
+                body.linearVelocity = Vector3.zero;
+                body.angularVelocity = Vector3.zero;
+            }
         }
 
         Rigidbody targetBody = hipsBody;
@@ -127,9 +150,13 @@ public class PlayerRagdoll : MonoBehaviour
             targetBody = ragdollBodies[0];
 
         if (targetBody == null)
+        {
+            Debug.LogWarning(
+                "RAGDOLL: No ragdoll Rigidbody was found."
+            );
             return;
+        }
 
-        // The incoming direction must be in world space.
         direction.y = 0f;
 
         if (direction.sqrMagnitude < 0.001f)
@@ -137,36 +164,42 @@ public class PlayerRagdoll : MonoBehaviour
 
         direction.Normalize();
 
-        // Apply the horizontal and vertical impact in world space.
-        //Vector3 impact =
-        //    direction * force +
-        //    Vector3.up * upwardForce;
-
         Vector3 impact = direction * force;
 
         Debug.Log(
-    "RAGDOLL IMPACT | " +
-    "Target body: " + targetBody.name +
-    " | Direction: " + direction +
-    " | Force: " + force +
-    " | Impact vector: " + impact +
-    " | Target kinematic: " + targetBody.isKinematic
-);
+            "RAGDOLL TEST | Target: " + targetBody.name +
+            " | Direction: " + direction +
+            " | Applied impact: " + impact
+        );
 
-
+        // Apply horizontal knockback only. The direction has been flattened
+        // above, so this impulse does not add any vertical force.
         targetBody.AddForce(impact, ForceMode.Impulse);
+    }
 
-        //// Add a small rotational impulse so the ragdoll can topple.
-        //Vector3 torqueAxis =
-        //    Vector3.Cross(Vector3.up, direction);
+    private void IgnoreRagdollSelfCollisions()
+    {
+        for (int i = 0; i < ragdollColliders.Length; i++)
+        {
+            Collider first = ragdollColliders[i];
+            if (first == null)
+                continue;
 
-        //if (torqueAxis.sqrMagnitude > 0.001f)
-        //{
-        //    targetBody.AddTorque(
-        //        torqueAxis.normalized * force * 0.2f,
-        //        ForceMode.Impulse
-        //    );
-        //}
+            // Ignore collisions between every pair of ragdoll colliders.
+            for (int j = i + 1; j < ragdollColliders.Length; j++)
+            {
+                Collider second = ragdollColliders[j];
+                if (second != null)
+                    Physics.IgnoreCollision(first, second, true);
+            }
+
+            // Ignore the main capsule/body collider on this same player.
+            foreach (Collider rootCollider in rootColliders)
+            {
+                if (rootCollider != null)
+                    Physics.IgnoreCollision(first, rootCollider, true);
+            }
+        }
     }
 
     private void FixedUpdate()
@@ -183,8 +216,6 @@ public class PlayerRagdoll : MonoBehaviour
         if (!grounded)
             hasLeftGround = true;
 
-        // A landing or a nearly motionless ragdoll can
-        // begin the recovery countdown.
         bool canRecover = grounded || movingSlowly;
 
         if (canRecover)
@@ -199,7 +230,6 @@ public class PlayerRagdoll : MonoBehaviour
         }
         else
         {
-            // Keep waiting while tumbling or hitting walls.
             recoveryTimer = -1f;
         }
     }
@@ -244,13 +274,11 @@ public class PlayerRagdoll : MonoBehaviour
 
             Bounds bounds = col.bounds;
 
-            Vector3 origin = bounds.center;
-
             float distance =
                 bounds.extents.y + groundCheckExtraDistance;
 
             if (Physics.Raycast(
-                origin,
+                bounds.center,
                 Vector3.down,
                 distance,
                 groundLayers,
@@ -265,8 +293,6 @@ public class PlayerRagdoll : MonoBehaviour
 
     private void Recover()
     {
-        // Place the player root at the ragdoll's final
-        // horizontal position before restoring animation.
         if (hipsBody != null)
         {
             Vector3 rootOffset =
@@ -297,34 +323,34 @@ public class PlayerRagdoll : MonoBehaviour
         slowTimer = 0f;
     }
 
-
     private void SetRagdollPhysics(bool active)
     {
         foreach (Collider col in ragdollColliders)
             col.enabled = active;
 
+        // Reapply after enabling colliders, since Unity can reset ignored
+        // collision pairs when collider objects are disabled or re-enabled.
+        if (active)
+            IgnoreRagdollSelfCollisions();
+
         foreach (Rigidbody body in ragdollBodies)
         {
-            // Clear velocities while the body is still dynamic.
-            if (!active)
+            if (active)
+            {
+                body.isKinematic = false;
+                body.linearVelocity = Vector3.zero;
+                body.angularVelocity = Vector3.zero;
+            }
+            else
             {
                 if (!body.isKinematic)
                 {
                     body.linearVelocity = Vector3.zero;
                     body.angularVelocity = Vector3.zero;
                 }
-            }
-            else
-            {
-                // Start each ragdoll body without inherited motion.
-                body.isKinematic = false;
-                body.linearVelocity = Vector3.zero;
-                body.angularVelocity = Vector3.zero;
-                continue;
-            }
 
-            body.isKinematic = true;
+                body.isKinematic = true;
+            }
         }
     }
-
 }
