@@ -396,6 +396,8 @@ public class PlayerGear : MonoBehaviour
             return;
         }
 
+        anim.SetTrigger("Throw");
+
         GameObject bottle = Instantiate(
             weapon.bottlePrefab,
             dropPoint.position,
