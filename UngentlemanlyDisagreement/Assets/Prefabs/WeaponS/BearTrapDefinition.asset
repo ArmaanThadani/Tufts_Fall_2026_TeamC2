@@ -18,10 +18,24 @@ MonoBehaviour:
   heldPrefab: {fileID: 4405704501898403951, guid: 96641851532da4e4dadb27b91e8fe1ea, type: 3}
   damage: 10
   uses: 1
+  knockbackForce: 5
+  knockbackUpwardForce: 1.5
   attackRange: 1.5
   bulletPrefab: {fileID: 0}
+  aimPrefab: {fileID: 0}
   bulletSpeed: 25
   trapPrefab: {fileID: 4405704501898403951, guid: 96641851532da4e4dadb27b91e8fe1ea, type: 3}
   throwForce: 8
   throwUpwardForce: 4
   escapePresses: 8
+  bottlePrefab: {fileID: 0}
+  splashRadius: 3
+  bicyclePrefab: {fileID: 0}
+  bicycleRideDuration: 8
+  bicycleRideSpeed: 15
+  bicycleHitRadius: 1.5
+  bicycleBellRadius: 4
+  bicycleHitDamage: 10
+  bicycleKnockbackForce: 8
+  bicycleKnockbackUpwardForce: 2
+  bicycleBellClip: {fileID: 0}

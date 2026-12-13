@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: PennyBicycle
   m_EditorClassIdentifier: Assembly-CSharp::WeaponDefinition
   weaponName: New Weapon
-  weaponType: 0
+  weaponType: 4
   worldPrefab: {fileID: 1126850423226751839, guid: cc011dcb5f846664e8762311c7aaea6e, type: 3}
   heldPrefab: {fileID: 1126850423226751839, guid: cc011dcb5f846664e8762311c7aaea6e, type: 3}
   damage: 10
@@ -32,7 +32,7 @@ MonoBehaviour:
   splashRadius: 3
   bicyclePrefab: {fileID: 1126850423226751839, guid: 601f74515c36a3c45a91548237401df6, type: 3}
   bicycleRideDuration: 8
-  bicycleRideSpeed: 8
+  bicycleRideSpeed: 15
   bicycleHitRadius: 1.5
   bicycleBellRadius: 4
   bicycleHitDamage: 10
