@@ -33,6 +33,8 @@ public class GameRoomSpawner : MonoBehaviour
                 spawnPoint.rotation
             );
 
+			player.GetComponent<PlayerHeadFeatures>().SelectPlayerFeatures(i);
+
             PlayerControllerAssignment assignment =
                 player.GetComponent<PlayerControllerAssignment>();
 
