@@ -4,7 +4,8 @@ public enum WeaponType
 {
     Sword,
     DuelingPistol,
-    BearTrap
+    BearTrap,
+    ChampagneBottle
 }
 
 [CreateAssetMenu(fileName = "New Weapon", menuName = "Game/Weapon")]
@@ -37,4 +38,8 @@ public class WeaponDefinition : ScriptableObject
     public float throwForce = 8f;
     public float throwUpwardForce = 4f;
     public int escapePresses = 12;
+
+    [Header("Champagne Bottle")]
+    public GameObject bottlePrefab;
+    public float splashRadius = 3f;
 }

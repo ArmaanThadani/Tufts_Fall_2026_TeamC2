@@ -66,11 +66,6 @@ public class PlayerHealth : MonoBehaviour
 
             if (ragdoll != null)
             {
-                Debug.Log(
-    name + " received knockback: " +
-    "Force = " + knockbackForce +
-    ", Upward = " + knockbackUpwardForce
-);
 
                 ragdoll.TakeHit(
                     direction,

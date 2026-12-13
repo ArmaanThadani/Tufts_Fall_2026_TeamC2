@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e012d853d28dac438801e74f09f738d, type: 3}
+  m_Name: ChampagneBottleDefinition
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponDefinition
+  weaponName: Champagne Bottle
+  weaponType: 3
+  worldPrefab: {fileID: 8326734345444470351, guid: f08a116fb621e4747b0b79da9de4de38, type: 3}
+  heldPrefab: {fileID: 8326734345444470351, guid: f08a116fb621e4747b0b79da9de4de38, type: 3}
+  damage: 25
+  uses: 1
+  knockbackForce: 150
+  knockbackUpwardForce: 150
+  attackRange: 5
+  bulletPrefab: {fileID: 0}
+  aimPrefab: {fileID: 0}
+  bulletSpeed: 25
+  trapPrefab: {fileID: 0}
+  throwForce: 10
+  throwUpwardForce: 5
+  escapePresses: 5
+  bottlePrefab: {fileID: 2455979111905387531, guid: 6c8a1433f7d1449a88265c5bd98e52de, type: 3}
+  splashRadius: 5

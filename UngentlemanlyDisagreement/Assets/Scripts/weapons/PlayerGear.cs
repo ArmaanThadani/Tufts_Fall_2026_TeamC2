@@ -275,14 +275,19 @@ public class PlayerGear : MonoBehaviour
             case WeaponType.BearTrap:
                 ThrowTrap(weapon);
                 break;
+
+            case WeaponType.ChampagneBottle:
+                ThrowBottle(weapon);
+                break;
         }
 
         item.usesRemaining--;
 
         if (item.usesRemaining <= 0)
         {
-            bool wasTrap = weapon.weaponType == WeaponType.BearTrap;
-            DiscardSelectedWeapon(wasTrap);
+            bool wasThrown = weapon.weaponType == WeaponType.BearTrap ||
+                             weapon.weaponType == WeaponType.ChampagneBottle;
+            DiscardSelectedWeapon(wasThrown);
         }
     }
 
@@ -383,7 +388,28 @@ public class PlayerGear : MonoBehaviour
         }
     }
 
-    private void DiscardSelectedWeapon(bool wasTrapThrown)
+    private void ThrowBottle(WeaponDefinition weapon)
+    {
+        if (dropPoint == null || weapon.bottlePrefab == null)
+        {
+            Debug.LogWarning(name + ": Bottle setup is missing.");
+            return;
+        }
+
+        anim.SetTrigger("Throw");
+
+        GameObject bottle = Instantiate(
+            weapon.bottlePrefab,
+            dropPoint.position,
+            transform.rotation);
+
+        bottle.GetComponent<ChampagneBottle>().Initialize(weapon, gameObject);
+        bottle.GetComponent<Rigidbody>().linearVelocity =
+            transform.forward * weapon.throwForce
+            + Vector3.up * weapon.throwUpwardForce;
+    }
+
+    private void DiscardSelectedWeapon(bool wasThrown)
     {
         GearItem item = gearSlots[selectedSlot];
 
@@ -398,8 +424,8 @@ public class PlayerGear : MonoBehaviour
         heldModel = null;
         gearSlots[selectedSlot] = null;
 
-        // A thrown trap stays in the world instead of being dropped.
-        if (!wasTrapThrown && weapon.worldPrefab != null)
+        // Thrown weapons are consumed instead of dropping another copy.
+        if (!wasThrown && weapon.worldPrefab != null)
         {
             Vector3 position = dropPoint != null
                 ? dropPoint.position
