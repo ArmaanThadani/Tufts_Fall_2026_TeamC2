@@ -157,6 +157,7 @@ public class PlayerRagdoll : MonoBehaviour
             return;
         }
 
+        // Calculate horizontal knockback direction.
         direction.y = 0f;
 
         if (direction.sqrMagnitude < 0.001f)
@@ -164,17 +165,24 @@ public class PlayerRagdoll : MonoBehaviour
 
         direction.Normalize();
 
+        // Combine horizontal and upward forces.
         Vector3 impact = direction * force;
+        impact += Vector3.up * upwardForce;
 
-        Debug.Log(
-            "RAGDOLL TEST | Target: " + targetBody.name +
-            " | Direction: " + direction +
-            " | Applied impact: " + impact
+        // Apply horizontal and upward knockback.
+        targetBody.AddForce(impact, ForceMode.Impulse);
+
+        // Apply rotational torque to make the ragdoll tumble.
+        Vector3 torqueDirection = Vector3.Cross(
+            Vector3.up,
+            direction
         );
 
-        // Apply horizontal knockback only. The direction has been flattened
-        // above, so this impulse does not add any vertical force.
-        targetBody.AddForce(impact, ForceMode.Impulse);
+        targetBody.AddTorque(
+            torqueDirection * force,
+            ForceMode.Impulse
+        );
+
     }
 
     private void IgnoreRagdollSelfCollisions()

@@ -343,8 +343,8 @@ MonoBehaviour:
   controllerSlot: 1
   triggerThreshold: 0.5
   attackPoint: {fileID: 1227437676466167925}
-  PunchKnockbackForce: 50
-  PunchUpwardForce: 50
+  PunchKnockbackForce: 150
+  PunchUpwardForce: 150
 --- !u!114 &563788742928315945
 MonoBehaviour:
   m_ObjectHideFlags: 0
