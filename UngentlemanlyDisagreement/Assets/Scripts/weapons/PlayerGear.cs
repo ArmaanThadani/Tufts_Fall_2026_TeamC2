@@ -3,9 +3,9 @@ using UnityEngine;
 
 public class PlayerGear : MonoBehaviour
 {
-	private Animator anim;
-	public GameObject gun;
-	public GameObject sword;
+    private Animator anim;
+    public GameObject gun;
+    public GameObject sword;
     private GameObject heldAim;
 
     [Header("Player Settings")]
@@ -60,12 +60,12 @@ public class PlayerGear : MonoBehaviour
     private void Start()
     {
         RefreshHeldModel();
-		anim = GetComponentInChildren<Animator>();
-		gun.SetActive(false);
-		sword.SetActive(false);
+        anim = GetComponentInChildren<Animator>();
+        gun.SetActive(false);
+        sword.SetActive(false);
 
-	}
-	
+    }
+
 
     private void Update()
     {
@@ -279,6 +279,10 @@ public class PlayerGear : MonoBehaviour
             case WeaponType.ChampagneBottle:
                 ThrowBottle(weapon);
                 break;
+
+            case WeaponType.PennyfarthingBicycle:
+                UseBicycle(weapon);
+                break;
         }
 
         item.usesRemaining--;
@@ -286,7 +290,8 @@ public class PlayerGear : MonoBehaviour
         if (item.usesRemaining <= 0)
         {
             bool wasThrown = weapon.weaponType == WeaponType.BearTrap ||
-                             weapon.weaponType == WeaponType.ChampagneBottle;
+                             weapon.weaponType == WeaponType.ChampagneBottle ||
+                             weapon.weaponType == WeaponType.PennyfarthingBicycle;
             DiscardSelectedWeapon(wasThrown);
         }
     }
@@ -339,7 +344,7 @@ public class PlayerGear : MonoBehaviour
             return;
         }
 
-		anim.SetTrigger("PistolFire");
+        anim.SetTrigger("PistolFire");
 
         GameObject bullet = Instantiate(
             weapon.bulletPrefab,
@@ -407,6 +412,60 @@ public class PlayerGear : MonoBehaviour
         bottle.GetComponent<Rigidbody>().linearVelocity =
             transform.forward * weapon.throwForce
             + Vector3.up * weapon.throwUpwardForce;
+    }
+
+
+    private void UseBicycle(WeaponDefinition weapon)
+    {
+        if (weapon.bicyclePrefab == null)
+        {
+            Debug.LogWarning(name + ": Bicycle prefab is missing.");
+            return;
+        }
+
+        anim.SetBool("biking", true);
+
+        Vector3 spawnPosition = transform.position + transform.forward * 1.25f;
+        Vector3 flatForward = Vector3.ProjectOnPlane(transform.forward, Vector3.up);
+        if (flatForward.sqrMagnitude < 0.001f)
+            flatForward = Vector3.forward;
+
+        Quaternion spawnRotation = Quaternion.LookRotation(
+            flatForward.normalized, Vector3.up);
+
+        GameObject bicycle = Instantiate(
+            weapon.bicyclePrefab, spawnPosition, spawnRotation);
+
+        PennyfarthingRide ride = bicycle.GetComponent<PennyfarthingRide>();
+
+        if (ride == null)
+        {
+            Debug.LogError(
+                "Bicycle prefab needs a PennyfarthingRide component.");
+            Destroy(bicycle);
+            return;
+        }
+
+        PlayerMovement playerMovement = GetComponent<PlayerMovement>();
+        PlayerHealth playerHealth = GetComponent<PlayerHealth>();
+
+        ride.Initialize(
+            transform,
+            playerMovement,
+            playerHealth,
+            weapon.bicycleRideDuration,
+            weapon.bicycleRideSpeed,
+            weapon.bicycleHitRadius,
+            weapon.bicycleBellRadius,
+            weapon.bicycleHitDamage,
+            weapon.bicycleKnockbackForce,
+            weapon.bicycleKnockbackUpwardForce,
+            weapon.bicycleBellClip);
+    }
+
+    public void StopBicycle()
+    {
+        anim.SetBool("biking", false);
     }
 
     private void DiscardSelectedWeapon(bool wasThrown)

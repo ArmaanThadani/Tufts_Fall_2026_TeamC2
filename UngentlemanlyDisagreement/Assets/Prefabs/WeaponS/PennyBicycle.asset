@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e012d853d28dac438801e74f09f738d, type: 3}
+  m_Name: PennyBicycle
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponDefinition
+  weaponName: New Weapon
+  weaponType: 0
+  worldPrefab: {fileID: 1126850423226751839, guid: cc011dcb5f846664e8762311c7aaea6e, type: 3}
+  heldPrefab: {fileID: 1126850423226751839, guid: cc011dcb5f846664e8762311c7aaea6e, type: 3}
+  damage: 10
+  uses: 1
+  knockbackForce: 5
+  knockbackUpwardForce: 1.5
+  attackRange: 1.5
+  bulletPrefab: {fileID: 0}
+  aimPrefab: {fileID: 0}
+  bulletSpeed: 25
+  trapPrefab: {fileID: 0}
+  throwForce: 8
+  throwUpwardForce: 4
+  escapePresses: 12
+  bottlePrefab: {fileID: 0}
+  splashRadius: 3
+  bicyclePrefab: {fileID: 1126850423226751839, guid: 601f74515c36a3c45a91548237401df6, type: 3}
+  bicycleRideDuration: 8
+  bicycleRideSpeed: 8
+  bicycleHitRadius: 1.5
+  bicycleBellRadius: 4
+  bicycleHitDamage: 10
+  bicycleKnockbackForce: 8
+  bicycleKnockbackUpwardForce: 2
+  bicycleBellClip: {fileID: 8300000, guid: bfb363166c4071448a8282963d78f004, type: 3}

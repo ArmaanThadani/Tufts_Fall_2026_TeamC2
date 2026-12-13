@@ -5,7 +5,8 @@ public enum WeaponType
     Sword,
     DuelingPistol,
     BearTrap,
-    ChampagneBottle
+    ChampagneBottle,
+    PennyfarthingBicycle
 }
 
 [CreateAssetMenu(fileName = "New Weapon", menuName = "Game/Weapon")]
@@ -42,4 +43,15 @@ public class WeaponDefinition : ScriptableObject
     [Header("Champagne Bottle")]
     public GameObject bottlePrefab;
     public float splashRadius = 3f;
+
+    [Header("Pennyfarthing Bicycle")]
+    public GameObject bicyclePrefab;
+    public float bicycleRideDuration = 8f;
+    public float bicycleRideSpeed = 8f;
+    public float bicycleHitRadius = 1.5f;
+    public float bicycleBellRadius = 4f;
+    public float bicycleHitDamage = 10f;
+    public float bicycleKnockbackForce = 8f;
+    public float bicycleKnockbackUpwardForce = 2f;
+    public AudioClip bicycleBellClip;
 }
