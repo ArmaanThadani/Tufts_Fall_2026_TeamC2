@@ -129,7 +129,6 @@ GameObject:
   - component: {fileID: 3189802928001361914}
   - component: {fileID: -6471742634379465455}
   - component: {fileID: 1695460932844474138}
-  - component: {fileID: 6604013090763534503}
   - component: {fileID: 3666685861719959429}
   - component: {fileID: 7455193849245874591}
   - component: {fileID: 563788742928315945}
@@ -303,18 +302,6 @@ MonoBehaviour:
   cam: {fileID: 0}
   speed: 100
   turnSmoothTime: 0.1
---- !u!114 &6604013090763534503
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3062953755708817196}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 70efc548750254c9c820dd4054db7ba2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TargetGroupAutoRegister
 --- !u!114 &3666685861719959429
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -399,6 +386,7 @@ MonoBehaviour:
     m_Bits: 0
   groundCheckExtraDistance: 0.1
   hipsBody: {fileID: 1024149733124433809}
+  recoveryInvulnerabilityDuration: 1
 --- !u!114 &7944499669426372388
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2060,6 +2048,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2509462772165327796, guid: b34c76ca46862bb438757617d4ea55a3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1024149733124433809}
+    - targetCorrespondingSourceObject: {fileID: 2509462772165327796, guid: b34c76ca46862bb438757617d4ea55a3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3101302920721695599}
     - targetCorrespondingSourceObject: {fileID: -5989715287560284769, guid: b34c76ca46862bb438757617d4ea55a3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2964365787614848619}
@@ -2912,6 +2903,18 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 3
+--- !u!114 &3101302920721695599
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6746772959996310769}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70efc548750254c9c820dd4054db7ba2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TargetGroupAutoRegister
 --- !u!4 &7142716279908391545 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -7182612732898208452, guid: b34c76ca46862bb438757617d4ea55a3, type: 3}

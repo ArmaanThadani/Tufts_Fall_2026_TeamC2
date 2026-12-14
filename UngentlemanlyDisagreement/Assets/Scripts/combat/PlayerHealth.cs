@@ -49,6 +49,12 @@ public class PlayerHealth : MonoBehaviour
         if (IsDead || damage <= 0f)
             return;
 
+        PlayerRagdoll ragdoll =
+    GetComponent<PlayerRagdoll>();
+
+        if (ragdoll != null && !ragdoll.CanBeHit)
+            return;
+
         if (attacker != null && attacker != this)
             attacker.hits++;
 
@@ -62,7 +68,6 @@ public class PlayerHealth : MonoBehaviour
         {
             direction.Normalize();
 
-            PlayerRagdoll ragdoll = GetComponent<PlayerRagdoll>();
 
             if (ragdoll != null)
             {
