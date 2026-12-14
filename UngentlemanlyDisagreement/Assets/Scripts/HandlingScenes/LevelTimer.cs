@@ -4,22 +4,39 @@ using UnityEngine.SceneManagement;
 
 public class LevelTimer : MonoBehaviour
 {
-    private float timeRemaining = 180;
+    private float timeRemaining = 10;
 
     private TMP_Text timerText;
+
+    public GameObject ScoreBoard;
+
+    private bool levelFinished = false;
 
     void Start()
     {
         timerText = GetComponent<TMP_Text>();
+        ScoreBoard.SetActive(false);
     }
 
-    void FixedUpdate()
+    void Update()
     {
+        if (levelFinished == true) return;
+
         timeRemaining -= Time.deltaTime;
 
         if (timeRemaining <= 0f)
         {
-            FindFirstObjectByType<ScenesManager>().UpgradeScene();
+            //updates all the points of the player
+            foreach (PlayerHealth health in FindObjectsByType<PlayerHealth>(FindObjectsSortMode.None))
+            {
+                health.UpdatePoints();
+            }
+
+            ScoreBoard.SetActive(true);
+
+            ScoreBoard.GetComponentInChildren<ScoreBoardManager>(true).GetScores();
+
+            levelFinished = true;
             return;
         }
 

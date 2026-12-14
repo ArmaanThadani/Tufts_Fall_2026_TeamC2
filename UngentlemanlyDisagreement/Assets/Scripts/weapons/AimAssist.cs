@@ -11,14 +11,4 @@ public class AimAssist : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
     }
-
-    void Start()
-    {
-        
-    }
-
-    void Update()
-    {
-        
-    }
 }

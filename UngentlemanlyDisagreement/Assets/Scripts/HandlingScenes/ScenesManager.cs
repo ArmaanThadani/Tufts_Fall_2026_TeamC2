@@ -15,6 +15,10 @@ public class ScenesManager : MonoBehaviour
 	public AudioSource soundFX3;
 	public AudioSource soundFX4;
 
+	public void UpgradeSceneGlobal()
+	{
+		FindFirstObjectByType<ScenesManager>().UpgradeScene();
+	}
 	public void NextLevel()
 	{
 		SceneManager.LoadScene(levels[levelCounter]);

@@ -128,4 +128,9 @@ public class PlayerHealth : MonoBehaviour
 
         currentHealth = Mathf.Min(maxHealth, currentHealth + amount);
     }
+
+    public void UpdatePoints() 
+    {
+        stats.points += kills * 10 + hits * 1;
+    }
 }
