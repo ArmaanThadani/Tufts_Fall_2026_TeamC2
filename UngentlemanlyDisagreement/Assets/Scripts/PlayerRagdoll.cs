@@ -16,7 +16,8 @@ public class PlayerRagdoll : MonoBehaviour
     [SerializeField] private float groundCheckExtraDistance = 0.1f;
 
     public bool IsRagdolled => isRagdolled;
-
+    public bool CanBeHit =>
+        !isRagdolled && Time.time >= invulnerableUntil;
     private Vector3 hipsRootOffset;
     private Animator anim;
     private PlayerMovement movement;
@@ -33,6 +34,9 @@ public class PlayerRagdoll : MonoBehaviour
     private bool hasLeftGround;
     private float recoveryTimer = -1f;
     private float slowTimer;
+
+    [SerializeField] private float recoveryInvulnerabilityDuration = 1f;
+    private float invulnerableUntil;
 
     private void Awake()
     {
@@ -107,6 +111,9 @@ public class PlayerRagdoll : MonoBehaviour
         float force,
         float upwardForce)
     {
+        if (!CanBeHit)
+            return;
+
         if (force <= 0f && upwardForce <= 0f)
             return;
 
@@ -186,6 +193,17 @@ public class PlayerRagdoll : MonoBehaviour
         );
 
     }
+
+    //private void LateUpdate()
+    //{
+    //    if (!isRagdolled || hipsBody == null)
+    //        return;
+
+    //    Vector3 rootOffset =
+    //        transform.TransformVector(hipsRootOffset);
+
+    //    transform.position = hipsBody.position - rootOffset;
+    //}
 
     private void IgnoreRagdollSelfCollisions()
     {
@@ -312,6 +330,8 @@ public class PlayerRagdoll : MonoBehaviour
         }
 
         SetRagdollPhysics(false);
+        invulnerableUntil =
+    Time.time + recoveryInvulnerabilityDuration;
 
         rootRb.isKinematic = false;
         rootRb.linearVelocity = Vector3.zero;

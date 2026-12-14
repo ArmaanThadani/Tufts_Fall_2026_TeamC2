@@ -9,9 +9,6 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float jumpAnimationDelay = 0.2f;
     private float jumpAnimationTimer = 0f;
 
-    private bool hasLeftGround = false;
-    private bool waitingForLanding = false;
-
     private bool hasJumped = false;
 
     [Header("Player Settings")]
@@ -153,33 +150,21 @@ public class PlayerMovement : MonoBehaviour
 
         }
 
-        if (jumpPressed && IsGrounded() && !waitingForLanding)
+        if (jumpPressed && IsGrounded())
         {
             velocity = rb.linearVelocity;
             velocity.y = 0f;
             rb.linearVelocity = velocity;
 
             rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
-
-            anim.SetBool("jumping", true);
-
-            waitingForLanding = true;
-            hasLeftGround = false;
-        }
-
-        // Wait until the player has actually left the ground.
-        if (waitingForLanding && !IsGrounded())
-        {
-            hasLeftGround = true;
         }
 
         // Once the player has left the ground and landed, end the animation.
-        if (waitingForLanding && hasLeftGround && IsGrounded())
+        if (IsGrounded())
         {
             anim.SetBool("jumping", false);
-
-            waitingForLanding = false;
-            hasLeftGround = false;
+        } else {
+            anim.SetBool("jumping", true);
         }
 
         jumpPressed = false;

@@ -8,6 +8,10 @@ public class PlayerGear : MonoBehaviour
     public GameObject sword;
     private GameObject heldAim;
 
+    private bool ridingBicycle;
+
+    public bool IsRidingBicycle => ridingBicycle;
+
     [Header("Player Settings")]
     [SerializeField] private int playerNumber = 1;
 
@@ -94,6 +98,9 @@ public class PlayerGear : MonoBehaviour
 
         //if (!Input.GetKeyDown(pickupButton))
         //    return;
+
+        if (ridingBicycle)
+            return;
 
         WeaponSpawner nearest = FindNearestAvailableSpawner();
 
@@ -362,6 +369,7 @@ public class PlayerGear : MonoBehaviour
         }
 
         anim.SetTrigger("PistolFire");
+
         PlayWeaponSound(weapon.attackSound, weapon.soundVolume);
 
         GameObject bullet = Instantiate(
@@ -441,7 +449,6 @@ public class PlayerGear : MonoBehaviour
             return;
         }
 
-        anim.SetBool("biking", true);
 
         Vector3 spawnPosition = transform.position + transform.forward * 1.25f;
         Vector3 flatForward = Vector3.ProjectOnPlane(transform.forward, Vector3.up);
@@ -464,6 +471,10 @@ public class PlayerGear : MonoBehaviour
             return;
         }
 
+        ridingBicycle = true;
+
+        anim.SetBool("biking", true);
+
         PlayerMovement playerMovement = GetComponent<PlayerMovement>();
         PlayerHealth playerHealth = GetComponent<PlayerHealth>();
 
@@ -484,13 +495,13 @@ public class PlayerGear : MonoBehaviour
 
     public void StopBicycle()
     {
+        ridingBicycle = false;
+
         if (anim == null)
             anim = GetComponentInChildren<Animator>();
 
         if (anim != null)
             anim.SetBool("biking", false);
-        else
-            Debug.LogWarning(name + ": No Animator found to stop biking animation.");
     }
 
     private void DiscardSelectedWeapon(bool wasThrown)
