@@ -26,6 +26,13 @@ public class WeaponDefinition : ScriptableObject
     public float knockbackForce = 5f;
     public float knockbackUpwardForce = 1.5f;
 
+    [Header("Weapon Disappearance")]
+    [Min(0)]
+    public int disappearAfterFrames = 0;
+
+    [Min(1f)]
+    public float animationFrameRate = 30f;
+
     [Header("Sound Effects")]
     public AudioClip attackSound;
     public AudioClip impactSound;
