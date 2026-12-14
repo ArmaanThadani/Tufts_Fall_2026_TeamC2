@@ -12,14 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e012d853d28dac438801e74f09f738d, type: 3}
   m_Name: PennyBicycle
   m_EditorClassIdentifier: Assembly-CSharp::WeaponDefinition
-  weaponName: New Weapon
+  weaponName: Pennyfarthing Bike
   weaponType: 4
   worldPrefab: {fileID: 1126850423226751839, guid: cc011dcb5f846664e8762311c7aaea6e, type: 3}
   heldPrefab: {fileID: 1126850423226751839, guid: cc011dcb5f846664e8762311c7aaea6e, type: 3}
   damage: 10
   uses: 1
-  knockbackForce: 5
-  knockbackUpwardForce: 1.5
+  knockbackForce: 125
+  knockbackUpwardForce: 100
+  disappearAfterFrames: 0
+  animationFrameRate: 30
   attackSound: {fileID: 0}
   impactSound: {fileID: 0}
   soundVolume: 1
