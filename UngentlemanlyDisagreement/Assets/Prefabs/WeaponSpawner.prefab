@@ -264,7 +264,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a68a286f4ae8747b98a61b3c8d1cfbe9, type: 2}
   - {fileID: 11400000, guid: f5b2ca3a424293b44a33d15d6c785ef4, type: 2}
   - {fileID: 11400000, guid: 9263574e0db622c489a0c4923881f804, type: 2}
-  - {fileID: 11400000, guid: acc063b9c85c7594ebb4e8da3bac404d, type: 2}
   cooldown: 10
   pickupRange: 2
   displayPoint: {fileID: 0}

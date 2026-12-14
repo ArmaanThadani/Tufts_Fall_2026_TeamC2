@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 
 public class LevelTimer : MonoBehaviour
 {
-    private float timeRemaining = 10;
+    private float timeRemaining = 120;
 
     private TMP_Text timerText;
 
