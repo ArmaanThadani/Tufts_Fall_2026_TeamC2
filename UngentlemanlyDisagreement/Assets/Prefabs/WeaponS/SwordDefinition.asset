@@ -20,6 +20,8 @@ MonoBehaviour:
   uses: 1
   knockbackForce: 10
   knockbackUpwardForce: 10
+  disappearAfterFrames: 20
+  animationFrameRate: 30
   attackSound: {fileID: 8300000, guid: cfa03b1f3f09b674796b4be84d3ab605, type: 3}
   impactSound: {fileID: 0}
   soundVolume: 5

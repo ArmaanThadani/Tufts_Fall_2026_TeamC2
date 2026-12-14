@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using System.Collections;
 
 public class PlayerGear : MonoBehaviour
 {
@@ -27,6 +28,7 @@ public class PlayerGear : MonoBehaviour
     [SerializeField] private float dropLifetime = 7.5f;
     [SerializeField] private float dropForwardForce = 2f;
     [SerializeField] private float dropUpwardForce = 2f;
+
 
     private class GearItem
     {
@@ -68,6 +70,23 @@ public class PlayerGear : MonoBehaviour
         gun.SetActive(false);
         sword.SetActive(false);
 
+    }
+
+    private IEnumerator DestroyAfterFrames(
+        GameObject weaponObject,
+        int frames,
+        float frameRate)
+    {
+        if (weaponObject == null)
+            yield break;
+
+        float safeFrameRate = Mathf.Max(1f, frameRate);
+        float delay = Mathf.Max(0, frames) / safeFrameRate;
+
+        yield return new WaitForSeconds(delay);
+
+        if (weaponObject != null)
+            Destroy(weaponObject);
     }
 
 
@@ -368,7 +387,7 @@ public class PlayerGear : MonoBehaviour
             return;
         }
 
-        anim.SetTrigger("PistolFire");
+        anim.SetTrigger("PIstolFIre");
 
         PlayWeaponSound(weapon.attackSound, weapon.soundVolume);
 
@@ -514,9 +533,34 @@ public class PlayerGear : MonoBehaviour
         WeaponDefinition weapon = item.weapon;
 
         if (heldModel != null)
-            Destroy(heldModel);
+        {
+            int disappearFrames = weapon != null
+                ? weapon.disappearAfterFrames
+                : 0;
 
-        heldModel = null;
+            float frameRate = weapon != null
+                ? weapon.animationFrameRate
+                : 30f;
+
+            if (disappearFrames > 0)
+            {
+                // Keep the visual attached to the hand while the animation finishes.
+                GameObject lingeringModel = heldModel;
+                heldModel = null;
+
+                StartCoroutine(
+                    DestroyAfterFrames(
+                        lingeringModel,
+                        disappearFrames,
+                        frameRate));
+            }
+            else
+            {
+                Destroy(heldModel);
+                heldModel = null;
+            }
+        }
+
         gearSlots[selectedSlot] = null;
 
         // Thrown weapons are consumed instead of dropping another copy.
