@@ -13,7 +13,7 @@ public class LevelTimer : MonoBehaviour
         timerText = GetComponent<TMP_Text>();
     }
 
-    void Update()
+    void FixedUpdate()
     {
         timeRemaining -= Time.deltaTime;
 
