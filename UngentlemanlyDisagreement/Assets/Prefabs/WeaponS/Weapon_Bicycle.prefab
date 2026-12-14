@@ -180,6 +180,9 @@ MonoBehaviour:
   riderSeat: {fileID: 3194806494371258384}
   bellAudioSource: {fileID: 7730894612861950987}
   target: {fileID: 0}
+  turnSpeed: 150
+  impactClip: {fileID: 8300000, guid: fb064cafd8d7bd545b0fcb7674062af0, type: 3}
+  impactVolume: 1
 --- !u!1 &2782541317536080759
 GameObject:
   m_ObjectHideFlags: 0

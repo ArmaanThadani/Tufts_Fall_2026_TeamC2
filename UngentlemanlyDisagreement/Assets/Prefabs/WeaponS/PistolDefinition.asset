@@ -20,6 +20,9 @@ MonoBehaviour:
   uses: 1
   knockbackForce: 100
   knockbackUpwardForce: 100
+  attackSound: {fileID: 8300000, guid: eaf487764d0cd0d40a97b70a030c14ac, type: 3}
+  impactSound: {fileID: 0}
+  soundVolume: 5
   attackRange: 1.5
   bulletPrefab: {fileID: 675941175684493755, guid: 2d151189845ac344f91bb0cc80aec6f6, type: 3}
   aimPrefab: {fileID: 3877253068506615929, guid: 66e2103b28af1428ca6560a09e6ade69, type: 3}
@@ -30,3 +33,12 @@ MonoBehaviour:
   escapePresses: 12
   bottlePrefab: {fileID: 0}
   splashRadius: 3
+  bicyclePrefab: {fileID: 0}
+  bicycleRideDuration: 8
+  bicycleRideSpeed: 8
+  bicycleHitRadius: 1.5
+  bicycleBellRadius: 4
+  bicycleHitDamage: 10
+  bicycleKnockbackForce: 8
+  bicycleKnockbackUpwardForce: 2
+  bicycleBellClip: {fileID: 0}

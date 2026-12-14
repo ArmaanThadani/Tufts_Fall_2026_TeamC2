@@ -296,6 +296,22 @@ public class PlayerGear : MonoBehaviour
         }
     }
 
+    private void PlayWeaponSound(AudioClip clip, float volume)
+    {
+        if (clip == null)
+            return;
+
+        GameObject soundObject = new GameObject("2D Weapon Sound");
+        AudioSource source = soundObject.AddComponent<AudioSource>();
+
+        source.clip = clip;
+        source.volume = volume;
+        source.spatialBlend = 0f;
+        source.Play();
+
+        Destroy(soundObject, clip.length);
+    }
+
     private void UseSword(WeaponDefinition weapon)
     {
         if (attackPoint == null)
@@ -305,6 +321,7 @@ public class PlayerGear : MonoBehaviour
         }
 
         anim.SetTrigger("sword");
+        PlayWeaponSound(weapon.attackSound, weapon.soundVolume);
 
         Collider[] hits = Physics.OverlapSphere(
             attackPoint.position, weapon.attackRange);
@@ -345,6 +362,7 @@ public class PlayerGear : MonoBehaviour
         }
 
         anim.SetTrigger("PistolFire");
+        PlayWeaponSound(weapon.attackSound, weapon.soundVolume);
 
         GameObject bullet = Instantiate(
             weapon.bulletPrefab,
@@ -460,12 +478,19 @@ public class PlayerGear : MonoBehaviour
             weapon.bicycleHitDamage,
             weapon.bicycleKnockbackForce,
             weapon.bicycleKnockbackUpwardForce,
-            weapon.bicycleBellClip);
+            weapon.bicycleBellClip,
+            playerNumber);
     }
 
     public void StopBicycle()
     {
-        anim.SetBool("biking", false);
+        if (anim == null)
+            anim = GetComponentInChildren<Animator>();
+
+        if (anim != null)
+            anim.SetBool("biking", false);
+        else
+            Debug.LogWarning(name + ": No Animator found to stop biking animation.");
     }
 
     private void DiscardSelectedWeapon(bool wasThrown)

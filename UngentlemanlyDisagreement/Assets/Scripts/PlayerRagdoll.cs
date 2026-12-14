@@ -15,6 +15,8 @@ public class PlayerRagdoll : MonoBehaviour
     [SerializeField] private LayerMask groundLayers;
     [SerializeField] private float groundCheckExtraDistance = 0.1f;
 
+    public bool IsRagdolled => isRagdolled;
+
     private Vector3 hipsRootOffset;
     private Animator anim;
     private PlayerMovement movement;

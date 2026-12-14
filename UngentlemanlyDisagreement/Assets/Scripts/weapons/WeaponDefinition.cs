@@ -26,6 +26,12 @@ public class WeaponDefinition : ScriptableObject
     public float knockbackForce = 5f;
     public float knockbackUpwardForce = 1.5f;
 
+    [Header("Sound Effects")]
+    public AudioClip attackSound;
+    public AudioClip impactSound;
+    [Range(0f, 10f)]
+    public float soundVolume = 1f;
+
     [Header("Sword")]
     public float attackRange = 1.5f;
 

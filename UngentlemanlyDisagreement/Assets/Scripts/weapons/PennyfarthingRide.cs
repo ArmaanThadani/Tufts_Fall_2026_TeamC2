@@ -9,6 +9,11 @@ public class PennyfarthingRide : MonoBehaviour
 
     [SerializeField] private PlayerGear target;
 
+    [Header("Steering")]
+    [SerializeField] private float turnSpeed = 100f;
+
+    private int controllerSlot = 1;
+
     private Animator anim;
 
     private Transform rider;
@@ -23,6 +28,11 @@ public class PennyfarthingRide : MonoBehaviour
     private float knockbackForce;
     private float knockbackUpwardForce;
     private AudioClip bellClip;
+
+    [Header("Impact Sound")]
+    [SerializeField] private AudioClip impactClip;
+    [SerializeField, Range(0f, 1f)]
+    private float impactVolume = 1f;
 
     private float rideTimer;
     private float startingHealth;
@@ -45,8 +55,10 @@ public class PennyfarthingRide : MonoBehaviour
         float damage,
         float knockback,
         float upwardKnockback,
-        AudioClip bell)
+        AudioClip bell,
+        int slot)
     {
+        controllerSlot = slot;
         rider = player;
         riderMovement = movement;
         riderHealth = health;
@@ -151,6 +163,14 @@ public class PennyfarthingRide : MonoBehaviour
             return;
         }
 
+        float steerInput = Input.GetAxisRaw("Horizontal_P" + controllerSlot);
+
+        transform.Rotate(
+            0f,
+            steerInput * turnSpeed * Time.deltaTime,
+            0f
+        );
+
         transform.position += transform.forward * rideSpeed * Time.deltaTime;
         CheckNearbyPlayers();
         CheckRunOverPlayers();
@@ -199,6 +219,7 @@ public class PennyfarthingRide : MonoBehaviour
                 continue;
 
             hitPlayers.Add(target);
+            PlayImpactSound();
 
             Vector3 direction =
                 target.transform.position - transform.position;
@@ -222,6 +243,22 @@ public class PennyfarthingRide : MonoBehaviour
             bellAudioSource.PlayOneShot(bellClip);
     }
 
+    private void PlayImpactSound()
+    {
+        if (impactClip == null)
+            return;
+
+        GameObject soundObject = new GameObject("2D Bike Impact");
+        AudioSource source = soundObject.AddComponent<AudioSource>();
+
+        source.clip = impactClip;
+        source.volume = impactVolume;
+        source.spatialBlend = 0f;
+        source.Play();
+
+        Destroy(soundObject, impactClip.length);
+    }
+
     private void EndRide()
     {
         if (!riding)
@@ -229,17 +266,36 @@ public class PennyfarthingRide : MonoBehaviour
 
         riding = false;
 
-        target.StopBicycle();
+        PlayerGear target = rider.GetComponent<PlayerGear>();
+
+        if (target == null)
+            target = rider.GetComponentInChildren<PlayerGear>();
+
+        if (target == null)
+            target = rider.GetComponentInParent<PlayerGear>();
+
+        if (target != null)
+            target.StopBicycle();
+        else
+            Debug.LogWarning("Could not find PlayerGear on the bicycle rider.");
 
         if (rider != null)
         {
+            PlayerGear gear = rider.GetComponent<PlayerGear>();
+
+            if (gear != null)
+                gear.StopBicycle();
+
+            rider.SetParent(null, true);
             rider.SetParent(null, true);
 
             if (riderRigidbody != null)
             {
                 // A ragdoll or death system may already have changed this.
-                bool ragdolled = rider.GetComponent<PlayerRagdoll>() != null &&
-                                 rider.GetComponent<PlayerRagdoll>().enabled;
+                PlayerRagdoll ragdoll = rider.GetComponent<PlayerRagdoll>();
+
+                bool ragdolled = ragdoll != null && ragdoll.IsRagdolled;
+
                 if (!ragdolled &&
                     (riderHealth == null || !riderHealth.IsDead))
                 {

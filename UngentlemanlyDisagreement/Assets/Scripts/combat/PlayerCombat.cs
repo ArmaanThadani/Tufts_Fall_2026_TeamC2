@@ -11,6 +11,10 @@ public class PlayerCombat : MonoBehaviour
 
     [Header("Punch Settings")]
     [SerializeField] private Transform attackPoint;
+
+    [Header("Sound Effects")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip punchSound;
     private float punchRange;
     private float punchDamage;
     private float attackCooldown;
@@ -30,6 +34,8 @@ public class PlayerCombat : MonoBehaviour
 
     private void Awake()
     {
+        if (audioSource == null)
+            audioSource = GetComponent<AudioSource>();
         playerGear = GetComponent<PlayerGear>();
     }
 
@@ -99,6 +105,9 @@ public class PlayerCombat : MonoBehaviour
         }
 
 		anim.SetTrigger("Punch");
+
+        if (audioSource != null && punchSound != null)
+            audioSource.PlayOneShot(punchSound);
 
         Debug.Log(name + " punched!");
 

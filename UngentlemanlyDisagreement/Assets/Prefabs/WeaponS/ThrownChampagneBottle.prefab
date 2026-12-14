@@ -97,6 +97,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e0fd95c1d4d74efd9f67b580c272509, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChampagneBottle
+  explosionSound: {fileID: 8300000, guid: 8297dde90b7529847a73423fbc6ffc1a, type: 3}
+  explosionVolume: 10
 --- !u!1 &4386396699874243264
 GameObject:
   m_ObjectHideFlags: 0

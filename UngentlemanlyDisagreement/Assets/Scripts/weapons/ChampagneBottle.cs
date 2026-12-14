@@ -7,6 +7,10 @@ public class ChampagneBottle : MonoBehaviour
     private PlayerHealth owner;
     private bool broken;
 
+    [Header("Sound Effects")]
+    [SerializeField] private AudioClip explosionSound;
+    [SerializeField] private float explosionVolume = 1f;
+
     public void Initialize(WeaponDefinition definition, GameObject thrower)
     {
         weapon = definition;
@@ -39,6 +43,20 @@ public class ChampagneBottle : MonoBehaviour
     private void BreakBottle(Vector3 position)
     {
         broken = true;
+
+        if (explosionSound != null)
+        {
+            GameObject soundObject = new GameObject("2D Champagne Impact");
+            AudioSource source = soundObject.AddComponent<AudioSource>();
+
+            source.clip = explosionSound;
+            source.volume = explosionVolume;
+            source.spatialBlend = 0f;
+            source.Play();
+
+            Destroy(soundObject, explosionSound.length);
+        }
+
         HashSet<PlayerHealth> hitPlayers = new HashSet<PlayerHealth>();
 
         foreach (Collider col in Physics.OverlapSphere(position, weapon.splashRadius))
