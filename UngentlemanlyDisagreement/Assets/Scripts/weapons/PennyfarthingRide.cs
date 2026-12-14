@@ -12,6 +12,8 @@ public class PennyfarthingRide : MonoBehaviour
     [Header("Steering")]
     [SerializeField] private float turnSpeed = 100f;
 
+    private Rigidbody bikeRigidbody;
+
     private int controllerSlot = 1;
 
     private Animator anim;
@@ -105,6 +107,21 @@ public class PennyfarthingRide : MonoBehaviour
 
         startingHealth = riderHealth != null ? riderHealth.currentHealth : 0f;
 
+        bikeRigidbody = GetComponent<Rigidbody>();
+
+        if (bikeRigidbody == null)
+        {
+            Debug.LogError(
+                "PennyfarthingRide: Bicycle needs a Rigidbody.");
+            Destroy(gameObject);
+            return;
+        }
+
+        bikeRigidbody.useGravity = true;
+        bikeRigidbody.isKinematic = false;
+        bikeRigidbody.collisionDetectionMode =
+            CollisionDetectionMode.ContinuousDynamic;
+
         MountRider();
         riding = true;
         RingBell();
@@ -171,9 +188,20 @@ public class PennyfarthingRide : MonoBehaviour
             0f
         );
 
-        transform.position += transform.forward * rideSpeed * Time.deltaTime;
         CheckNearbyPlayers();
         CheckRunOverPlayers();
+    }
+
+    private void FixedUpdate()
+    {
+        if (!riding || bikeRigidbody == null)
+            return;
+
+        Vector3 movement =
+            transform.forward * rideSpeed * Time.fixedDeltaTime;
+
+        bikeRigidbody.MovePosition(
+            bikeRigidbody.position + movement);
     }
 
     private void CheckNearbyPlayers()
