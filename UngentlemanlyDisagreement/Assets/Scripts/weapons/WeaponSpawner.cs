@@ -13,6 +13,7 @@ public class WeaponSpawner : MonoBehaviour
     [Header("Display Animation")]
     [SerializeField] private float spinSpeed = 90f;
     [SerializeField] private float floatHeight = 0.25f;
+    [SerializeField] private float hoverHeight = 2f; 
     [SerializeField] private float floatSpeed = 2f;
 
     private WeaponDefinition currentWeapon;
@@ -30,7 +31,6 @@ public class WeaponSpawner : MonoBehaviour
             ? displayPoint
             : transform;
 
-        displayStartPosition = point.position;
         SpawnNextWeapon();
     }
 
@@ -77,11 +77,14 @@ public class WeaponSpawner : MonoBehaviour
             ? displayPoint
             : transform;
 
+        // levitate the weapons a bit up so it doesn't go through the ground
+        displayStartPosition = point.position + Vector3.up * hoverHeight;
+
         if (currentWeapon.worldPrefab != null)
         {
             displayedWeapon = Instantiate(
                 currentWeapon.worldPrefab,
-                point.position,
+                displayStartPosition,
                 point.rotation);
 
 			displayedWeapon.transform.localScale = new Vector3(80,80,80);
@@ -104,7 +107,6 @@ public class WeaponSpawner : MonoBehaviour
                 currentWeapon.weaponName + " has no world prefab.", this);
         }
 
-        displayStartPosition = point.position;
         isAvailable = true;
 
         Debug.Log(name + " is ready with " + currentWeapon.weaponName);
