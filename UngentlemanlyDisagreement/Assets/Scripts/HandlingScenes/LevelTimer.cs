@@ -1,49 +1,97 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class LevelTimer : MonoBehaviour
 {
-    private float timeRemaining = 120;
+    [Header("Round Settings")]
+    [SerializeField] private float roundDuration = 120f;
 
+    [Header("Round Start Audio")]
+    [SerializeField] private AudioClip roundStartClip;
+    [SerializeField, Range(0f, 1f)]
+    private float roundStartVolume = 1f;
+
+    private float timeRemaining;
     private TMP_Text timerText;
-
     public GameObject ScoreBoard;
 
     private bool levelFinished = false;
 
     void Start()
     {
+        timeRemaining = roundDuration;
+
         timerText = GetComponent<TMP_Text>();
-        ScoreBoard.SetActive(false);
+
+        if (ScoreBoard != null)
+            ScoreBoard.SetActive(false);
+
+        UpdateTimerDisplay();
+
+        // Play the universal round-start sound.
+        if (roundStartClip != null)
+        {
+            AudioSource.PlayClipAtPoint(
+                roundStartClip,
+                Camera.main != null
+                    ? Camera.main.transform.position
+                    : transform.position,
+                roundStartVolume
+            );
+        }
     }
 
     void Update()
     {
-        if (levelFinished == true) return;
+        if (levelFinished)
+            return;
 
         timeRemaining -= Time.deltaTime;
 
         if (timeRemaining <= 0f)
         {
-            //updates all the points of the player
-            foreach (PlayerHealth health in FindObjectsByType<PlayerHealth>(FindObjectsSortMode.None))
+            timeRemaining = 0f;
+
+            foreach (PlayerHealth health in
+                FindObjectsByType<PlayerHealth>(
+                    FindObjectsSortMode.None))
             {
                 health.UpdatePoints();
             }
 
-            ScoreBoard.SetActive(true);
+            if (ScoreBoard != null)
+            {
+                ScoreBoard.SetActive(true);
 
-            ScoreBoard.GetComponentInChildren<ScoreBoardManager>(true).GetScores();
+                ScoreBoardManager scoreManager =
+                    ScoreBoard.GetComponentInChildren
+                    <ScoreBoardManager>(true);
+
+                if (scoreManager != null)
+                    scoreManager.GetScores();
+                else
+                    Debug.LogWarning(
+                        "LevelTimer: ScoreBoardManager not found.");
+            }
 
             levelFinished = true;
+            UpdateTimerDisplay();
             return;
         }
+
+        UpdateTimerDisplay();
+    }
+
+    private void UpdateTimerDisplay()
+    {
+        if (timerText == null)
+            return;
 
         int totalSeconds = Mathf.CeilToInt(timeRemaining);
         int minutes = totalSeconds / 60;
         int seconds = totalSeconds % 60;
 
-        timerText.text = "TIME: " + minutes + ":" + seconds.ToString("00");
+        timerText.text = "TIME: " + minutes + ":" +
+            seconds.ToString("00");
     }
 }

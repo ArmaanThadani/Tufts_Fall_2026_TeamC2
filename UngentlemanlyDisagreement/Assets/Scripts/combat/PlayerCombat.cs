@@ -1,10 +1,10 @@
-
 using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerCombat : MonoBehaviour
 {
-	private Animator anim;
+    private Animator anim;
+
     [Header("Controller")]
     [SerializeField] public int controllerSlot = 1;
     [SerializeField] private float triggerThreshold = 0.5f;
@@ -15,6 +15,12 @@ public class PlayerCombat : MonoBehaviour
     [Header("Sound Effects")]
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private AudioClip punchSound;
+
+    [Header("Taunt Settings")]
+    [SerializeField] private AudioClip[] tauntClips = new AudioClip[8];
+    [SerializeField, Range(0f, 1f)]
+    private float tauntVolume = 1f;
+
     private float punchRange;
     private float punchDamage;
     private float attackCooldown;
@@ -22,12 +28,15 @@ public class PlayerCombat : MonoBehaviour
     [Header("Punch Knockback")]
     [SerializeField] private float PunchKnockbackForce = 5f;
     [SerializeField] private float PunchUpwardForce = 2f;
-    private PlayerGear playerGear;
 
+    private PlayerGear playerGear;
     private float nextAttackTime;
     private bool triggerWasPressed;
+    private bool tauntWasPressed;
 
-    public bool CanPunch => isActiveAndEnabled && Time.time >= nextAttackTime &&
+    public bool CanPunch =>
+        isActiveAndEnabled &&
+        Time.time >= nextAttackTime &&
         (playerGear == null || !playerGear.HasActiveWeapon());
 
     private PlayerStats stats;
@@ -36,15 +45,16 @@ public class PlayerCombat : MonoBehaviour
     {
         if (audioSource == null)
             audioSource = GetComponent<AudioSource>();
+
         playerGear = GetComponent<PlayerGear>();
     }
 
-	void Start(){
-		anim = GetComponentInChildren<Animator>();
+    private void Start()
+    {
+        anim = GetComponentInChildren<Animator>();
+    }
 
-	}
-
-    public void SetStats() 
+    public void SetStats()
     {
         stats = PlayerStatsHandler.playerStats[controllerSlot - 1];
 
@@ -52,7 +62,6 @@ public class PlayerCombat : MonoBehaviour
         punchDamage = stats.punchDamage;
         attackCooldown = stats.attackCooldown;
     }
-		
 
     public void SetControllerSlot(int slot)
     {
@@ -61,11 +70,6 @@ public class PlayerCombat : MonoBehaviour
 
     private void Update()
     {
-        int buttonIndex = 0;
-        #if !(UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX)
-                buttonIndex = 0;
-#endif
-
         float triggerValue = Input.GetAxisRaw(
             "RightTrigger_P" + controllerSlot
         );
@@ -73,12 +77,52 @@ public class PlayerCombat : MonoBehaviour
         bool triggerPressed = triggerValue > triggerThreshold;
 
         if (triggerPressed && !triggerWasPressed)
-        {
             TryAttack();
-            //Debug.Log("Trigger pressed: " + triggerValue);
-        }
 
         triggerWasPressed = triggerPressed;
+
+        // Xbox Y button is joystick button 3.
+        bool tauntPressed = Input.GetKey(
+            (KeyCode)((int)KeyCode.JoystickButton0 + 3
+                + (controllerSlot - 1) * 20)
+        );
+
+        if (tauntPressed && !tauntWasPressed)
+            Taunt();
+
+        tauntWasPressed = tauntPressed;
+    }
+
+    private void Taunt()
+    {
+        if (tauntClips == null || tauntClips.Length == 0)
+            return;
+
+        List<AudioClip> availableClips = new List<AudioClip>();
+
+        foreach (AudioClip clip in tauntClips)
+        {
+            if (clip != null)
+                availableClips.Add(clip);
+        }
+
+        if (availableClips.Count == 0)
+            return;
+
+        AudioClip selectedClip = availableClips[
+            Random.Range(0, availableClips.Count)
+        ];
+
+        if (audioSource != null)
+            audioSource.PlayOneShot(selectedClip, tauntVolume);
+        else
+            AudioSource.PlayClipAtPoint(
+                selectedClip,
+                Camera.main != null
+                    ? Camera.main.transform.position
+                    : transform.position,
+                tauntVolume
+            );
     }
 
     private void TryAttack()
@@ -104,7 +148,8 @@ public class PlayerCombat : MonoBehaviour
             return;
         }
 
-		anim.SetTrigger("Punch");
+        if (anim != null)
+            anim.SetTrigger("Punch");
 
         if (audioSource != null && punchSound != null)
             audioSource.PlayOneShot(punchSound);
@@ -124,29 +169,23 @@ public class PlayerCombat : MonoBehaviour
             PlayerHealth target =
                 hit.GetComponentInParent<PlayerHealth>();
 
-            if (target == null || target.gameObject == gameObject || target.IsDead)
+            if (target == null ||
+                target.gameObject == gameObject ||
+                target.IsDead)
                 continue;
 
             Vector3 direction =
-    target.transform.position - transform.position;
+                target.transform.position - transform.position;
 
             direction.y = 0f;
 
-            Debug.Log(
-                "ATTACKER position: " + transform.position +
-                " | VICTIM position: " + target.transform.position +
-                " | VICTIM forward: " + target.transform.forward +
-                " | HIT direction: " + direction.normalized
+            target.TakeDamage(
+                punchDamage,
+                direction,
+                GetComponent<PlayerHealth>(),
+                PunchKnockbackForce,
+                PunchUpwardForce
             );
-
-            //// Only hit opponents in front of this player.
-            //if (Vector3.Dot(transform.forward, direction) <= 0f)
-            //    continue;
-
-            //if (!hitPlayers.Add(target))
-            //    continue;
-
-            target.TakeDamage(punchDamage, direction, GetComponent<PlayerHealth>(), PunchKnockbackForce, PunchUpwardForce);
 
             Debug.Log(name + " hit " + target.name);
         }

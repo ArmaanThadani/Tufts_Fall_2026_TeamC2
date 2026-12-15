@@ -348,6 +348,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20affd1fb8c914b4d85cea31938b436e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDeath
+  deathClip: {fileID: 8300000, guid: 839c694954299cd42b4d9df5b3640db5, type: 3}
+  deathVolume: 1
 --- !u!114 &9148561841302428122
 MonoBehaviour:
   m_ObjectHideFlags: 0
