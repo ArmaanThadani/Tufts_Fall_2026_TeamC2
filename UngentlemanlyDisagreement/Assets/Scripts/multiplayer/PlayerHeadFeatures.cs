@@ -5,6 +5,9 @@ public class PlayerHeadFeatures : MonoBehaviour{
 	public GameObject[] hats;
 	public GameObject[] faceHair;
 
+	public Material[] suits;
+	public GameObject suit;
+
     void Start()
     {
         
@@ -17,6 +20,11 @@ public class PlayerHeadFeatures : MonoBehaviour{
 		}
 		hats[playerID].SetActive(true);
 		faceHair[playerID].SetActive(true);
+
+		//assign correct suit color:
+		Renderer rendSuit = suit.GetComponent<Renderer>();
+
+		rendSuit.material = suits[playerID];
 	}
 
 }

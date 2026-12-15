@@ -423,6 +423,12 @@ MonoBehaviour:
   - {fileID: 7296386682287354358}
   - {fileID: 1062889662307819807}
   - {fileID: 7254167366685086110}
+  suits:
+  - {fileID: 2100000, guid: 4dffe9bcf10fd6443beb5ec802c4d886, type: 2}
+  - {fileID: 2100000, guid: 46c99cde42f4422459ba5f28264f2ea3, type: 2}
+  - {fileID: 2100000, guid: 3c4aa1f5f886bd0418064f70e4d0a44a, type: 2}
+  - {fileID: 2100000, guid: c81a951c2430ecf4397a6e6400b46fd7, type: 2}
+  suit: {fileID: 5799391655588790113}
 --- !u!82 &-2226639139221869692
 AudioSource:
   m_ObjectHideFlags: 0
@@ -2772,6 +2778,11 @@ CharacterJoint:
   m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
+--- !u!1 &5799391655588790113 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3389432202487574564, guid: b34c76ca46862bb438757617d4ea55a3, type: 3}
+  m_PrefabInstance: {fileID: 9183470049790349125}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &6022013042920741594 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -5989715287560284769, guid: b34c76ca46862bb438757617d4ea55a3, type: 3}
