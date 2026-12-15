@@ -60,6 +60,7 @@ GameObject:
   - component: {fileID: 4481141952079914795}
   - component: {fileID: 2872453034184065960}
   - component: {fileID: 8012327849967798472}
+  - component: {fileID: 1930549503468518578}
   m_Layer: 5
   m_Name: UpgradeSelectionPanel
   m_TagString: Untagged
@@ -125,3 +126,20 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1930549503468518578
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7753428411670681062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b394e73bf047944a7bc9d13c00912fa3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeCardSpacing
+  cardPrefab: {fileID: 300390803809846697, guid: 5f089cb61131f4ce38b03b0e25a6a0aa, type: 3}
+  cardWidth: 200
+  cardHeight: 300
+  spacing: 20
+  maxCardsPerRow: 5

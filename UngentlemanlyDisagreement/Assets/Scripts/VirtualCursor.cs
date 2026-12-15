@@ -4,6 +4,9 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using TMPro;
 
+using System;
+using System.Collections.Generic;
+
 public class VirtualCursor : MonoBehaviour
 {
     [Header("Cursor Settings")]
@@ -12,10 +15,14 @@ public class VirtualCursor : MonoBehaviour
     public float cursorSpeed = 600f;
     public int controllerSlot = 1;
 
+     public static List<PlayerStats> playerStatsSorted = new List<PlayerStats>();
+
     private GraphicRaycaster raycaster;
     private EventSystem eventSystem;
 
     public TMP_Text playerChoosingText;
+
+    private int currentPickIndex = 0;
 
     void Awake()
     {
@@ -23,6 +30,23 @@ public class VirtualCursor : MonoBehaviour
             raycaster = canvas.GetComponent<GraphicRaycaster>();
 
         eventSystem = EventSystem.current;
+
+        playerStatsSorted.Clear();
+        playerStatsSorted.AddRange(PlayerStatsHandler.playerStats);
+        playerStatsSorted.RemoveAll(p => p == null);
+
+        // Lowest points picks first, tie break by lower playerNumber.
+        playerStatsSorted.Sort((a, b) =>
+        {
+            int pointComparison = a.points.CompareTo(b.points);
+            if (pointComparison != 0)
+                return pointComparison;
+
+            return a.playerNumber.CompareTo(b.playerNumber);
+        });
+
+        currentPickIndex = 0;
+        UpdateActivePlayer();
     }
 
     void Update()
@@ -100,15 +124,26 @@ public class VirtualCursor : MonoBehaviour
         Debug.Log("Virtual cursor: No button found under cursor.");
     }
 
+    void UpdateActivePlayer()
+    {
+        if (playerStatsSorted.Count == 0)
+            return;
+
+        controllerSlot = playerStatsSorted[currentPickIndex].playerNumber;
+
+        if (playerChoosingText != null)
+            playerChoosingText.text = "Player Choosing: " + controllerSlot;
+    }
+
     public void NextPlayer()
     {
-        if (controllerSlot < GameSession.JoinedControllerSlots.Count) {
-            controllerSlot++;
-            
-            if (playerChoosingText != null) {
-                playerChoosingText.text = "Player Choosing: " + controllerSlot;
-            }
-        } else {
+        if (currentPickIndex + 1 < playerStatsSorted.Count)
+        {
+            currentPickIndex++;
+            UpdateActivePlayer();
+        }
+        else
+        {
             FindFirstObjectByType<ScenesManager>().NextLevel();
         }
     }
