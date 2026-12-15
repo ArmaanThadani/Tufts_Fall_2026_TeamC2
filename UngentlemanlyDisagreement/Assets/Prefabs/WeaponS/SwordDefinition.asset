@@ -24,6 +24,7 @@ MonoBehaviour:
   soundVolume: 1
   disappearAfterFrames: 20
   animationFrameRate: 30
+  attackDelay: 0.05
   attackRange: 2
   meleeAnimationTrigger: sword
   bulletPrefab: {fileID: 0}
@@ -38,6 +39,7 @@ MonoBehaviour:
   escapePresses: 12
   bottlePrefab: {fileID: 0}
   splashRadius: 3
+  bottleSpinSpeed: 720
   bicyclePrefab: {fileID: 0}
   bicycleRideDuration: 8
   bicycleRideSpeed: 8

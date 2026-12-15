@@ -24,6 +24,7 @@ MonoBehaviour:
   soundVolume: 1
   disappearAfterFrames: 40
   animationFrameRate: 30
+  attackDelay: 0.1
   attackRange: 1.5
   meleeAnimationTrigger: sword
   bulletPrefab: {fileID: 675941175684493755, guid: 2d151189845ac344f91bb0cc80aec6f6, type: 3}
