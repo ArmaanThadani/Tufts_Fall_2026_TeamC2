@@ -20,15 +20,18 @@ MonoBehaviour:
   uses: 1
   knockbackForce: 100
   knockbackUpwardForce: 100
+  attackSound: {fileID: 8300000, guid: eaf487764d0cd0d40a97b70a030c14ac, type: 3}
+  soundVolume: 1
   disappearAfterFrames: 40
   animationFrameRate: 30
-  attackSound: {fileID: 8300000, guid: eaf487764d0cd0d40a97b70a030c14ac, type: 3}
-  impactSound: {fileID: 0}
-  soundVolume: 5
   attackRange: 1.5
+  meleeAnimationTrigger: sword
   bulletPrefab: {fileID: 675941175684493755, guid: 2d151189845ac344f91bb0cc80aec6f6, type: 3}
   aimPrefab: {fileID: 3877253068506615929, guid: 66e2103b28af1428ca6560a09e6ade69, type: 3}
   bulletSpeed: 200
+  shotgunPelletCount: 7
+  shotgunSpreadAngle: 12
+  shotgunRange: 8
   trapPrefab: {fileID: 0}
   throwForce: 8
   throwUpwardForce: 4
@@ -44,3 +47,9 @@ MonoBehaviour:
   bicycleKnockbackForce: 8
   bicycleKnockbackUpwardForce: 2
   bicycleBellClip: {fileID: 0}
+  oilBarrelPrefab: {fileID: 0}
+  oilPuddlePrefab: {fileID: 0}
+  oilBarrelThrowForce: 8
+  oilBarrelUpwardForce: 3
+  oilPuddleDuration: 12
+  oilControlMultiplier: 0.2

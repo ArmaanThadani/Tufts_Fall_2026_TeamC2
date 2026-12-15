@@ -309,6 +309,18 @@ public class PlayerGear : MonoBehaviour
             case WeaponType.PennyfarthingBicycle:
                 UseBicycle(weapon);
                 break;
+
+            case WeaponType.HuntingShotgun:
+                UseShotgun(weapon);
+                break;
+
+            case WeaponType.GolfClub:
+                UseGolfClub(weapon);
+                break;
+
+            case WeaponType.OilBarrel:
+                ThrowOilBarrel(weapon);
+                break;
         }
 
         item.usesRemaining--;
@@ -317,7 +329,8 @@ public class PlayerGear : MonoBehaviour
         {
             bool wasThrown = weapon.weaponType == WeaponType.BearTrap ||
                              weapon.weaponType == WeaponType.ChampagneBottle ||
-                             weapon.weaponType == WeaponType.PennyfarthingBicycle;
+                             weapon.weaponType == WeaponType.PennyfarthingBicycle ||
+                             weapon.weaponType == WeaponType.OilBarrel;
             DiscardSelectedWeapon(wasThrown);
         }
     }
@@ -346,7 +359,8 @@ public class PlayerGear : MonoBehaviour
             return;
         }
 
-        anim.SetTrigger("sword");
+        if (anim != null)
+            anim.SetTrigger(weapon.meleeAnimationTrigger);
         PlayWeaponSound(weapon.attackSound, weapon.soundVolume);
 
         Collider[] hits = Physics.OverlapSphere(
@@ -387,7 +401,8 @@ public class PlayerGear : MonoBehaviour
             return;
         }
 
-        anim.SetTrigger("PIstolFIre");
+        if (anim != null)
+            anim.SetTrigger("PistolFire");
 
         PlayWeaponSound(weapon.attackSound, weapon.soundVolume);
 
@@ -401,13 +416,147 @@ public class PlayerGear : MonoBehaviour
         if (projectile != null)
         {
             projectile.Initialize(
-                weapon.damage, gameObject, weapon.bulletSpeed);
+                weapon.damage,
+                gameObject,
+                weapon.bulletSpeed,
+                0f,
+                weapon.knockbackForce,
+                weapon.knockbackUpwardForce);
         }
         else
         {
             Debug.LogError("Bullet prefab needs a Bullet component.");
             Destroy(bullet);
         }
+    }
+
+    private void UseShotgun(WeaponDefinition weapon)
+    {
+        if (attackPoint == null || weapon.bulletPrefab == null)
+        {
+            Debug.LogWarning(name + ": Shotgun bullet setup is missing.");
+            return;
+        }
+
+        Debug.Log("SHOTGUN: Starting firing sequence.");
+
+        anim.SetTrigger("PIstolFIre");
+        PlayWeaponSound(weapon.attackSound, weapon.soundVolume);
+
+        int pelletCount = Mathf.Max(1, weapon.shotgunPelletCount);
+
+        Debug.Log("SHOTGUN: Attempting to fire " + pelletCount + " pellets.");
+
+        for (int i = 0; i < pelletCount; i++)
+        {
+            float horizontalSpread = Random.Range(
+                -weapon.shotgunSpreadAngle,
+                weapon.shotgunSpreadAngle);
+
+            float verticalSpread = Random.Range(
+                -weapon.shotgunSpreadAngle,
+                weapon.shotgunSpreadAngle);
+
+            Quaternion spread = Quaternion.Euler(
+                verticalSpread, horizontalSpread, 0f);
+
+            Quaternion rotation = attackPoint.rotation * spread;
+
+            GameObject pellet = Instantiate(
+                weapon.bulletPrefab,
+                attackPoint.position,
+                rotation);
+
+
+            Bullet projectile = pellet.GetComponent<Bullet>();
+
+            if (projectile != null)
+            {
+                projectile.Initialize(
+                    weapon.damage,
+                    gameObject,
+                    weapon.bulletSpeed,
+                    weapon.shotgunRange,
+                    weapon.knockbackForce,
+                    weapon.knockbackUpwardForce);
+
+
+            }
+            else
+            {
+                Debug.LogError(
+                    "SHOTGUN: Instantiated prefab has no Bullet component "
+                    + "on its root GameObject.");
+
+                Destroy(pellet);
+            }
+        }
+    }
+
+    private void UseGolfClub(WeaponDefinition weapon)
+    {
+        if (attackPoint == null)
+        {
+            Debug.LogWarning(name + ": Attack Point is missing.");
+            return;
+        }
+
+        if (anim != null)
+            anim.SetTrigger(weapon.meleeAnimationTrigger);
+        PlayWeaponSound(weapon.attackSound, weapon.soundVolume);
+
+        Collider[] hits = Physics.OverlapSphere(
+            attackPoint.position, weapon.attackRange);
+        HashSet<PlayerHealth> hitPlayers = new HashSet<PlayerHealth>();
+
+        foreach (Collider hit in hits)
+        {
+            PlayerHealth target = hit.GetComponentInParent<PlayerHealth>();
+            if (target == null || target.gameObject == gameObject ||
+                target.IsDead || !hitPlayers.Add(target))
+                continue;
+
+            Vector3 direction = target.transform.position - transform.position;
+            direction.y = 0f;
+
+            target.TakeDamage(
+                weapon.damage, direction, GetComponent<PlayerHealth>(),
+                weapon.knockbackForce, weapon.knockbackUpwardForce);
+        }
+    }
+
+    private void ThrowOilBarrel(WeaponDefinition weapon)
+    {
+        if (dropPoint == null || weapon.oilBarrelPrefab == null)
+        {
+            Debug.LogWarning(name + ": Oil barrel setup is missing.");
+            return;
+        }
+
+        if (anim != null)
+            anim.SetTrigger("Throw");
+        PlayWeaponSound(weapon.attackSound, weapon.soundVolume);
+
+        Vector3 spawnPosition = dropPoint.position;
+        Quaternion spawnRotation = transform.rotation;
+        GameObject barrel = Instantiate(
+            weapon.oilBarrelPrefab, spawnPosition, spawnRotation);
+
+        OilBarrelProjectile oilBarrel =
+            barrel.GetComponent<OilBarrelProjectile>();
+        Rigidbody barrelRb = barrel.GetComponent<Rigidbody>();
+
+        if (oilBarrel == null || barrelRb == null)
+        {
+            Debug.LogError(
+                "Oil barrel prefab needs OilBarrelProjectile and Rigidbody components.");
+            Destroy(barrel);
+            return;
+        }
+
+        oilBarrel.Initialize(weapon, gameObject);
+        barrelRb.linearVelocity = transform.forward * weapon.oilBarrelThrowForce
+            + Vector3.up * weapon.oilBarrelUpwardForce;
     }
 
     private void ThrowTrap(WeaponDefinition weapon)
@@ -446,16 +595,26 @@ public class PlayerGear : MonoBehaviour
             return;
         }
 
-        anim.SetTrigger("Throw");
+        if (anim != null)
+            anim.SetTrigger("Throw");
 
         GameObject bottle = Instantiate(
             weapon.bottlePrefab,
             dropPoint.position,
             transform.rotation);
 
-        bottle.GetComponent<ChampagneBottle>().Initialize(weapon, gameObject);
-        bottle.GetComponent<Rigidbody>().linearVelocity =
-            transform.forward * weapon.throwForce
+        ChampagneBottle bottleScript = bottle.GetComponent<ChampagneBottle>();
+        Rigidbody bottleRb = bottle.GetComponent<Rigidbody>();
+        if (bottleScript == null || bottleRb == null)
+        {
+            Debug.LogError(
+                "Champagne bottle prefab needs ChampagneBottle and Rigidbody.");
+            Destroy(bottle);
+            return;
+        }
+
+        bottleScript.Initialize(weapon, gameObject);
+        bottleRb.linearVelocity = transform.forward * weapon.throwForce
             + Vector3.up * weapon.throwUpwardForce;
     }
 
@@ -492,7 +651,8 @@ public class PlayerGear : MonoBehaviour
 
         ridingBicycle = true;
 
-        anim.SetBool("biking", true);
+        if (anim != null)
+            anim.SetBool("biking", true);
 
         PlayerMovement playerMovement = GetComponent<PlayerMovement>();
         PlayerHealth playerHealth = GetComponent<PlayerHealth>();
@@ -612,7 +772,9 @@ public class PlayerGear : MonoBehaviour
 
         WeaponDefinition weapon = GetSelectedWeapon();
 
-        if (weapon == null || weapon.weaponType != WeaponType.Sword)
+        if (weapon == null ||
+            (weapon.weaponType != WeaponType.Sword &&
+             weapon.weaponType != WeaponType.GolfClub))
             return;
 
         Gizmos.DrawWireSphere(

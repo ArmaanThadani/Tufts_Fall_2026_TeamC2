@@ -6,7 +6,10 @@ public enum WeaponType
     DuelingPistol,
     BearTrap,
     ChampagneBottle,
-    PennyfarthingBicycle
+    PennyfarthingBicycle,
+    HuntingShotgun,
+    GolfClub,
+    OilBarrel
 }
 
 [CreateAssetMenu(fileName = "New Weapon", menuName = "Game/Weapon")]
@@ -22,30 +25,30 @@ public class WeaponDefinition : ScriptableObject
     [Header("Stats")]
     public float damage = 10f;
     public int uses = 1;
-
     public float knockbackForce = 5f;
     public float knockbackUpwardForce = 1.5f;
 
-    [Header("Weapon Disappearance")]
-    [Min(0)]
-    public int disappearAfterFrames = 0;
-
-    [Min(1f)]
-    public float animationFrameRate = 30f;
-
-    [Header("Sound Effects")]
+    [Header("Weapon Sound")]
     public AudioClip attackSound;
-    public AudioClip impactSound;
-    [Range(0f, 10f)]
-    public float soundVolume = 1f;
+    [Range(0f, 1f)] public float soundVolume = 1f;
 
-    [Header("Sword")]
+    [Header("Weapon Disappearance")]
+    [Min(0)] public int disappearAfterFrames = 0;
+    [Min(1f)] public float animationFrameRate = 30f;
+
+    [Header("Sword / Golf Club")]
     public float attackRange = 1.5f;
+    public string meleeAnimationTrigger = "sword";
 
     [Header("Dueling Pistol")]
     public GameObject bulletPrefab;
     public GameObject aimPrefab;
     public float bulletSpeed = 25f;
+
+    [Header("Hunting Shotgun")]
+    [Min(1)] public int shotgunPelletCount = 7;
+    [Min(0f)] public float shotgunSpreadAngle = 12f;
+    [Min(0.1f)] public float shotgunRange = 8f;
 
     [Header("Bear Trap")]
     public GameObject trapPrefab;
@@ -67,4 +70,12 @@ public class WeaponDefinition : ScriptableObject
     public float bicycleKnockbackForce = 8f;
     public float bicycleKnockbackUpwardForce = 2f;
     public AudioClip bicycleBellClip;
+
+    [Header("Oil Barrel")]
+    public GameObject oilBarrelPrefab;
+    public GameObject oilPuddlePrefab;
+    public float oilBarrelThrowForce = 8f;
+    public float oilBarrelUpwardForce = 3f;
+    public float oilPuddleDuration = 12f;
+    [Range(0.05f, 1f)] public float oilControlMultiplier = 0.2f;
 }

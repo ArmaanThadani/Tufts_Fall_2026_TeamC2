@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e012d853d28dac438801e74f09f738d, type: 3}
+  m_Name: Hunting_Shotgun
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponDefinition
+  weaponName: Shotgun
+  weaponType: 5
+  worldPrefab: {fileID: 8392061678698326545, guid: 3a914165d63c30049a2fe89916b05319, type: 3}
+  heldPrefab: {fileID: 8392061678698326545, guid: 3a914165d63c30049a2fe89916b05319, type: 3}
+  damage: 20
+  uses: 1
+  knockbackForce: 150
+  knockbackUpwardForce: 150
+  attackSound: {fileID: 8300000, guid: eaf487764d0cd0d40a97b70a030c14ac, type: 3}
+  soundVolume: 1
+  disappearAfterFrames: 40
+  animationFrameRate: 30
+  attackRange: 1.5
+  meleeAnimationTrigger: sword
+  bulletPrefab: {fileID: 675941175684493755, guid: 2d151189845ac344f91bb0cc80aec6f6, type: 3}
+  aimPrefab: {fileID: 3877253068506615929, guid: 66e2103b28af1428ca6560a09e6ade69, type: 3}
+  bulletSpeed: 100
+  shotgunPelletCount: 7
+  shotgunSpreadAngle: 12
+  shotgunRange: 8
+  trapPrefab: {fileID: 0}
+  throwForce: 8
+  throwUpwardForce: 4
+  escapePresses: 12
+  bottlePrefab: {fileID: 0}
+  splashRadius: 3
+  bicyclePrefab: {fileID: 0}
+  bicycleRideDuration: 8
+  bicycleRideSpeed: 8
+  bicycleHitRadius: 1.5
+  bicycleBellRadius: 4
+  bicycleHitDamage: 10
+  bicycleKnockbackForce: 8
+  bicycleKnockbackUpwardForce: 2
+  bicycleBellClip: {fileID: 0}
+  oilBarrelPrefab: {fileID: 0}
+  oilPuddlePrefab: {fileID: 0}
+  oilBarrelThrowForce: 8
+  oilBarrelUpwardForce: 3
+  oilPuddleDuration: 12
+  oilControlMultiplier: 0.2
