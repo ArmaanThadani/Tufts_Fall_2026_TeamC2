@@ -13,6 +13,7 @@ public class PennyfarthingRide : MonoBehaviour
     [SerializeField] private float turnSpeed = 100f;
 
     private Rigidbody bikeRigidbody;
+    private float steerInput;
 
     private int controllerSlot = 1;
 
@@ -121,6 +122,7 @@ public class PennyfarthingRide : MonoBehaviour
         bikeRigidbody.isKinematic = false;
         bikeRigidbody.collisionDetectionMode =
             CollisionDetectionMode.ContinuousDynamic;
+        bikeRigidbody.interpolation = RigidbodyInterpolation.Interpolate;
 
         MountRider();
         riding = true;
@@ -180,13 +182,8 @@ public class PennyfarthingRide : MonoBehaviour
             return;
         }
 
-        float steerInput = Input.GetAxisRaw("Horizontal_P" + controllerSlot);
-
-        transform.Rotate(
-            0f,
-            steerInput * turnSpeed * Time.deltaTime,
-            0f
-        );
+        // Read input here, but apply Rigidbody movement in FixedUpdate.
+        steerInput = Input.GetAxisRaw("Horizontal_P" + controllerSlot);
 
         CheckNearbyPlayers();
         CheckRunOverPlayers();
@@ -197,11 +194,23 @@ public class PennyfarthingRide : MonoBehaviour
         if (!riding || bikeRigidbody == null)
             return;
 
-        Vector3 movement =
-            transform.forward * rideSpeed * Time.fixedDeltaTime;
+        // Rotate through the Rigidbody so physics can resolve collisions.
+        Quaternion turn = Quaternion.Euler(
+            0f,
+            steerInput * turnSpeed * Time.fixedDeltaTime,
+            0f);
 
-        bikeRigidbody.MovePosition(
-            bikeRigidbody.position + movement);
+        bikeRigidbody.MoveRotation(bikeRigidbody.rotation * turn);
+
+        // Drive horizontally while preserving gravity and vertical collision
+        // response. ContinuousDynamic helps prevent tunnelling at speed.
+        Vector3 velocity = bikeRigidbody.linearVelocity;
+        Vector3 forward = bikeRigidbody.rotation * Vector3.forward;
+
+        velocity.x = forward.x * rideSpeed;
+        velocity.z = forward.z * rideSpeed;
+
+        bikeRigidbody.linearVelocity = velocity;
     }
 
     private void CheckNearbyPlayers()
@@ -309,12 +318,6 @@ public class PennyfarthingRide : MonoBehaviour
 
         if (rider != null)
         {
-            PlayerGear gear = rider.GetComponent<PlayerGear>();
-
-            if (gear != null)
-                gear.StopBicycle();
-
-            rider.SetParent(null, true);
             rider.SetParent(null, true);
 
             if (riderRigidbody != null)

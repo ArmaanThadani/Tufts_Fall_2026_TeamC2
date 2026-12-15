@@ -38,9 +38,9 @@ MonoBehaviour:
   bicyclePrefab: {fileID: 1126850423226751839, guid: 601f74515c36a3c45a91548237401df6, type: 3}
   bicycleRideDuration: 8
   bicycleRideSpeed: 12.5
-  bicycleHitRadius: 1.5
+  bicycleHitRadius: 2.5
   bicycleBellRadius: 10
-  bicycleHitDamage: 10
-  bicycleKnockbackForce: 8
-  bicycleKnockbackUpwardForce: 2
+  bicycleHitDamage: 15
+  bicycleKnockbackForce: 125
+  bicycleKnockbackUpwardForce: 100
   bicycleBellClip: {fileID: 8300000, guid: bfb363166c4071448a8282963d78f004, type: 3}
