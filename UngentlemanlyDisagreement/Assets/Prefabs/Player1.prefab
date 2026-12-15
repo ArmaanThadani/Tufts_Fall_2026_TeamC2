@@ -156,6 +156,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1227437676466167925}
   - {fileID: 7120037289855890836}
   - {fileID: 8941276180301874498}
   m_Father: {fileID: 0}
@@ -550,7 +551,6 @@ Transform:
   m_Children:
   - {fileID: 7382735871366127658}
   - {fileID: 3847366587502520220}
-  - {fileID: 1227437676466167925}
   - {fileID: 5324951090300497338}
   - {fileID: 6959080185970481372}
   m_Father: {fileID: 3537221593785306505}
@@ -842,7 +842,7 @@ Transform:
   m_LocalScale: {x: 0.3, y: 0.3, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 7120037289855890836}
+  m_Father: {fileID: 3537221593785306505}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8468413024539055813
 GameObject:
@@ -1890,6 +1890,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: -6188341156086439139, guid: b34c76ca46862bb438757617d4ea55a3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: -5989715287560284769, guid: b34c76ca46862bb438757617d4ea55a3, type: 3}
       propertyPath: m_Layer
       value: 6
@@ -1981,6 +1985,10 @@ PrefabInstance:
     - target: {fileID: 5388743401268051511, guid: b34c76ca46862bb438757617d4ea55a3, type: 3}
       propertyPath: m_Layer
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5537234852271428958, guid: b34c76ca46862bb438757617d4ea55a3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5579672434683835078, guid: b34c76ca46862bb438757617d4ea55a3, type: 3}
       propertyPath: m_Layer
