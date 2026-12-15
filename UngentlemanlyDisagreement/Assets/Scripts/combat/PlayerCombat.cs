@@ -17,7 +17,10 @@ public class PlayerCombat : MonoBehaviour
     [SerializeField] private AudioClip punchSound;
 
     [Header("Taunt Settings")]
-    [SerializeField] private AudioClip[] tauntClips = new AudioClip[8];
+    [SerializeField]
+    private AudioClip[] tauntClips =
+        new AudioClip[8];
+
     [SerializeField, Range(0f, 1f)]
     private float tauntVolume = 1f;
 
@@ -30,6 +33,7 @@ public class PlayerCombat : MonoBehaviour
     [SerializeField] private float PunchUpwardForce = 2f;
 
     private PlayerGear playerGear;
+
     private float nextAttackTime;
     private bool triggerWasPressed;
     private bool tauntWasPressed;
@@ -70,6 +74,7 @@ public class PlayerCombat : MonoBehaviour
 
     private void Update()
     {
+        // Punching with the right trigger.
         float triggerValue = Input.GetAxisRaw(
             "RightTrigger_P" + controllerSlot
         );
@@ -81,11 +86,17 @@ public class PlayerCombat : MonoBehaviour
 
         triggerWasPressed = triggerPressed;
 
-        // Xbox Y button is joystick button 3.
-        bool tauntPressed = Input.GetKey(
-            (KeyCode)((int)KeyCode.JoystickButton0 + 3
-                + (controllerSlot - 1) * 20)
+
+        // Taunting with the Xbox Y button.
+        int yButtonIndex = 3;
+
+        KeyCode tauntButton = (KeyCode)(
+            (int)KeyCode.Joystick1Button0
+            + (controllerSlot - 1) * 20
+            + yButtonIndex
         );
+
+        bool tauntPressed = Input.GetKey(tauntButton);
 
         if (tauntPressed && !tauntWasPressed)
             Taunt();
@@ -98,7 +109,8 @@ public class PlayerCombat : MonoBehaviour
         if (tauntClips == null || tauntClips.Length == 0)
             return;
 
-        List<AudioClip> availableClips = new List<AudioClip>();
+        List<AudioClip> availableClips =
+            new List<AudioClip>();
 
         foreach (AudioClip clip in tauntClips)
         {
@@ -113,9 +125,18 @@ public class PlayerCombat : MonoBehaviour
             Random.Range(0, availableClips.Count)
         ];
 
+        // Stop the previous taunt on this audio source,
+        // so taunts from this player do not overlap.
         if (audioSource != null)
-            audioSource.PlayOneShot(selectedClip, tauntVolume);
+        {
+            audioSource.Stop();
+            audioSource.PlayOneShot(
+                selectedClip,
+                tauntVolume
+            );
+        }
         else
+        {
             AudioSource.PlayClipAtPoint(
                 selectedClip,
                 Camera.main != null
@@ -123,6 +144,7 @@ public class PlayerCombat : MonoBehaviour
                     : transform.position,
                 tauntVolume
             );
+        }
     }
 
     private void TryAttack()
@@ -197,6 +219,9 @@ public class PlayerCombat : MonoBehaviour
             return;
 
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(attackPoint.position, punchRange);
+        Gizmos.DrawWireSphere(
+            attackPoint.position,
+            punchRange
+        );
     }
 }

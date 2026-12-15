@@ -495,6 +495,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0580852bc66f424e9dc6d7010d91b924, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelTimer
+  roundDuration: 120
+  roundStartClip: {fileID: 8300000, guid: 3372f53a6e9f6854a85d2a5229635ee3, type: 3}
+  roundStartVolume: 1
   ScoreBoard: {fileID: 286220296465936067}
 --- !u!1 &1328968673144652097
 GameObject:

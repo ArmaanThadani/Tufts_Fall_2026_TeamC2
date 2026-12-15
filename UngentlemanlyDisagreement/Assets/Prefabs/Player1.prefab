@@ -334,6 +334,17 @@ MonoBehaviour:
   attackPoint: {fileID: 1227437676466167925}
   audioSource: {fileID: 0}
   punchSound: {fileID: 8300000, guid: c02c53da3e8f6e24fa71e7ac96a6ee4a, type: 3}
+  tauntClips:
+  - {fileID: 8300000, guid: 6e93156e19aab804a8c215bf5102aac1, type: 3}
+  - {fileID: 8300000, guid: 8199b77fe2e5c1748ba562553f5d824d, type: 3}
+  - {fileID: 8300000, guid: 747290b3ee052d94f8e10acfb43273e5, type: 3}
+  - {fileID: 8300000, guid: 3d304d121d2c1e6438a99f4094f6c603, type: 3}
+  - {fileID: 8300000, guid: c57bd83f3647adc49a02f404e9d2b251, type: 3}
+  - {fileID: 8300000, guid: 68d72b2b305e8c740b0a8106f2bac0d7, type: 3}
+  - {fileID: 8300000, guid: 5bf6273a081cd1344924d5c349d06fb1, type: 3}
+  - {fileID: 8300000, guid: 219628f13cec17b41ba06f2532963179, type: 3}
+  - {fileID: 8300000, guid: b4a420f12004e7d4f98be86473063788, type: 3}
+  tauntVolume: 1
   PunchKnockbackForce: 150
   PunchUpwardForce: 150
 --- !u!114 &563788742928315945
