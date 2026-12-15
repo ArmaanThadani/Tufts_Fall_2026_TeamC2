@@ -104,6 +104,10 @@ public class Bullet : MonoBehaviour
 
         hasHit = true;
 
+        ProceduralSmokeEffect.SpawnBulletImpact(
+    transform.position
+);
+
         PlayerHealth target = other.GetComponentInParent<PlayerHealth>();
 
         if (target != null && !target.IsDead)

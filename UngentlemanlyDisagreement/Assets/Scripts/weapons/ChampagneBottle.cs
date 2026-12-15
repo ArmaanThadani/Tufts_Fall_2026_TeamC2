@@ -208,7 +208,7 @@ public class ChampagneBottle : MonoBehaviour
         ParticleSystem.ShapeModule shape = particles.shape;
         shape.enabled = true;
         shape.shapeType = ParticleSystemShapeType.Sphere;
-        shape.radius = 0.65f;
+        shape.radius = 1f;
 
         // Yellow-gold cloud fading to transparent.
         ParticleSystem.ColorOverLifetimeModule color =

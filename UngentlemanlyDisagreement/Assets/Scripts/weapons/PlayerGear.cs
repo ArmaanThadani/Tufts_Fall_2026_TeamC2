@@ -479,6 +479,10 @@ public class PlayerGear : MonoBehaviour
                 weapon.knockbackForce,
                 weapon.knockbackUpwardForce);
             PlayWeaponSound(weapon.attackSound, weapon.soundVolume);
+            ProceduralSmokeEffect.SpawnMuzzleSmoke(
+    attackPoint.position,
+    false
+);
         }
         else
         {
