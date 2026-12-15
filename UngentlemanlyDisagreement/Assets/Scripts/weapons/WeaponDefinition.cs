@@ -37,8 +37,8 @@ public class WeaponDefinition : ScriptableObject
     [Min(1f)] public float animationFrameRate = 30f;
 
     [Header("Attack Timing")]
-    [Min(0f)]
-    public float attackDelay = 0f;
+[Min(0f)]
+public float attackDelay = 0f;
 
     [Header("Sword / Golf Club")]
     public float attackRange = 1.5f;
@@ -64,6 +64,8 @@ public class WeaponDefinition : ScriptableObject
     public GameObject bottlePrefab;
     public float splashRadius = 3f;
     public float bottleSpinSpeed = 720f;
+
+    public GameObject explosionVFX;
 
     [Header("Pennyfarthing Bicycle")]
     public GameObject bicyclePrefab;
