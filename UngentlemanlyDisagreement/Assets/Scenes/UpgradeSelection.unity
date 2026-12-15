@@ -926,11 +926,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1900883874}
   m_CullTransparentMesh: 1
---- !u!1 &1949882785 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7753428411670681062, guid: b204d8e6ec8f74eaaaf9cde939ecd44f, type: 3}
-  m_PrefabInstance: {fileID: 7884060173164135339}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2134086910
 GameObject:
   m_ObjectHideFlags: 0
@@ -1085,10 +1080,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4481141952079914795, guid: b204d8e6ec8f74eaaaf9cde939ecd44f, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4481141952079914795, guid: b204d8e6ec8f74eaaaf9cde939ecd44f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -1143,33 +1134,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 7753428411670681062, guid: b204d8e6ec8f74eaaaf9cde939ecd44f, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 7884060173164135343}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b204d8e6ec8f74eaaaf9cde939ecd44f, type: 3}
 --- !u!224 &7884060173164135340 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4481141952079914795, guid: b204d8e6ec8f74eaaaf9cde939ecd44f, type: 3}
   m_PrefabInstance: {fileID: 7884060173164135339}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &7884060173164135343
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1949882785}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b394e73bf047944a7bc9d13c00912fa3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UpgradeCardSpacing
-  cardPrefab: {fileID: 300390803809846697, guid: 5f089cb61131f4ce38b03b0e25a6a0aa, type: 3}
-  cardWidth: 200
-  cardHeight: 300
-  spacing: 20
-  maxCardsPerRow: 5
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
