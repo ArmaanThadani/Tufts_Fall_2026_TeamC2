@@ -28,7 +28,7 @@ MonoBehaviour:
   meleeAnimationTrigger: sword
   bulletPrefab: {fileID: 675941175684493755, guid: 2d151189845ac344f91bb0cc80aec6f6, type: 3}
   aimPrefab: {fileID: 3877253068506615929, guid: 66e2103b28af1428ca6560a09e6ade69, type: 3}
-  bulletSpeed: 200
+  bulletSpeed: 150
   shotgunPelletCount: 7
   shotgunSpreadAngle: 12
   shotgunRange: 8
@@ -38,6 +38,7 @@ MonoBehaviour:
   escapePresses: 12
   bottlePrefab: {fileID: 0}
   splashRadius: 3
+  bottleSpinSpeed: 720
   bicyclePrefab: {fileID: 0}
   bicycleRideDuration: 8
   bicycleRideSpeed: 8

@@ -402,7 +402,7 @@ public class PlayerGear : MonoBehaviour
         }
 
         if (anim != null)
-            anim.SetTrigger("PistolFire");
+            anim.SetTrigger("PIstolFIre");
 
         PlayWeaponSound(weapon.attackSound, weapon.soundVolume);
 
@@ -603,8 +603,11 @@ public class PlayerGear : MonoBehaviour
             dropPoint.position,
             transform.rotation);
 
-        ChampagneBottle bottleScript = bottle.GetComponent<ChampagneBottle>();
+        ChampagneBottle bottleScript =
+            bottle.GetComponent<ChampagneBottle>();
+
         Rigidbody bottleRb = bottle.GetComponent<Rigidbody>();
+
         if (bottleScript == null || bottleRb == null)
         {
             Debug.LogError(
@@ -614,8 +617,16 @@ public class PlayerGear : MonoBehaviour
         }
 
         bottleScript.Initialize(weapon, gameObject);
-        bottleRb.linearVelocity = transform.forward * weapon.throwForce
+
+        bottleRb.linearVelocity =
+            transform.forward * weapon.throwForce
             + Vector3.up * weapon.throwUpwardForce;
+
+        // Spin the bottle around its forward axis.
+        bottleRb.angularVelocity =
+            bottle.transform.right
+            * weapon.bottleSpinSpeed
+            * Mathf.Deg2Rad;
     }
 
 

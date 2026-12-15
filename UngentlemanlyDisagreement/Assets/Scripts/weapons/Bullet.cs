@@ -43,6 +43,22 @@ public class Bullet : MonoBehaviour
         }
     }
 
+    private void DetachTrail()
+    {
+        TrailRenderer trail = GetComponent<TrailRenderer>();
+
+        if (trail == null)
+            return;
+
+        GameObject trailObject = new GameObject("Bullet Trail");
+        trailObject.transform.position = transform.position;
+
+        trail.transform.SetParent(trailObject.transform, true);
+        trail.emitting = false;
+
+        Destroy(trailObject, trail.time + 0.1f);
+    }
+
     public void Initialize(
     float bulletDamage,
     GameObject shooter,
@@ -105,7 +121,7 @@ public class Bullet : MonoBehaviour
             knockbackForce,
             knockbackUpwardForce);
                 }
-
+        DetachTrail();
         Destroy(gameObject);
     }
 }

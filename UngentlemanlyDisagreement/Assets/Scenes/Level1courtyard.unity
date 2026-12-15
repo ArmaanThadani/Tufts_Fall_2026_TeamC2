@@ -1655,16 +1655,52 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 1c3344c41bf203143b085a0c2b9bd7b6, type: 2}
-    m_RemovedComponents: []
+    - target: {fileID: 4668692962683469474, guid: 0eb23ca4658f54770bf068d90ca4b428, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 4668692962683469474, guid: 0eb23ca4658f54770bf068d90ca4b428, type: 3}
+    - {fileID: 1280194280179918682, guid: 0eb23ca4658f54770bf068d90ca4b428, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2898563588189188604, guid: 0eb23ca4658f54770bf068d90ca4b428, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1330855337}
   m_SourcePrefab: {fileID: 100100000, guid: 0eb23ca4658f54770bf068d90ca4b428, type: 3}
 --- !u!4 &1330855335 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2554126570773392198, guid: 0eb23ca4658f54770bf068d90ca4b428, type: 3}
   m_PrefabInstance: {fileID: 1330855334}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1330855336 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2898563588189188604, guid: 0eb23ca4658f54770bf068d90ca4b428, type: 3}
+  m_PrefabInstance: {fileID: 1330855334}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &1330855337
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1330855336}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -7545831556655825222, guid: 07a5d938766744b6083247828a1699f0, type: 3}
 --- !u!1001 &1334258729
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -59,6 +59,7 @@ public class WeaponDefinition : ScriptableObject
     [Header("Champagne Bottle")]
     public GameObject bottlePrefab;
     public float splashRadius = 3f;
+    public float bottleSpinSpeed = 720f;
 
     [Header("Pennyfarthing Bicycle")]
     public GameObject bicyclePrefab;

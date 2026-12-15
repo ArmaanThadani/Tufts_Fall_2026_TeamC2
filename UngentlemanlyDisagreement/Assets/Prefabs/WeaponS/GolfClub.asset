@@ -22,7 +22,7 @@ MonoBehaviour:
   knockbackUpwardForce: 400
   attackSound: {fileID: 8300000, guid: ffbe5a7a524c4154984adb3a7fb42b43, type: 3}
   soundVolume: 1
-  disappearAfterFrames: 0
+  disappearAfterFrames: 20
   animationFrameRate: 30
   attackRange: 2
   meleeAnimationTrigger: sword
@@ -38,6 +38,7 @@ MonoBehaviour:
   escapePresses: 12
   bottlePrefab: {fileID: 0}
   splashRadius: 3
+  bottleSpinSpeed: 720
   bicyclePrefab: {fileID: 0}
   bicycleRideDuration: 8
   bicycleRideSpeed: 8

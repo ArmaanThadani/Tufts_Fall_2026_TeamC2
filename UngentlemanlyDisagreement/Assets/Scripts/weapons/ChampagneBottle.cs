@@ -25,19 +25,23 @@ public class ChampagneBottle : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (broken || weapon == null ||
-            collision.collider.GetComponentInParent<PlayerHealth>() != null)
+        if (broken || weapon == null)
             return;
 
-        foreach (ContactPoint contact in collision.contacts)
-        {
-            // An upward-facing surface means the bottle has landed.
-            if (contact.normal.y > 0.5f)
-            {
-                BreakBottle(contact.point);
-                break;
-            }
-        }
+        // Ignore the player who threw the bottle.
+        PlayerHealth hitPlayer =
+            collision.collider.GetComponentInParent<PlayerHealth>();
+
+        if (hitPlayer == owner)
+            return;
+
+        // Explode on any other collision, including other players.
+        Vector3 impactPoint = transform.position;
+
+        if (collision.contactCount > 0)
+            impactPoint = collision.GetContact(0).point;
+
+        BreakBottle(impactPoint);
     }
 
     private void BreakBottle(Vector3 position)
@@ -62,7 +66,7 @@ public class ChampagneBottle : MonoBehaviour
         foreach (Collider col in Physics.OverlapSphere(position, weapon.splashRadius))
         {
             PlayerHealth target = col.GetComponentInParent<PlayerHealth>();
-            if (target == null || target == owner || target.IsDead ||
+            if (target == null || target.IsDead ||
                 !hitPlayers.Add(target))
                 continue;
 
