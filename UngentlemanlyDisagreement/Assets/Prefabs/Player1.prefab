@@ -249,7 +249,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   jumpAnimationDelay: 0.1
-  moveSpeed: 50
+  moveSpeed: 10
   rotationSpeed: 700
   controllerSlot: 1
   jumpForce: 15
