@@ -10,6 +10,7 @@ public class PlayerGear : MonoBehaviour
     private GameObject heldAim;
 
     private bool ridingBicycle;
+    private bool attackInProgress;
 
     public bool IsRidingBicycle => ridingBicycle;
 
@@ -98,6 +99,9 @@ public class PlayerGear : MonoBehaviour
 
     private void HandleSlotSwitching()
     {
+        if (attackInProgress)
+            return;
+
         float dpadX = Input.GetAxisRaw(
             "DPadHorizontal_P" + playerNumber);
 
@@ -281,12 +285,38 @@ public class PlayerGear : MonoBehaviour
 
     public void UseSelectedWeapon()
     {
+        if (attackInProgress)
+            return;
+
+        if (selectedSlot < 0 || selectedSlot >= gearSlots.Count)
+            return;
+
         GearItem item = gearSlots[selectedSlot];
 
         if (item == null || item.weapon == null)
             return;
 
+        StartCoroutine(UseWeaponWithDelay(item, selectedSlot));
+    }
+
+    private IEnumerator UseWeaponWithDelay(GearItem item, int slotIndex)
+    {
+        attackInProgress = true;
+
         WeaponDefinition weapon = item.weapon;
+
+        // The animation begins immediately; the actual attack waits below.
+        TriggerWeaponAnimation(weapon);
+
+        if (weapon.attackDelay > 0f)
+            yield return new WaitForSeconds(weapon.attackDelay);
+
+        // Do not execute an attack if this gear item was removed meanwhile.
+        if (item == null || item.weapon == null)
+        {
+            attackInProgress = false;
+            yield break;
+        }
 
         switch (weapon.weaponType)
         {
@@ -325,13 +355,46 @@ public class PlayerGear : MonoBehaviour
 
         item.usesRemaining--;
 
-        if (item.usesRemaining <= 0)
+        if (item.usesRemaining <= 0 &&
+            slotIndex >= 0 && slotIndex < gearSlots.Count &&
+            gearSlots[slotIndex] == item)
         {
-            bool wasThrown = weapon.weaponType == WeaponType.BearTrap ||
-                             weapon.weaponType == WeaponType.ChampagneBottle ||
-                             weapon.weaponType == WeaponType.PennyfarthingBicycle ||
-                             weapon.weaponType == WeaponType.OilBarrel;
+            bool wasThrown =
+                weapon.weaponType == WeaponType.BearTrap ||
+                weapon.weaponType == WeaponType.ChampagneBottle ||
+                weapon.weaponType == WeaponType.PennyfarthingBicycle ||
+                weapon.weaponType == WeaponType.OilBarrel;
+
+            // DiscardSelectedWeapon uses selectedSlot, so make sure it is
+            // still the slot from which this attack began.
+            selectedSlot = slotIndex;
             DiscardSelectedWeapon(wasThrown);
+        }
+
+        attackInProgress = false;
+    }
+
+    private void TriggerWeaponAnimation(WeaponDefinition weapon)
+    {
+        if (anim == null)
+            return;
+
+        switch (weapon.weaponType)
+        {
+            case WeaponType.Sword:
+            case WeaponType.GolfClub:
+                anim.SetTrigger(weapon.meleeAnimationTrigger);
+                break;
+
+            case WeaponType.DuelingPistol:
+            case WeaponType.HuntingShotgun:
+                anim.SetTrigger("PIstolFIre");
+                break;
+
+            case WeaponType.ChampagneBottle:
+            case WeaponType.OilBarrel:
+                anim.SetTrigger("Throw");
+                break;
         }
     }
 
@@ -359,8 +422,6 @@ public class PlayerGear : MonoBehaviour
             return;
         }
 
-        if (anim != null)
-            anim.SetTrigger(weapon.meleeAnimationTrigger);
         PlayWeaponSound(weapon.attackSound, weapon.soundVolume);
 
         Collider[] hits = Physics.OverlapSphere(
@@ -401,11 +462,6 @@ public class PlayerGear : MonoBehaviour
             return;
         }
 
-        if (anim != null)
-            anim.SetTrigger("PIstolFIre");
-
-        PlayWeaponSound(weapon.attackSound, weapon.soundVolume);
-
         GameObject bullet = Instantiate(
             weapon.bulletPrefab,
             attackPoint.position,
@@ -422,6 +478,7 @@ public class PlayerGear : MonoBehaviour
                 0f,
                 weapon.knockbackForce,
                 weapon.knockbackUpwardForce);
+            PlayWeaponSound(weapon.attackSound, weapon.soundVolume);
         }
         else
         {
@@ -439,9 +496,6 @@ public class PlayerGear : MonoBehaviour
         }
 
         Debug.Log("SHOTGUN: Starting firing sequence.");
-
-        anim.SetTrigger("PIstolFIre");
-        PlayWeaponSound(weapon.attackSound, weapon.soundVolume);
 
         int pelletCount = Mathf.Max(1, weapon.shotgunPelletCount);
 
@@ -491,6 +545,8 @@ public class PlayerGear : MonoBehaviour
                 Destroy(pellet);
             }
         }
+
+        PlayWeaponSound(weapon.attackSound, weapon.soundVolume);
     }
 
     private void UseGolfClub(WeaponDefinition weapon)
@@ -501,8 +557,6 @@ public class PlayerGear : MonoBehaviour
             return;
         }
 
-        if (anim != null)
-            anim.SetTrigger(weapon.meleeAnimationTrigger);
         PlayWeaponSound(weapon.attackSound, weapon.soundVolume);
 
         Collider[] hits = Physics.OverlapSphere(
@@ -533,10 +587,6 @@ public class PlayerGear : MonoBehaviour
             return;
         }
 
-        if (anim != null)
-            anim.SetTrigger("Throw");
-        PlayWeaponSound(weapon.attackSound, weapon.soundVolume);
-
         Vector3 spawnPosition = dropPoint.position;
         Quaternion spawnRotation = transform.rotation;
         GameObject barrel = Instantiate(
@@ -555,6 +605,7 @@ public class PlayerGear : MonoBehaviour
         }
 
         oilBarrel.Initialize(weapon, gameObject);
+        PlayWeaponSound(weapon.attackSound, weapon.soundVolume);
         barrelRb.linearVelocity = transform.forward * weapon.oilBarrelThrowForce
             + Vector3.up * weapon.oilBarrelUpwardForce;
     }
@@ -577,6 +628,8 @@ public class PlayerGear : MonoBehaviour
         if (trapScript != null)
             trapScript.Initialize(weapon, gameObject);
 
+        PlayWeaponSound(weapon.attackSound, weapon.soundVolume);
+
         Rigidbody trapRb = trap.GetComponent<Rigidbody>();
 
         if (trapRb != null)
@@ -594,9 +647,6 @@ public class PlayerGear : MonoBehaviour
             Debug.LogWarning(name + ": Bottle setup is missing.");
             return;
         }
-
-        if (anim != null)
-            anim.SetTrigger("Throw");
 
         GameObject bottle = Instantiate(
             weapon.bottlePrefab,
@@ -617,6 +667,7 @@ public class PlayerGear : MonoBehaviour
         }
 
         bottleScript.Initialize(weapon, gameObject);
+        PlayWeaponSound(weapon.attackSound, weapon.soundVolume);
 
         bottleRb.linearVelocity =
             transform.forward * weapon.throwForce
@@ -660,6 +711,7 @@ public class PlayerGear : MonoBehaviour
             return;
         }
 
+        PlayWeaponSound(weapon.attackSound, weapon.soundVolume);
         ridingBicycle = true;
 
         if (anim != null)

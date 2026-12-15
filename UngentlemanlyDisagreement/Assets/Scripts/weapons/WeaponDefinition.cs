@@ -36,6 +36,10 @@ public class WeaponDefinition : ScriptableObject
     [Min(0)] public int disappearAfterFrames = 0;
     [Min(1f)] public float animationFrameRate = 30f;
 
+    [Header("Attack Timing")]
+    [Min(0f)]
+    public float attackDelay = 0f;
+
     [Header("Sword / Golf Club")]
     public float attackRange = 1.5f;
     public string meleeAnimationTrigger = "sword";
