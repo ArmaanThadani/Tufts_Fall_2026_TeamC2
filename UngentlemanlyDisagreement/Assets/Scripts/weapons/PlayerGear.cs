@@ -382,13 +382,17 @@ public class PlayerGear : MonoBehaviour
         switch (weapon.weaponType)
         {
             case WeaponType.Sword:
+                anim.SetTrigger("sword");
+                break;
             case WeaponType.GolfClub:
-                anim.SetTrigger(weapon.meleeAnimationTrigger);
+                anim.SetTrigger("golf");
                 break;
 
             case WeaponType.DuelingPistol:
-            case WeaponType.HuntingShotgun:
                 anim.SetTrigger("PIstolFIre");
+                break;
+            case WeaponType.HuntingShotgun:
+                anim.SetTrigger("shotgun");
                 break;
 
             case WeaponType.ChampagneBottle:
@@ -480,9 +484,9 @@ public class PlayerGear : MonoBehaviour
                 weapon.knockbackUpwardForce);
             PlayWeaponSound(weapon.attackSound, weapon.soundVolume);
             ProceduralSmokeEffect.SpawnMuzzleSmoke(
-    attackPoint.position,
-    false
-);
+                attackPoint.position,
+                false
+            );
         }
         else
         {
