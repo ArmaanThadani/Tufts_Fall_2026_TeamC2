@@ -1,13 +1,16 @@
-
 using UnityEngine;
-using UnityEngine.UI;
 using TMPro;
-using UnityEngine.SceneManagement;
 
 public class ControllerLobbyManager : MonoBehaviour
 {
     [Header("Lobby UI")]
     [SerializeField] private TMP_Text[] playerLabels;
+
+    [Header("Join Taunts")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip[] tauntClips;
+    [SerializeField, Range(0f, 1f)]
+    private float tauntVolume = 1f;
 
     private void Awake()
     {
@@ -38,11 +41,31 @@ public class ControllerLobbyManager : MonoBehaviour
                 if (Input.GetKeyDown(key))
                 {
                     if (GameSession.TryJoinController(slot))
+                    {
+                        PlayRandomTaunt();
                         RefreshLobby();
+                    }
 
                     break;
                 }
             }
+        }
+    }
+
+    private void PlayRandomTaunt()
+    {
+        if (audioSource == null ||
+            tauntClips == null ||
+            tauntClips.Length == 0)
+            return;
+
+        AudioClip clip = tauntClips[
+            Random.Range(0, tauntClips.Length)
+        ];
+
+        if (clip != null)
+        {
+            audioSource.PlayOneShot(clip, tauntVolume);
         }
     }
 
