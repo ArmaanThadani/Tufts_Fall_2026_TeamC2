@@ -4,7 +4,7 @@ using UnityEngine;
 public class GameRoomSpawner : MonoBehaviour
 {
     [SerializeField] private GameObject playerPrefab;
-    [SerializeField] private Transform[] spawnPoints;
+    [SerializeField] public Transform[] spawnPoints;
 
     private void Start()
     {

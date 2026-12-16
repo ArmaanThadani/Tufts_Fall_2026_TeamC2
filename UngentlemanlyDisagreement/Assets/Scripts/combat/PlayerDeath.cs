@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 public class PlayerDeath : MonoBehaviour
 {
@@ -8,12 +9,17 @@ public class PlayerDeath : MonoBehaviour
 
     private PlayerMovement movement;
     private PlayerCombat combat;
+
+    private PlayerHealth health;
     private bool hasDied;
+
+    public int respawnDelay = 10;
 
     private void Awake()
     {
         movement = GetComponent<PlayerMovement>();
         combat = GetComponent<PlayerCombat>();
+        health = GetComponent<PlayerHealth>();
     }
 
     public void Die(Vector3 hitDirection)
@@ -24,10 +30,10 @@ public class PlayerDeath : MonoBehaviour
         hasDied = true;
 
         if (movement != null)
-            movement.enabled = false;
+            movement.isDead = true;
 
         if (combat != null)
-            combat.enabled = false;
+            combat.isDead = true;
 
         if (deathClip != null)
         {
@@ -41,5 +47,27 @@ public class PlayerDeath : MonoBehaviour
         }
 
         Debug.Log(name + " has died!");
+
+        StartCoroutine(Respawn());
+    }
+
+    public IEnumerator Respawn() 
+    {
+        yield return new WaitForSeconds(respawnDelay);
+
+        int playerNumber = combat.stats.playerNumber;
+
+        Transform spawnPoint = 
+            FindFirstObjectByType<GameRoomSpawner>().spawnPoints[playerNumber - 1];
+
+        transform.position = spawnPoint.position;
+
+        hasDied = false;
+
+        movement.isDead = false;
+        combat.isDead = false;
+        health.Respawn();
+
+        health.currentHealth = health.maxHealth;
     }
 }

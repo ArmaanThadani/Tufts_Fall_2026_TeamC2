@@ -38,12 +38,14 @@ public class PlayerCombat : MonoBehaviour
     private bool triggerWasPressed;
     private bool tauntWasPressed;
 
+    public bool isDead = false;
+
     public bool CanPunch =>
         isActiveAndEnabled &&
         Time.time >= nextAttackTime &&
         (playerGear == null || !playerGear.HasActiveWeapon());
 
-    private PlayerStats stats;
+    public PlayerStats stats;
 
     private void Awake()
     {
@@ -74,6 +76,8 @@ public class PlayerCombat : MonoBehaviour
 
     private void Update()
     {
+        if (isDead) return;
+
         // Punching with the right trigger.
         float triggerValue = Input.GetAxisRaw(
             "RightTrigger_P" + controllerSlot

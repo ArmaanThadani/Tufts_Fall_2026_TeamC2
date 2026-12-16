@@ -29,6 +29,8 @@ public class PlayerMovement : MonoBehaviour
     private float oilSlipperyTimer;
     private float oilControlMultiplier = 0.2f;
 
+    public bool isDead = false;
+
     public void SetControllerSlot(int slot)
     {
         controllerSlot = slot;
@@ -61,6 +63,8 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
+        if(isDead) return;
+
         moveInput.x = Input.GetAxis("Horizontal_P" + controllerSlot);
         moveInput.y = Input.GetAxis("Vertical_P" + controllerSlot);
 

@@ -4,7 +4,7 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody))]
 public class PlayerHealth : MonoBehaviour
 {
-    private float maxHealth;
+    public float maxHealth;
     
 
     [SerializeField] public int controllerSlot = 1;
@@ -132,5 +132,9 @@ public class PlayerHealth : MonoBehaviour
     public void UpdatePoints() 
     {
         stats.points += kills * 10 + hits * 1;
+    }
+
+    public void Respawn() {
+        IsDead = false;
     }
 }

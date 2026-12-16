@@ -8,7 +8,7 @@ public class PlayerStats
     public int points = 0;
 
     [Header("Health")]
-    public float maxHealth = 100f;
+    public float maxHealth = 10f;
 
     [Header("Knockback")]
     public float knockbackForce = 5f;

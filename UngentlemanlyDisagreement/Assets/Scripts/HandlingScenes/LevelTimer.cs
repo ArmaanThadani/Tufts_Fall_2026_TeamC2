@@ -1,5 +1,7 @@
 using TMPro;
 using UnityEngine;
+using System.Collections.Generic;
+using System.Collections;
 
 public class LevelTimer : MonoBehaviour
 {
@@ -16,6 +18,8 @@ public class LevelTimer : MonoBehaviour
     public GameObject ScoreBoard;
 
     private bool levelFinished = false;
+
+    public int waitTime = 10;
 
     void Start()
     {
@@ -75,8 +79,8 @@ public class LevelTimer : MonoBehaviour
             }
 
             levelFinished = true;
-            UpdateTimerDisplay();
-            return;
+
+            StartCoroutine(NextLevel());
         }
 
         UpdateTimerDisplay();
@@ -93,5 +97,12 @@ public class LevelTimer : MonoBehaviour
 
         timerText.text = "TIME: " + minutes + ":" +
             seconds.ToString("00");
+    }
+
+    public IEnumerator NextLevel() 
+    {
+        yield return new WaitForSeconds(waitTime);
+
+        FindFirstObjectByType<ScenesManager>().UpgradeScene();
     }
 }
