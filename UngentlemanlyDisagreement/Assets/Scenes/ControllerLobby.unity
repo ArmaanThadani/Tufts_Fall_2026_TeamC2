@@ -1191,6 +1191,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: ScenesManager, Assembly-CSharp
       objectReference: {fileID: 0}
+    - target: {fileID: 8410708274826763308, guid: caa5436d0fec4274bb7d07bd8c617924, type: 3}
+      propertyPath: m_isRightToLeft
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
