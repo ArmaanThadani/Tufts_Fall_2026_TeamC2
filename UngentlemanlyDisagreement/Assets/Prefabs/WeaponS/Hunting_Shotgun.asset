@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponDefinition
   weaponName: Shotgun
   weaponType: 5
-  worldPrefab: {fileID: 8392061678698326545, guid: 3a914165d63c30049a2fe89916b05319, type: 3}
-  heldPrefab: {fileID: 8392061678698326545, guid: 3a914165d63c30049a2fe89916b05319, type: 3}
+  worldPrefab: {fileID: 6897159692544166364, guid: 3d91f85ffc94177458d04db8196ce5e1, type: 3}
+  heldPrefab: {fileID: 6897159692544166364, guid: 3d91f85ffc94177458d04db8196ce5e1, type: 3}
   damage: 20
   uses: 1
   knockbackForce: 150
@@ -40,6 +40,7 @@ MonoBehaviour:
   bottlePrefab: {fileID: 0}
   splashRadius: 3
   bottleSpinSpeed: 720
+  explosionVFX: {fileID: 0}
   bicyclePrefab: {fileID: 0}
   bicycleRideDuration: 8
   bicycleRideSpeed: 8

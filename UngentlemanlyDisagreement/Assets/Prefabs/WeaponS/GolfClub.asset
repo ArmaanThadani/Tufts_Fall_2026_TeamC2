@@ -15,12 +15,12 @@ MonoBehaviour:
   weaponName: golf
   weaponType: 6
   worldPrefab: {fileID: 3843289012520794915, guid: 0f8dc77b8bd2e254f8c54ebd04b31ef9, type: 3}
-  heldPrefab: {fileID: 3843289012520794915, guid: 20c09b3ad6f1b0942b9171808aeb58ee, type: 3}
+  heldPrefab: {fileID: 6897159692544166364, guid: 5edfb29e9dec48d4fba231f58214a58f, type: 3}
   damage: 10
   uses: 1
   knockbackForce: 100
   knockbackUpwardForce: 400
-  attackSound: {fileID: 8300000, guid: ffbe5a7a524c4154984adb3a7fb42b43, type: 3}
+  attackSound: {fileID: 8300000, guid: c0d3ecaf2e1ca2f479543d299395a8a8, type: 3}
   soundVolume: 1
   disappearAfterFrames: 20
   animationFrameRate: 30
