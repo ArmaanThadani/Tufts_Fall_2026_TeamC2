@@ -562,7 +562,6 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 3d304d121d2c1e6438a99f4094f6c603, type: 3}
   - {fileID: 8300000, guid: c57bd83f3647adc49a02f404e9d2b251, type: 3}
   - {fileID: 8300000, guid: 68d72b2b305e8c740b0a8106f2bac0d7, type: 3}
-  - {fileID: 8300000, guid: 5bf6273a081cd1344924d5c349d06fb1, type: 3}
   - {fileID: 8300000, guid: 219628f13cec17b41ba06f2532963179, type: 3}
   - {fileID: 8300000, guid: b4a420f12004e7d4f98be86473063788, type: 3}
   tauntVolume: 0.7
