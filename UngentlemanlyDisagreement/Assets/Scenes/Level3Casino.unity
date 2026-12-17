@@ -209,6 +209,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 5.62061
       objectReference: {fileID: 0}
+    - target: {fileID: 736871165069745291, guid: f703a04da0188f347a39eb72503752db, type: 3}
+      propertyPath: roundDuration
+      value: 180
+      objectReference: {fileID: 0}
     - target: {fileID: 753384648101887461, guid: f703a04da0188f347a39eb72503752db, type: 3}
       propertyPath: m_SizeDelta.x
       value: 220
