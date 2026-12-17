@@ -55,6 +55,7 @@ public class PlayerMovement : MonoBehaviour
     {
         stats = PlayerStatsHandler.playerStats[playerNumber - 1];
         stats.playerNumber = playerNumber;
+        stats.controllerSlot = controllerSlot;
 
         jumpForce = stats.jumpForce;
         moveSpeed = stats.moveSpeed;
