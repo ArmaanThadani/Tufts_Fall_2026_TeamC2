@@ -3579,6 +3579,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 736871165069745291, guid: f703a04da0188f347a39eb72503752db, type: 3}
+      propertyPath: roundDuration
+      value: 180
+      objectReference: {fileID: 0}
     - target: {fileID: 2107769383995665633, guid: f703a04da0188f347a39eb72503752db, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
