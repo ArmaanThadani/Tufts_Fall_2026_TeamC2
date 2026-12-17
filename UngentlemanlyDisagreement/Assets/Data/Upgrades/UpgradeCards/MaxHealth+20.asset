@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: MaxHealth+20
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeCardStats
   cardName: Health
-  description: Max Health + 20
+  description: 'Max Health + 10
+
+'
   upgradeType: 2
-  upgradeValue1: 20
+  upgradeValue1: 10

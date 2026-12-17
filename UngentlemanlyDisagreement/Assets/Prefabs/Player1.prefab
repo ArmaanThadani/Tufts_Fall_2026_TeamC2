@@ -353,7 +353,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: b4a420f12004e7d4f98be86473063788, type: 3}
   tauntVolume: 0.7
   PunchKnockbackForce: 150
-  PunchUpwardForce: 150
+  PunchUpwardForce: 125
   isDead: 0
 --- !u!114 &563788742928315945
 MonoBehaviour:

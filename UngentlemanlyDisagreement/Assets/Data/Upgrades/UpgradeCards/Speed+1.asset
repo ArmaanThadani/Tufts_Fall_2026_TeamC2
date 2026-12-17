@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Speed+1
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeCardStats
   cardName: Speed Potion
-  description: Movement speed + 1
+  description: Movement speed + 2
   upgradeType: 1
-  upgradeValue1: 1
+  upgradeValue1: 2

@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradesDatabase
   allUpgrades:
   - {fileID: 11400000, guid: 8452a439e2e224be6ad501a06b009a15, type: 2}
-  - {fileID: 11400000, guid: 6de57f0c067b34589802f011f0384db1, type: 2}
-  - {fileID: 11400000, guid: c8f398fabb16146b1a1efddc8e87a68e, type: 2}
   - {fileID: 11400000, guid: 6f634df0efb39496a913c448f46fe175, type: 2}
+  - {fileID: 11400000, guid: 6de57f0c067b34589802f011f0384db1, type: 2}
+  - {fileID: 11400000, guid: fed753d9aabcfde41be91073207af95c, type: 2}
+  - {fileID: 11400000, guid: c8f398fabb16146b1a1efddc8e87a68e, type: 2}
+  - {fileID: 11400000, guid: 6e0e144e65965ab42840184750e622f8, type: 2}
