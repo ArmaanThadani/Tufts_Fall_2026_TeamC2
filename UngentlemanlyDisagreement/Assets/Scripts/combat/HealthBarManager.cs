@@ -7,7 +7,7 @@ public class HealthBarManager : MonoBehaviour {
         public GameObject[] healthBarObj = new GameObject[4];
 
         
-        /*1. 0.04 - 0.65
+        /*1. 0.00 - 0.65
         2. 0.04 - 0.65
         3. 0.36 - 0.965
         4. 0.36 - 0.965*/
@@ -16,12 +16,15 @@ public class HealthBarManager : MonoBehaviour {
                 float newRealFill = 0f;
 
                 if (playerNumber == 1 || playerNumber == 2) {
-                        newRealFill = newFillAmount * 0.61f + 0.4f;
+                        newRealFill = newFillAmount * 0.65f;
                 } else if (playerNumber == 3 || playerNumber == 4) {
                         newRealFill = newFillAmount * 0.61f + 0.36f;
                 }
 
                 healthBarObj[playerNumber - 1].GetComponent<Image>().fillAmount 
                         = newRealFill;
+
+
+                Debug.Log("Changed HealthBarFill of Player " + playerNumber + " to " + newRealFill);
         }
 }

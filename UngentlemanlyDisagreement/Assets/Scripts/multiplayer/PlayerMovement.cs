@@ -31,6 +31,8 @@ public class PlayerMovement : MonoBehaviour
 
     public bool isDead = false;
 
+    private KeyCode jumpButton;
+
     public void SetControllerSlot(int slot)
     {
         controllerSlot = slot;
@@ -59,31 +61,51 @@ public class PlayerMovement : MonoBehaviour
     private void Start()
     {
         anim = GetComponentInChildren<Animator>();
+
+        if (controllerSlot == -1) { // WASD
+            jumpButton = KeyCode.Q;
+        } else if (controllerSlot == -2) { // ArrowKey
+            jumpButton = KeyCode.Period;
+        } else {
+            int buttonIndex = 16;
+            #if !(UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX)
+                    buttonIndex = 0;
+            #endif
+
+
+            jumpButton = (KeyCode)(
+            (int)KeyCode.Joystick1Button0
+            + (controllerSlot - 1) * 20
+            + buttonIndex);
+        }
     }
 
     private void Update()
     {
         if(isDead) return;
 
-        moveInput.x = Input.GetAxis("Horizontal_P" + controllerSlot);
-        moveInput.y = Input.GetAxis("Vertical_P" + controllerSlot);
+        if (controllerSlot == -1) { // WASD
+            moveInput.x = Input.GetAxis("Horizontal_P1");
+            moveInput.y = Input.GetAxis("Vertical_P1");
+        } else if (controllerSlot == -2) { // ArrowKey
+            moveInput.x = Input.GetAxis("Horizontal_P2");
+            moveInput.y = Input.GetAxis("Vertical_P2");
+        } else {
 
-        int buttonIndex = 16;
-        #if !(UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX)
-                moveInput.y = -moveInput.y;
-                buttonIndex = 0;
-        #endif
+
+            moveInput.x = Input.GetAxis("Horizontal_P" + controllerSlot);
+            moveInput.y = Input.GetAxis("Vertical_P" + controllerSlot);
+
+            #if !(UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX)
+                    moveInput.y = -moveInput.y;
+            #endif
+        }
 
         moveInput = Vector2.ClampMagnitude(moveInput, 1f);
 
-        KeyCode jumpButton = (KeyCode)(
-            (int)KeyCode.Joystick1Button0
-            + (controllerSlot - 1) * 20
-            + buttonIndex);
-
         if (Input.GetKeyDown(jumpButton))
             jumpPressed = true;
-            
+   
     }
 
     private void FixedUpdate()
