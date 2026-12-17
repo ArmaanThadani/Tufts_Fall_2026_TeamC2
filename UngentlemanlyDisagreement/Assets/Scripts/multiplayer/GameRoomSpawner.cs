@@ -40,6 +40,12 @@ public class GameRoomSpawner : MonoBehaviour
 
             if (assignment != null)
             {
+                if (assignment.ControllerSlot == -1) { // WASD
+
+                } else if (assignment.ControllerSlot == -2) { // ArrowKeys
+
+                }
+
                 assignment.SetAssignment(i + 1, controllerSlot);
             }
 

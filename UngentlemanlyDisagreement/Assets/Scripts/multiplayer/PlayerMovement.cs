@@ -69,10 +69,10 @@ public class PlayerMovement : MonoBehaviour
         moveInput.y = Input.GetAxis("Vertical_P" + controllerSlot);
 
         int buttonIndex = 16;
-#if !(UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX)
-        moveInput.y = -moveInput.y;
-        buttonIndex = 0;
-#endif
+        #if !(UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX)
+                moveInput.y = -moveInput.y;
+                buttonIndex = 0;
+        #endif
 
         moveInput = Vector2.ClampMagnitude(moveInput, 1f);
 
@@ -83,6 +83,7 @@ public class PlayerMovement : MonoBehaviour
 
         if (Input.GetKeyDown(jumpButton))
             jumpPressed = true;
+            
     }
 
     private void FixedUpdate()

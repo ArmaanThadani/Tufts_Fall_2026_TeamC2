@@ -12,6 +12,10 @@ public class ControllerLobbyManager : MonoBehaviour
     [SerializeField, Range(0f, 1f)]
     private float tauntVolume = 1f;
 
+
+    int maxPlayers = 4;
+    int currentPlayers = 0;
+
     private void Awake()
     {
         GameSession.ResetLobby();
@@ -22,11 +26,13 @@ public class ControllerLobbyManager : MonoBehaviour
     {
         string[] controllers = Input.GetJoystickNames();
 
-        for (int slot = 1; slot <= 4; slot++)
+        for (int slot = currentPlayers + 1; slot <= maxPlayers; slot++)
         {
+            /*
             if (slot > controllers.Length ||
                 string.IsNullOrEmpty(controllers[slot - 1]))
                 continue;
+            */
 
             if (GameSession.IsJoined(slot))
                 continue;
@@ -44,9 +50,40 @@ public class ControllerLobbyManager : MonoBehaviour
                     {
                         PlayRandomTaunt();
                         RefreshLobby();
+
+                        currentPlayers++;
                     }
 
                     break;
+                }
+            }
+
+            if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.A) 
+                || Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.D)
+            ) {
+                if (GameSession.TryJoinController(-1))
+                {
+                    PlayRandomTaunt();
+                    RefreshLobby();
+
+                    currentPlayers++;
+
+                    Debug.Log("Joined WASD Player!");
+                }
+                
+            } else if (Input.GetKeyDown(KeyCode.UpArrow) || 
+                Input.GetKeyDown(KeyCode.DownArrow) || 
+                Input.GetKeyDown(KeyCode.LeftArrow) || 
+                Input.GetKeyDown(KeyCode.RightArrow)
+            ) {
+                if (GameSession.TryJoinController(-2))
+                {
+                    PlayRandomTaunt();
+                    RefreshLobby();
+
+                    currentPlayers++;
+
+                    Debug.Log("Joined ArrowKey Player!");
                 }
             }
         }
