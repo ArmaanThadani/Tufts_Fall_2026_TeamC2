@@ -6,17 +6,6 @@ using UnityEngine.UI;
 public class HealthBarManager : MonoBehaviour {
         public GameObject[] healthBarObj = new GameObject[4];
 
-
-        
-        void Start() 
-        {
-                
-        }
-
-        void Update() {
-        
-        }
-
         
         /*1. 0.04 - 0.65
         2. 0.04 - 0.65
@@ -32,7 +21,7 @@ public class HealthBarManager : MonoBehaviour {
                         newRealFill = newFillAmount * 0.61f + 0.36f;
                 }
 
-                healthBarObj[playerNumber].GetComponent<Image>().fillAmount 
+                healthBarObj[playerNumber - 1].GetComponent<Image>().fillAmount 
                         = newRealFill;
         }
 }
