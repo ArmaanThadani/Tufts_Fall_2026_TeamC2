@@ -58,6 +58,8 @@ public class ScenesManager : MonoBehaviour
 		Debug.Log("Hit Settings Button");
 
 		//StartCoroutine(PlaySound(soundFX3));
+
+		SceneManager.LoadScene("Credits");
 	}
 
 	public void QuitGame()
