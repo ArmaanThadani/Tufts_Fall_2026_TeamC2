@@ -1389,7 +1389,7 @@ GameObject:
   - component: {fileID: 791355711597002125}
   - component: {fileID: 6721033258891452828}
   m_Layer: 5
-  m_Name: HealthBar
+  m_Name: HealthBarP1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4381,6 +4381,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6510981004768357658}
+  - component: {fileID: 2979523804547177883}
   m_Layer: 5
   m_Name: Player Stats HUD
   m_TagString: Untagged
@@ -4411,6 +4412,23 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &2979523804547177883
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6504994424791439191}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9eac0412cb61414384747b06849855f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthBarManager
+  healthBarObj:
+  - {fileID: 2541763311692369854}
+  - {fileID: 7171712883517451010}
+  - {fileID: 8842162131772247050}
+  - {fileID: 6570323278181429228}
 --- !u!1 &6505923616911994919
 GameObject:
   m_ObjectHideFlags: 0
@@ -5038,7 +5056,7 @@ GameObject:
   - component: {fileID: 7792758968272680473}
   - component: {fileID: 6826185523048174508}
   m_Layer: 5
-  m_Name: HealthBar
+  m_Name: HealthBarP4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5327,7 +5345,7 @@ GameObject:
   - component: {fileID: 3346614917690654782}
   - component: {fileID: 7643489174504917901}
   m_Layer: 5
-  m_Name: HealthBar
+  m_Name: HealthBarP2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6187,7 +6205,7 @@ GameObject:
   - component: {fileID: 1658241743233998498}
   - component: {fileID: 7377730015820405148}
   m_Layer: 5
-  m_Name: HealthBar
+  m_Name: HealthBarP3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
