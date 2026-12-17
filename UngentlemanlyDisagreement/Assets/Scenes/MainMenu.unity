@@ -602,12 +602,7 @@ RectTransform:
   - {fileID: 1321143803}
   - {fileID: 2126715457}
   - {fileID: 2472590569965037039}
-<<<<<<< HEAD
   - {fileID: 579589199}
-=======
-  - {fileID: 429188603}
-  - {fileID: 259978152}
->>>>>>> 220a46286e94a3f01fc8ba3a3a31d86dfb9fd330
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -615,11 +610,7 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
-<<<<<<< HEAD
 --- !u!1 &579589198
-=======
---- !u!1 &429188602
->>>>>>> 220a46286e94a3f01fc8ba3a3a31d86dfb9fd330
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -627,33 +618,21 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-<<<<<<< HEAD
   - component: {fileID: 579589199}
   - component: {fileID: 579589200}
   m_Layer: 0
   m_Name: main_menusplash
-=======
-  - component: {fileID: 429188603}
-  m_Layer: 0
-  m_Name: GameLogo
->>>>>>> 220a46286e94a3f01fc8ba3a3a31d86dfb9fd330
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-<<<<<<< HEAD
   m_IsActive: 1
 --- !u!4 &579589199
-=======
-  m_IsActive: 0
---- !u!4 &429188603
->>>>>>> 220a46286e94a3f01fc8ba3a3a31d86dfb9fd330
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-<<<<<<< HEAD
   m_GameObject: {fileID: 579589198}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
@@ -722,18 +701,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
-=======
-  m_GameObject: {fileID: 429188602}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 210, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1832880704}
-  m_Father: {fileID: 291819580}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
->>>>>>> 220a46286e94a3f01fc8ba3a3a31d86dfb9fd330
 --- !u!1 &704133276
 GameObject:
   m_ObjectHideFlags: 0
