@@ -26,8 +26,13 @@ public class ControllerLobbyManager : MonoBehaviour
     {
         string[] controllers = Input.GetJoystickNames();
 
-        for (int slot = currentPlayers + 1; slot <= maxPlayers; slot++)
+        for (int slot = 1; slot <= maxPlayers; slot++)
         {
+            if (currentPlayers == maxPlayers ) {
+                return;
+            }
+
+            
             /*
             if (slot > controllers.Length ||
                 string.IsNullOrEmpty(controllers[slot - 1]))
