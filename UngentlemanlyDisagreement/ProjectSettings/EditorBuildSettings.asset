@@ -6,7 +6,7 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 0
-    path: Assets/Scenes/SampleScene.unity
+    path: Assets/Scenes/Work Folders/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
     path: Assets/Scenes/UpgradeSelection.unity
@@ -18,7 +18,7 @@ EditorBuildSettings:
     path: Assets/Scenes/DevTest.unity
     guid: dfc4e3dc9fb4147dab195c81925f17d6
   - enabled: 1
-    path: Assets/Scenes/GameRoom.unity
+    path: Assets/Scenes/Work Folders/GameRoom.unity
     guid: 952319fc9bf2ae645a16a0df5ce55b8d
   - enabled: 1
     path: Assets/Scenes/ControllerLobby.unity
