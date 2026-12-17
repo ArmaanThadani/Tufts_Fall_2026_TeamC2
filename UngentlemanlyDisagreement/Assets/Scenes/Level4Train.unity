@@ -1769,7 +1769,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d95982a6364e4f709db734bdaa37837, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrainSpawner
-  trainPrefab: {fileID: 0}
+  trainPrefab: {fileID: 6244935285959579008, guid: 78381b21333bb4a58b579ba807f12009, type: 3}
 --- !u!4 &655568070
 Transform:
   m_ObjectHideFlags: 0
