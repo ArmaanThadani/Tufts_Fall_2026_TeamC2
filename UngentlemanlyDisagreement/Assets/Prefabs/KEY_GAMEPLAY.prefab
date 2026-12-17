@@ -722,6 +722,9 @@ MonoBehaviour:
   roundDuration: 120
   roundStartClip: {fileID: 8300000, guid: 3372f53a6e9f6854a85d2a5229635ee3, type: 3}
   roundStartVolume: 1
+  ostClip: {fileID: 8300000, guid: 3487cad37ac78014c9b25623b86e47b6, type: 3}
+  ostVolume: 0.7
+  loopOST: 1
   ScoreBoard: {fileID: 286220296465936067}
   waitTime: 10
 --- !u!1 &1120078039233871521
