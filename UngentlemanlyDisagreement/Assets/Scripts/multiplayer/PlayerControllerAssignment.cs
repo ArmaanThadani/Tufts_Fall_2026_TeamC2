@@ -17,17 +17,17 @@ public class PlayerControllerAssignment : MonoBehaviour
         if (movement != null)
             movement.SetControllerSlot(controllerSlot);
 
-        movement.SetStats();
+        movement.SetStats(playerNumber);
 
         PlayerCombat combat = GetComponent<PlayerCombat>();
 
         if (combat != null)
             combat.SetControllerSlot(controllerSlot);
 
-        combat.SetStats();
+        combat.SetStats(playerNumber);
 
         PlayerHealth health = GetComponent<PlayerHealth>();
         health.controllerSlot = controllerSlot;
-        health.SetStats();
+        health.SetStats(playerNumber);
     }
 }

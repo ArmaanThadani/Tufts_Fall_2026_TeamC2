@@ -20,7 +20,6 @@ public class PlayerStatsHandler : MonoBehaviour
         for (int i = 0; i < 4; i++) 
         {
             playerStats.Add(new PlayerStats());
-            playerStats[i].playerNumber = i + 1;
 
             Debug.Log("Added Player Stats!");
         }

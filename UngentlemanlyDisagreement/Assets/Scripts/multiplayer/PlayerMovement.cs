@@ -51,9 +51,11 @@ public class PlayerMovement : MonoBehaviour
                       | RigidbodyConstraints.FreezeRotationZ;
     }
 
-    public void SetStats()
+    public void SetStats(int playerNumber)
     {
-        stats = PlayerStatsHandler.playerStats[controllerSlot - 1];
+        stats = PlayerStatsHandler.playerStats[playerNumber - 1];
+        stats.playerNumber = playerNumber;
+
         jumpForce = stats.jumpForce;
         moveSpeed = stats.moveSpeed;
     }

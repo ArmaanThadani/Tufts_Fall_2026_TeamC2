@@ -60,9 +60,9 @@ public class PlayerCombat : MonoBehaviour
         anim = GetComponentInChildren<Animator>();
     }
 
-    public void SetStats()
+    public void SetStats(int playerNumber)
     {
-        stats = PlayerStatsHandler.playerStats[controllerSlot - 1];
+        stats = PlayerStatsHandler.playerStats[playerNumber - 1];
 
         punchRange = stats.punchRange;
         punchDamage = stats.punchDamage;
@@ -78,6 +78,11 @@ public class PlayerCombat : MonoBehaviour
     {
         if (isDead) return;
 
+        if (controllerSlot == -1) { // WASD
+            return;
+        } else if (controllerSlot == -2) { // ArrowKey
+            return;
+        }
         // Punching with the right trigger.
         float triggerValue = Input.GetAxisRaw(
             "RightTrigger_P" + controllerSlot
