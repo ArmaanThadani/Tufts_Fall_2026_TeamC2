@@ -44,38 +44,54 @@ public class LevelTimer : MonoBehaviour
 
     private IEnumerator PlayRoundAudioSequence()
     {
-        // Play the round-start sound first.
+        // Create or get the audio source.
+        ostAudioSource = GetComponent<AudioSource>();
+
+        if (ostAudioSource == null)
+            ostAudioSource = gameObject.AddComponent<AudioSource>();
+
+        // Configure audio as 2D.
+        ostAudioSource.spatialBlend = 0f;
+        ostAudioSource.playOnAwake = false;
+        ostAudioSource.loop = false;
+
+        // Begin loading the OST early.
+        if (ostClip != null)
+            ostClip.LoadAudioData();
+
+        // Play the round-start sound in 2D.
         if (roundStartClip != null)
         {
-            AudioSource.PlayClipAtPoint(
+            ostAudioSource.PlayOneShot(
                 roundStartClip,
-                Camera.main != null
-                    ? Camera.main.transform.position
-                    : transform.position,
                 roundStartVolume
             );
 
-            // Wait until the round-start sound finishes.
             yield return new WaitForSeconds(
                 roundStartClip.length
             );
         }
 
-        // Start the OST after the intro sound.
-        if (ostClip != null)
+        if (ostClip == null)
+            yield break;
+
+        // Wait for the OST to finish loading.
+        while (ostClip.loadState == AudioDataLoadState.Loading)
+            yield return null;
+
+        if (ostClip.loadState != AudioDataLoadState.Loaded)
         {
-            ostAudioSource = GetComponent<AudioSource>();
-
-            if (ostAudioSource == null)
-                ostAudioSource = gameObject.AddComponent<AudioSource>();
-
-            ostAudioSource.clip = ostClip;
-            ostAudioSource.volume = ostVolume;
-            ostAudioSource.loop = loopOST;
-            ostAudioSource.playOnAwake = false;
-            ostAudioSource.spatialBlend = 0f;
-            ostAudioSource.Play();
+            Debug.LogWarning(
+                "LevelTimer: OST audio failed to load."
+            );
+            yield break;
         }
+
+        // Start the OST in 2D.
+        ostAudioSource.clip = ostClip;
+        ostAudioSource.volume = ostVolume;
+        ostAudioSource.loop = loopOST;
+        ostAudioSource.Play();
     }
 
     void Update()
