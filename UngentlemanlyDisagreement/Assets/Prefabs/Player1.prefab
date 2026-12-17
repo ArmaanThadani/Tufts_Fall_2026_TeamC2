@@ -255,6 +255,11 @@ MonoBehaviour:
   controllerSlot: 1
   jumpForce: 15
   groundCheckDistance: 0.15
+  groundStickForce: 30
+  enableStepUp: 1
+  maxStepHeight: 0.3
+  stepCheckDistance: 0.35
+  stepUpCooldown: 0.1
   isDead: 0
 --- !u!114 &3189802928001361914
 MonoBehaviour:

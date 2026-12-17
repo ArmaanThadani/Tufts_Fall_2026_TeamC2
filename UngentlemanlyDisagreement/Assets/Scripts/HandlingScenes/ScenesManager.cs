@@ -28,14 +28,8 @@ public class ScenesManager : MonoBehaviour
 
 	public void UpgradeScene()
 	{
-		if (FindFirstObjectByType<GameHandler>().devTesting == true) {
-			Credits();
-			levelCounter = 0;
-			return;
-		}
-
 		if (levelCounter == 3) {
-			Credits();
+			SceneManager.LoadScene("MainMenu");
 			levelCounter = 0;
 			return;
 		}
@@ -61,11 +55,9 @@ public class ScenesManager : MonoBehaviour
 
 	public void Credits()
 	{
-		Debug.Log("Loading Credits");
+		Debug.Log("Hit Settings Button");
 
 		//StartCoroutine(PlaySound(soundFX3));
-
-		SceneManager.LoadScene("Credits");
 	}
 
 	public void QuitGame()

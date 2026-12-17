@@ -13,9 +13,7 @@ public class VirtualCursor : MonoBehaviour
     public RectTransform cursor;
     public Canvas canvas;
     public float cursorSpeed = 600f;
-    [HideInInspector] public int controllerSlot = 1;
-
-    [HideInInspector] public int playerNumber = 1;
+    public int controllerSlot = 1;
 
      public static List<PlayerStats> playerStatsSorted = new List<PlayerStats>();
 
@@ -37,8 +35,6 @@ public class VirtualCursor : MonoBehaviour
         playerStatsSorted.AddRange(PlayerStatsHandler.playerStats);
         playerStatsSorted.RemoveAll(p => p == null);
 
-        playerStatsSorted.RemoveAll(p => p.playerNumber == -1);
-
         // Lowest points picks first, tie break by lower playerNumber.
         playerStatsSorted.Sort((a, b) =>
         {
@@ -57,11 +53,6 @@ public class VirtualCursor : MonoBehaviour
     {
         if (cursor == null || canvas == null)
             return;
-
-
-        if (controllerSlot == -1 || controllerSlot == -2 || controllerSlot == 0) {
-            return; 
-        }
 
         float x = Input.GetAxis("Horizontal_P" + controllerSlot);
         float y = Input.GetAxis("Vertical_P" + controllerSlot);
@@ -138,11 +129,10 @@ public class VirtualCursor : MonoBehaviour
         if (playerStatsSorted.Count == 0)
             return;
 
-        controllerSlot = playerStatsSorted[currentPickIndex].controllerSlot;
-        playerNumber = playerStatsSorted[currentPickIndex].playerNumber;
+        controllerSlot = playerStatsSorted[currentPickIndex].playerNumber;
 
         if (playerChoosingText != null)
-            playerChoosingText.text = "Player Choosing: " + playerNumber;
+            playerChoosingText.text = "Player Choosing: " + controllerSlot;
     }
 
     public void NextPlayer()

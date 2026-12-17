@@ -3,9 +3,7 @@ using System.Collections.Generic;
 
 public class PlayerStats
 {
-    public int playerNumber = -1;
-
-    public int controllerSlot;
+    public int playerNumber;
 
     public int points = 0;
 
@@ -17,8 +15,8 @@ public class PlayerStats
     public float knockbackUpwardForce = 1.5f;
 
     [Header("Movement")]
-    public float moveSpeed = 8;
-    public float jumpForce = 10f;
+    public float moveSpeed = 10;
+    public float jumpForce = 15f;
 
     [Header("Punch")]
     public float punchRange = 1.2f;
