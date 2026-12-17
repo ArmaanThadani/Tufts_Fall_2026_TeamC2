@@ -4,25 +4,12 @@ using System.Collections;
 
 public class AudioManager : MonoBehaviour
 {
-        public static AudioManager Instance;
-
-
         [SerializeField] private AudioClip trainSound;
         [SerializeField] private float volume = 1f;
 
         private void Awake()
         {
 
-                //don't delete this script!
-                if (Instance == null)
-                {
-                        Instance = this;
-                        DontDestroyOnLoad(gameObject);
-                }
-                else
-                {
-                        Destroy(gameObject); // Prevents duplicates 
-                }
         }
 
         public void PlayTrainSound() {
