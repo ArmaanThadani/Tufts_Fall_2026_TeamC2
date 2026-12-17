@@ -79,8 +79,15 @@ public class PlayerCombat : MonoBehaviour
         if (isDead) return;
 
         if (controllerSlot == -1) { // WASD
+
+            if (Input.GetKeyDown(KeyCode.E))
+            TryAttack();
+
             return;
         } else if (controllerSlot == -2) { // ArrowKey
+
+            if (Input.GetKeyDown(KeyCode.Slash))
+            TryAttack();
             return;
         }
         // Punching with the right trigger.

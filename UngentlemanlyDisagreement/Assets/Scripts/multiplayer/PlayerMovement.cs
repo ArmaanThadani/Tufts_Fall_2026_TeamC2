@@ -87,11 +87,11 @@ public class PlayerMovement : MonoBehaviour
         if(isDead) return;
 
         if (controllerSlot == -1) { // WASD
-            moveInput.x = Input.GetAxis("Horizontal_P1");
-            moveInput.y = Input.GetAxis("Vertical_P1");
+            moveInput.x = Input.GetAxis("Horizontal_WASD");
+            moveInput.y = Input.GetAxis("Vertical_WASD");
         } else if (controllerSlot == -2) { // ArrowKey
-            moveInput.x = Input.GetAxis("Horizontal_P2");
-            moveInput.y = Input.GetAxis("Vertical_P2");
+            moveInput.x = Input.GetAxis("Horizontal_ArrowKey");
+            moveInput.y = Input.GetAxis("Vertical_ArrowKey");
         } else {
 
 
