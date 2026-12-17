@@ -32,7 +32,7 @@ MonoBehaviour:
   bulletSpeed: 25
   shotgunPelletCount: 7
   shotgunSpreadAngle: 12
-  shotgunRange: 8
+  shotgunRange: 10
   trapPrefab: {fileID: 0}
   throwForce: 8
   throwUpwardForce: 4

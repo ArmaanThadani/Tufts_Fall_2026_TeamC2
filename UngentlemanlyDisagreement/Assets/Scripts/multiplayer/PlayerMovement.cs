@@ -18,7 +18,7 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Jump Settings")]
     public float jumpForce;
-    [SerializeField] private float groundCheckDistance = 0.15f;
+    [SerializeField] private float groundCheckDistance = 0.3f;
 
     private Rigidbody rb;
     private Vector2 moveInput;
