@@ -54,6 +54,11 @@ public class VirtualCursor : MonoBehaviour
         if (cursor == null || canvas == null)
             return;
 
+
+        if (controllerSlot == -1 || controllerSlot == -2) {
+            return; 
+        }
+        
         float x = Input.GetAxis("Horizontal_P" + controllerSlot);
         float y = Input.GetAxis("Vertical_P" + controllerSlot);
 
