@@ -28,9 +28,9 @@ public class ScenesManager : MonoBehaviour
 
 	public void UpgradeScene()
 	{
-		if (FindFirstObjectByType<GameHandler>().devTesting = true) {
+		if (FindFirstObjectByType<GameHandler>().devTesting == true) {
 			Credits();
-			levelCounter == 0;
+			levelCounter = 0;
 			return;
 		}
 
