@@ -45,9 +45,6 @@ public class Train : MonoBehaviour
                 transform.SetPositionAndRotation(spawnPoint.position, spawnPoint.rotation);
         }
 
-
-
-
         Destroy(gameObject, lifetime);
     }
 
