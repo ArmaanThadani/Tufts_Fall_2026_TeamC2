@@ -17,7 +17,7 @@ public class PlayerStatsHandler : MonoBehaviour
             return;
         }
 
-        for (int i = 0; i < GameSession.JoinedControllerSlots.Count; i++) 
+        for (int i = 0; i < 4; i++) 
         {
             playerStats.Add(new PlayerStats());
             playerStats[i].playerNumber = i + 1;
