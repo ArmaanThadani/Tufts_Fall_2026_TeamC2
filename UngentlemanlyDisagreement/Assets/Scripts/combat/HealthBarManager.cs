@@ -15,7 +15,7 @@ public class HealthBarManager : MonoBehaviour {
         
         }
 
-        void ReduceHealthBar(int playerNumber, int newFillAmount) 
+        void ChangeHealthBar(int playerNumber, int newFillAmount) 
         {
                 healthBarObj[playerNumber].GetComponent<Image>().fillAmount 
                         = newFillAmount;

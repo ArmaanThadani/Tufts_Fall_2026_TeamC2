@@ -18,6 +18,7 @@ public class PlayerHealth : MonoBehaviour
     public bool IsDead { get; private set; }
 
     [SerializeField] private PointsManager pointsManager;
+    private HealthBarManager healthBarManager;
 
     private PlayerStats stats;
 
@@ -32,6 +33,12 @@ public class PlayerHealth : MonoBehaviour
         if (pointsManager == null)
         {
             pointsManager = FindFirstObjectByType<PointsManager>();
+        }
+
+
+        if (healthBarManager == null)
+        {
+            healthBarManager = FindFirstObjectByType<HealthBarManager>();
         }
     }
 
@@ -49,8 +56,7 @@ public class PlayerHealth : MonoBehaviour
         if (IsDead || damage <= 0f)
             return;
 
-        PlayerRagdoll ragdoll =
-    GetComponent<PlayerRagdoll>();
+        PlayerRagdoll ragdoll = GetComponent<PlayerRagdoll>();
 
         if (ragdoll != null && !ragdoll.CanBeHit)
             return;
@@ -94,6 +100,11 @@ public class PlayerHealth : MonoBehaviour
 
         Debug.Log(name + " health: " + currentHealth);
 
+        // change the health bar
+        healthBarManager.ChangeHealthBar(stats.playerNumber, currentHealth / maxHealth);
+
+
+
         if (currentHealth <= 0f)
         {
             IsDead = true;
@@ -136,5 +147,6 @@ public class PlayerHealth : MonoBehaviour
 
     public void Respawn() {
         IsDead = false;
+        healthBarManager.ChangeHealthBar(stats.playerNumber, 1);
     }
 }
