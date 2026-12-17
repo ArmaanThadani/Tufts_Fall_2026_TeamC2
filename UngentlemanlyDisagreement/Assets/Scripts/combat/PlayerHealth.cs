@@ -101,7 +101,7 @@ public class PlayerHealth : MonoBehaviour
         Debug.Log(name + " health: " + currentHealth);
 
         // change the health bar
-        healthBarManager.ChangeHealthBar(stats.playerNumber, currentHealth / maxHealth);
+        healthBarManager.ChangeHealthBar(stats.playerNumber, (int)(currentHealth / maxHealth));
 
 
 
