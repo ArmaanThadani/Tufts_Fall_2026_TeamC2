@@ -11,7 +11,7 @@ public class UpgradesManager : MonoBehaviour
     {
         upgradeCardSpacing = FindFirstObjectByType<UpgradeCardSpacing>();
         
-        List<UpgradeCardStats> cards = GetRandomUpgradeCards(9);
+        List<UpgradeCardStats> cards = GetRandomUpgradeCards(5);
         upgradeCardSpacing.SpawnAndCenterCards(cards);
 
     }
