@@ -1,7 +1,7 @@
 using TMPro;
 using UnityEngine;
-using System.Collections.Generic;
 using System.Collections;
+using System.Collections.Generic;
 
 public class LevelTimer : MonoBehaviour
 {
@@ -13,11 +13,18 @@ public class LevelTimer : MonoBehaviour
     [SerializeField, Range(0f, 1f)]
     private float roundStartVolume = 1f;
 
+    [Header("Round OST")]
+    [SerializeField] private AudioClip ostClip;
+    [SerializeField, Range(0f, 1f)]
+    private float ostVolume = 0.7f;
+    [SerializeField] private bool loopOST = true;
+
     private float timeRemaining;
     private TMP_Text timerText;
     public GameObject ScoreBoard;
 
     private bool levelFinished = false;
+    private AudioSource ostAudioSource;
 
     public int waitTime = 10;
 
@@ -32,17 +39,59 @@ public class LevelTimer : MonoBehaviour
 
         UpdateTimerDisplay();
 
-        // Play the universal round-start sound.
+        StartCoroutine(PlayRoundAudioSequence());
+    }
+
+    private IEnumerator PlayRoundAudioSequence()
+    {
+        // Create or get the audio source.
+        ostAudioSource = GetComponent<AudioSource>();
+
+        if (ostAudioSource == null)
+            ostAudioSource = gameObject.AddComponent<AudioSource>();
+
+        // Configure audio as 2D.
+        ostAudioSource.spatialBlend = 0f;
+        ostAudioSource.playOnAwake = false;
+        ostAudioSource.loop = false;
+
+        // Begin loading the OST early.
+        if (ostClip != null)
+            ostClip.LoadAudioData();
+
+        // Play the round-start sound in 2D.
         if (roundStartClip != null)
         {
-            AudioSource.PlayClipAtPoint(
+            ostAudioSource.PlayOneShot(
                 roundStartClip,
-                Camera.main != null
-                    ? Camera.main.transform.position
-                    : transform.position,
                 roundStartVolume
             );
+
+            yield return new WaitForSeconds(
+                roundStartClip.length
+            );
         }
+
+        if (ostClip == null)
+            yield break;
+
+        // Wait for the OST to finish loading.
+        while (ostClip.loadState == AudioDataLoadState.Loading)
+            yield return null;
+
+        if (ostClip.loadState != AudioDataLoadState.Loaded)
+        {
+            Debug.LogWarning(
+                "LevelTimer: OST audio failed to load."
+            );
+            yield break;
+        }
+
+        // Start the OST in 2D.
+        ostAudioSource.clip = ostClip;
+        ostAudioSource.volume = ostVolume;
+        ostAudioSource.loop = loopOST;
+        ostAudioSource.Play();
     }
 
     void Update()
@@ -99,7 +148,7 @@ public class LevelTimer : MonoBehaviour
             seconds.ToString("00");
     }
 
-    public IEnumerator NextLevel() 
+    public IEnumerator NextLevel()
     {
         yield return new WaitForSeconds(waitTime);
 
