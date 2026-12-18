@@ -7,7 +7,7 @@ public class PlayerRagdoll : MonoBehaviour
 {
     [Header("Recovery")]
     [SerializeField] private float recoveryDelay = 1f;
-    [SerializeField] private float slowSpeedThreshold = 0.25f;
+    [SerializeField] private float slowSpeedThreshold = 0.5f;
     [SerializeField] private float slowAngularThreshold = 0.5f;
     [SerializeField] private float slowTimeRequired = 0.5f;
 

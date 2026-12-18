@@ -71,6 +71,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Train
   lifetime: 20
+  impactClip: {fileID: 8300000, guid: c02c53da3e8f6e24fa71e7ac96a6ee4a, type: 3}
+  impactVolume: 1
 --- !u!54 &8945361442395484804
 Rigidbody:
   m_ObjectHideFlags: 0
