@@ -686,6 +686,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 291819580}
     m_Modifications:
+    - target: {fileID: 597378000278562739, guid: b7347ca1f9052ac49af4a3d653d3ff2e, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 597378000278562739, guid: b7347ca1f9052ac49af4a3d653d3ff2e, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 597378000278562739, guid: b7347ca1f9052ac49af4a3d653d3ff2e, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 737370116457490458, guid: b7347ca1f9052ac49af4a3d653d3ff2e, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 737370116457490458, guid: b7347ca1f9052ac49af4a3d653d3ff2e, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1564218685315101833, guid: b7347ca1f9052ac49af4a3d653d3ff2e, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: -560
@@ -693,6 +713,10 @@ PrefabInstance:
     - target: {fileID: 1564218685315101833, guid: b7347ca1f9052ac49af4a3d653d3ff2e, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 300
+      objectReference: {fileID: 0}
+    - target: {fileID: 2656441622624200383, guid: b7347ca1f9052ac49af4a3d653d3ff2e, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3040549225955732441, guid: b7347ca1f9052ac49af4a3d653d3ff2e, type: 3}
       propertyPath: m_Pivot.x
@@ -1177,7 +1201,7 @@ PrefabInstance:
     - target: {fileID: 831628647192692063, guid: caa5436d0fec4274bb7d07bd8c617924, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 7e3ddfdc1c85ead4b8bd22d0d769c021, type: 3}
+      objectReference: {fileID: 21300000, guid: 71909990a29aa72459e855ea2082184f, type: 3}
     - target: {fileID: 968016448504464739, guid: caa5436d0fec4274bb7d07bd8c617924, type: 3}
       propertyPath: m_Name
       value: Button_SKIP
@@ -2048,6 +2072,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 291819580}
     m_Modifications:
+    - target: {fileID: 831628647192692063, guid: caa5436d0fec4274bb7d07bd8c617924, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 71909990a29aa72459e855ea2082184f, type: 3}
     - target: {fileID: 968016448504464739, guid: caa5436d0fec4274bb7d07bd8c617924, type: 3}
       propertyPath: m_Name
       value: Button_NEXT
@@ -2389,6 +2417,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 291819580}
     m_Modifications:
+    - target: {fileID: 831628647192692063, guid: caa5436d0fec4274bb7d07bd8c617924, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 71909990a29aa72459e855ea2082184f, type: 3}
     - target: {fileID: 968016448504464739, guid: caa5436d0fec4274bb7d07bd8c617924, type: 3}
       propertyPath: m_Name
       value: Button_Back
