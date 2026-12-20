@@ -19,7 +19,7 @@ public class LevelTimer : MonoBehaviour
     private float ostVolume = 0.7f;
     [SerializeField] private bool loopOST = true;
 
-    private float timeRemaining;
+    public float timeRemaining;
     private TMP_Text timerText;
     public GameObject ScoreBoard;
 
