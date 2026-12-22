@@ -5,7 +5,7 @@ public class PlayerStats
 {
     public int playerNumber;
 
-    public int controllerSlot;
+    public int controllerSlot = -3;
 
     public int points = 0;
 

@@ -25,16 +25,16 @@ public class PlayerStatsHandler : MonoBehaviour
         }
     }
 
-    public void ApplyUpgradeToPlayer(int playerIndex, UpgradeCardStats cardData)
-    {
-        if (playerIndex >= 0 && playerIndex < playerStats.Count)
-        {
-            playerStats[playerIndex].ApplyUpgrade(cardData);
-            Debug.Log($"Applied {cardData.cardName} to Player at index {playerIndex}");
+    public void ApplyUpgradeToPlayer(int playerNumber, UpgradeCardStats cardData)
+    {   
+        for (int i = 0; i < playerStats.Count; i++) {
+            if (playerNumber == playerStats[i].playerNumber) {
+                playerStats[i].ApplyUpgrade(cardData);
+                Debug.Log($"Applied {cardData.cardName} to Player {i}");
+            }
         }
-        else
-        {
-            Debug.LogError("Invalid player index passed to PlayerStatsHandler!");
-        }
+
+        Debug.LogError("Invalid player number passed to PlayerStatsHandler!");
+    
     }
 }

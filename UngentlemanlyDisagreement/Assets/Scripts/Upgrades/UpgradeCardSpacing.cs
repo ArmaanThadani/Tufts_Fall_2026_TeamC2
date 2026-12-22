@@ -85,16 +85,16 @@ public class UpgradeCardSpacing : MonoBehaviour
                             clickedCardData.cardName);
                         
                         //Apply the upgrade to the player here
-                        int playerIndex = 
-                            FindFirstObjectByType<VirtualCursor>().controllerSlot - 1;
+                        int playerNumber = 
+                            FindFirstObjectByType<VirtualCursor>().playerNumber;
 
                         statsHandler.ApplyUpgradeToPlayer(
-                            playerIndex, 
+                            playerNumber, 
                             clickedCardData);
                         
                         virtualCursor.NextPlayer();
 
-                        Debug.Log("Player Index: " + playerIndex);
+                        Debug.Log("Player Number: " + playerNumber);
                         Debug.Log("Upgrades Applied!");
 
                         cardUI.RemoveShine();
