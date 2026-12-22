@@ -13,7 +13,7 @@ public class VirtualCursor : MonoBehaviour
     public RectTransform cursor;
     public Canvas canvas;
     public float cursorSpeed = 600f;
-    public int controllerSlot = 1;
+    [HideInInspector] public int controllerSlot = 1;
 
      public static List<PlayerStats> playerStatsSorted = new List<PlayerStats>();
 
@@ -129,7 +129,7 @@ public class VirtualCursor : MonoBehaviour
         if (playerStatsSorted.Count == 0)
             return;
 
-        controllerSlot = playerStatsSorted[currentPickIndex].playerNumber;
+        controllerSlot = playerStatsSorted[currentPickIndex].controllerSlot;
 
         if (playerChoosingText != null)
             playerChoosingText.text = "Player Choosing: " + controllerSlot;

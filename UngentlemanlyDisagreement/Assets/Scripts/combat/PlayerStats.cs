@@ -5,6 +5,8 @@ public class PlayerStats
 {
     public int playerNumber;
 
+    public int controllerSlot;
+
     public int points = 0;
 
     [Header("Health")]
