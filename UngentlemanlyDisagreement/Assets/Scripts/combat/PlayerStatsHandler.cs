@@ -31,6 +31,7 @@ public class PlayerStatsHandler : MonoBehaviour
             if (playerNumber == playerStats[i].playerNumber) {
                 playerStats[i].ApplyUpgrade(cardData);
                 Debug.Log($"Applied {cardData.cardName} to Player {i}");
+                return;
             }
         }
 
