@@ -139,6 +139,7 @@ MonoBehaviour:
   cardNameText: {fileID: 6619782438585532573}
   descriptionText: {fileID: 3423902614484344210}
   cardButton: {fileID: 0}
+  shine: {fileID: 5050654456733344664}
 --- !u!1 &2120217180510121776
 GameObject:
   m_ObjectHideFlags: 0

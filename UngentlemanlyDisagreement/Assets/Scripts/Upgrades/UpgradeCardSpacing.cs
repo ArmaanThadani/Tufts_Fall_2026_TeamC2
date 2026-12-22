@@ -96,6 +96,8 @@ public class UpgradeCardSpacing : MonoBehaviour
 
                         Debug.Log("Player Index: " + playerIndex);
                         Debug.Log("Upgrades Applied!");
+
+                        cardUI.RemoveShine();
                     });
                 }
 

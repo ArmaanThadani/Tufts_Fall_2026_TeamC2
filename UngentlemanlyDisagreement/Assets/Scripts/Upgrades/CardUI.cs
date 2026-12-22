@@ -8,6 +8,8 @@ public class CardUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI descriptionText;
     [SerializeField] private Button cardButton;
 
+    [SerializeField] private GameObject shine;
+
     private void Awake()
     {
         // Automatically grab the Button component on this same GameObject
@@ -34,5 +36,9 @@ public class CardUI : MonoBehaviour
             onCardClicked?.Invoke(cardData);
         
         });
+    }
+
+    public void RemoveShine() {
+        shine.SetActive(false);
     }
 }
