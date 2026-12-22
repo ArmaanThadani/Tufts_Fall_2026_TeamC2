@@ -8,6 +8,7 @@ public class RouletteHazard : MonoBehaviour
     public float riseSpeed = 8f;
     public float spinSpeed = 90f;
     public float damage = 40f;
+    public float upwardForce = 200f;
 
     private Rigidbody rb;
     private bool active;
@@ -45,6 +46,6 @@ public class RouletteHazard : MonoBehaviour
             return;
 
         Vector3 direction = player.transform.position - transform.position;
-        player.TakeDamage(damage, direction);
+        player.TakeDamage(damage, direction, null, 5f, upwardForce);
     }
 }
