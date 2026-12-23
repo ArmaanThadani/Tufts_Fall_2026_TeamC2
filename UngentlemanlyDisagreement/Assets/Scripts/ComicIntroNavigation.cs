@@ -16,6 +16,7 @@ public class ComicIntroNavigation : MonoBehaviour {
         public GameObject buttonBack;
         //public bool canShake = false;
         //public int panelToShake = 3;
+		public AudioSource soundFXskip;
 
         void Start(){
                 panelsLength = panels.Length;
@@ -70,14 +71,27 @@ public class ComicIntroNavigation : MonoBehaviour {
                 }
         }
 
-        public void PanelSkip(){
-               SceneManager.LoadScene(nextScene);
-        }
+	public void PanelSkip(){
+		//SceneManager.LoadScene(nextScene);
+		StartCoroutine(PlaySound(soundFXskip, nextScene));
+	}
 
 
-		IEnumerator ShakeDelay(){
-			yield return new WaitForSeconds(0.9f);
-			GetComponent<CameraShake>().ShakeCamera(3.0f,0.3f);
-		}
+	IEnumerator ShakeDelay(){
+		yield return new WaitForSeconds(0.9f);
+		GetComponent<CameraShake>().ShakeCamera(3.0f,0.3f);
+	}
+
+
+	IEnumerator PlaySound(AudioSource soundFX, string levelName)
+	{
+		if (soundFX != null)
+			soundFX.Play();
+
+		yield return new WaitForSeconds(0.2f);
+
+		SceneManager.LoadScene(levelName);
+	}
+
 
 } 

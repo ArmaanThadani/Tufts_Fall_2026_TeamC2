@@ -41,10 +41,10 @@ AudioSource:
   m_GameObject: {fileID: 2683580955515120946}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 24300002, guid: 8573e9129be2a974881b0f95227ffeb6, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: c993c59679ed34ab6b57678d61a05255, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 1
@@ -141,7 +141,7 @@ GameObject:
   - component: {fileID: 3723512267695976195}
   m_Layer: 0
   m_Name: AudioManager
-  m_TagString: Untagged
+  m_TagString: MusicManager
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -174,5 +174,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d65100463556437ba161a51d8080b0d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
-  trainSound: {fileID: 8300000, guid: 811976cf380a94a168150f876a91128f, type: 3}
+  theMusic: {fileID: 8211044549386148978}
+  trainSound: {fileID: 8300000, guid: 92a9a84ac14b744478fe1d2598460078, type: 3}
   volume: 1
