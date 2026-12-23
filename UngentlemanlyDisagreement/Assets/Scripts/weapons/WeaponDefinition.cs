@@ -62,7 +62,7 @@ public float attackDelay = 0f;
 
     [Header("Champagne Bottle")]
     public GameObject bottlePrefab;
-    public float splashRadius = 3f;
+    public float splashRadius = 6f;
     public float bottleSpinSpeed = 720f;
 
     public GameObject explosionVFX;

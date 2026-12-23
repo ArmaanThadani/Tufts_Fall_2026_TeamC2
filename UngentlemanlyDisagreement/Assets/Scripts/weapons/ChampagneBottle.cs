@@ -186,7 +186,7 @@ public class ChampagneBottle : MonoBehaviour
         main.duration = 1.2f;
         main.startDelay = 0f;
         main.startLifetime =
-            new ParticleSystem.MinMaxCurve(0.6f, 1.2f);
+            new ParticleSystem.MinMaxCurve(0.6f, 2.5f); //doubled high end, for new larger damage radius
         main.startSpeed =
             new ParticleSystem.MinMaxCurve(1.5f, 4f);
         main.startSize =
@@ -268,5 +268,9 @@ public class ChampagneBottle : MonoBehaviour
 
         // Allow the cloud to finish fading.
         Destroy(cloudObject, 2.5f);
+    }
+
+    void OnDrawGizmosSelected(){
+            Gizmos.DrawWireSphere(transform.position, 6);
     }
 }

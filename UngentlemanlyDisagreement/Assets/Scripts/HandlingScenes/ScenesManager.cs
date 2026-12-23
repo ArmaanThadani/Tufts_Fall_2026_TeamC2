@@ -6,8 +6,7 @@ using UnityEngine.SceneManagement;
 
 public class ScenesManager : MonoBehaviour
 {
-	string[] levels = {"Level1Courtyard", "Level2Alleyway", "Level3Casino",
-			   "Level4Train"};
+	string[] levels = {"Level1Courtyard", "Level2Alleyway", "Level3Casino", "Level4Train"};
 
 	int levelCounter = 0;
 	public AudioSource soundFX1;
@@ -28,7 +27,7 @@ public class ScenesManager : MonoBehaviour
 
 	public void UpgradeScene()
 	{
-		if (levelCounter == 3) {
+		if (levelCounter > 3) {
 			SceneManager.LoadScene("MainMenu");
 			levelCounter = 0;
 			return;

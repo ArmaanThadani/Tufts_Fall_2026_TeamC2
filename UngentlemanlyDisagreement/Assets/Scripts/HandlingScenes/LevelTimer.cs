@@ -6,7 +6,7 @@ using System.Collections.Generic;
 public class LevelTimer : MonoBehaviour
 {
     [Header("Round Settings")]
-    private float roundDuration = 10f;
+    private float roundDuration = 180f;
 
     [Header("Round Start Audio")]
     [SerializeField] private AudioClip roundStartClip;
