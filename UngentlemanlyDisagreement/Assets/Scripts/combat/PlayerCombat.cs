@@ -90,6 +90,8 @@ public class PlayerCombat : MonoBehaviour
             TryAttack();
             return;
         }
+
+
         // Punching with the right trigger.
         float triggerValue = Input.GetAxisRaw(
             "RightTrigger_P" + controllerSlot
@@ -105,6 +107,10 @@ public class PlayerCombat : MonoBehaviour
 
         // Taunting with the Xbox Y button.
         int yButtonIndex = 3;
+
+        #if (UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX)
+            yButtonIndex = 19;
+        #endif
 
         KeyCode tauntButton = (KeyCode)(
             (int)KeyCode.Joystick1Button0

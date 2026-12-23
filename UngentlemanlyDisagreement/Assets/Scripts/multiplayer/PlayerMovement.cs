@@ -92,9 +92,9 @@ public class PlayerMovement : MonoBehaviour
         {
             int buttonIndex = 16;
 
-#if !(UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX)
-            buttonIndex = 0;
-#endif
+            #if !(UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX)
+                        buttonIndex = 0;
+            #endif
 
             jumpButton = (KeyCode)(
                 (int)KeyCode.Joystick1Button0

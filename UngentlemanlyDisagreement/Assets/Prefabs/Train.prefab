@@ -172,6 +172,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 8388567824143978991}
     m_Modifications:
     - target: {fileID: 148833672125155353, guid: 15d7b45b98138ab449d4ab683568a983, type: 3}
+      propertyPath: moveWithTransform
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 148833672125155353, guid: 15d7b45b98138ab449d4ab683568a983, type: 3}
       propertyPath: ShapeModule.radius.value
       value: 0.4
       objectReference: {fileID: 0}
@@ -197,11 +201,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5387608233059507927, guid: 15d7b45b98138ab449d4ab683568a983, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 7.95
+      value: 8.92
       objectReference: {fileID: 0}
     - target: {fileID: 5387608233059507927, guid: 15d7b45b98138ab449d4ab683568a983, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 6.29
+      value: 6.99
       objectReference: {fileID: 0}
     - target: {fileID: 5387608233059507927, guid: 15d7b45b98138ab449d4ab683568a983, type: 3}
       propertyPath: m_LocalPosition.z
