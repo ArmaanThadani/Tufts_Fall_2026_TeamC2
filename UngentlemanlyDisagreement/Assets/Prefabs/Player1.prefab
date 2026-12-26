@@ -370,6 +370,7 @@ MonoBehaviour:
   deathClip: {fileID: 8300000, guid: 839c694954299cd42b4d9df5b3640db5, type: 3}
   deathVolume: 1
   respawnDelay: 10
+  playerRespawnParticles: {fileID: 2029190074822396746, guid: a0cd0cd57e2c94c4d9afcedb8dfd940e, type: 3}
 --- !u!114 &9148561841302428122
 MonoBehaviour:
   m_ObjectHideFlags: 0

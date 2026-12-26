@@ -10,7 +10,7 @@ public class PlayerStats
     public int points = 0;
 
     [Header("Health")]
-    public float maxHealth = 75f;
+    public float maxHealth = 75f; //75
 
     [Header("Knockback")]
     public float knockbackForce = 5f;
@@ -37,7 +37,7 @@ public class PlayerStats
 
         playerUpgrades.Add(cardData);
 
-        // 2. Modify the actual stat using a switch statement
+        // Modify the actual stat using a switch statement
         switch (cardData.upgradeType)
         {
             case UpgradeType.PunchDamage:

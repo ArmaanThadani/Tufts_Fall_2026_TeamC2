@@ -15,6 +15,8 @@ public class PlayerDeath : MonoBehaviour
 
     public int respawnDelay = 10;
 
+    [SerializeField] private GameObject playerRespawnParticles;
+
     private void Awake()
     {
         movement = GetComponent<PlayerMovement>();
@@ -61,6 +63,12 @@ public class PlayerDeath : MonoBehaviour
             FindFirstObjectByType<GameRoomSpawner>().spawnPoints[playerNumber - 1];
 
         transform.position = spawnPoint.position;
+
+        Instantiate(
+            playerRespawnParticles, 
+            spawnPoint.position,
+            Quaternion.identity
+        );
 
         hasDied = false;
 
