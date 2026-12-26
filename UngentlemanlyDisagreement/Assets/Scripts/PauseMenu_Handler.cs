@@ -10,6 +10,7 @@ public class PauseMenu_Handler : MonoBehaviour {
 
         public static bool GameisPaused = false;
         public GameObject pauseMenuUI;
+		public GameObject controlMenuUI;
         public AudioMixer mixer;
         public static float volumeLevel = 1.0f;
         private Slider sliderVolumeCtrl;
@@ -25,6 +26,7 @@ public class PauseMenu_Handler : MonoBehaviour {
 
         void Start(){
                 pauseMenuUI.SetActive(false);
+				controlMenuUI.SetActive(false);
                 GameisPaused = false;
         }
 
@@ -63,6 +65,15 @@ public class PauseMenu_Handler : MonoBehaviour {
                 Time.timeScale = 1f;
                 SceneManager.LoadScene("MainMenu");
                 // Please also reset all static variables here, for new games!
+        }
+
+		public void ControlMenuOpen(){
+			pauseMenuUI.SetActive(false);
+			controlMenuUI.SetActive(true);
+        }
+		public void ControlMenuClose(){
+			pauseMenuUI.SetActive(true);
+			controlMenuUI.SetActive(false);
         }
 
         public void QuitGame(){
