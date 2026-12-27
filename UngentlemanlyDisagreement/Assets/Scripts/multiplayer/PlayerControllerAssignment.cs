@@ -29,5 +29,8 @@ public class PlayerControllerAssignment : MonoBehaviour
         PlayerHealth health = GetComponent<PlayerHealth>();
         health.controllerSlot = controllerSlot;
         health.SetStats(playerNumber);
+
+        PlayerGear gear = GetComponent<PlayerGear>();
+        gear.SetPlayerNumber(playerNumber);
     }
 }

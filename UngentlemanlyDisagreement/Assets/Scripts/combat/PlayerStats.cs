@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 public class PlayerStats
 {
-    public int playerNumber;
+    public int playerNumber = -1;
 
     public int controllerSlot = -3;
 

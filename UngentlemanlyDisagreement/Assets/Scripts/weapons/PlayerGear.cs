@@ -53,9 +53,9 @@ public class PlayerGear : MonoBehaviour
     public int SelectedSlot => selectedSlot;
     public int SlotCount => gearSlots.Count;
 
-    public void SetControllerSlot(int slot)
+    public void SetPlayerNumber(int number)
     {
-        playerNumber = slot;
+        playerNumber = number;
     }
 
     private void Awake()

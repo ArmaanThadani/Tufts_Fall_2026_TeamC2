@@ -61,7 +61,6 @@ public class PennyfarthingRide : MonoBehaviour
         AudioClip bell,
         int slot)
     {
-        controllerSlot = slot;
         rider = player;
         riderMovement = movement;
         riderHealth = health;
@@ -127,6 +126,12 @@ public class PennyfarthingRide : MonoBehaviour
         MountRider();
         riding = true;
         RingBell();
+
+        for (int i = 0; i < 4; i++) {
+            if (PlayerStatsHandler.playerStats[i].playerNumber == slot) {
+                controllerSlot = PlayerStatsHandler.playerStats[i].controllerSlot;
+            }
+        }
     }
 
     private void MountRider()
@@ -183,7 +188,16 @@ public class PennyfarthingRide : MonoBehaviour
         }
 
         // Read input here, but apply Rigidbody movement in FixedUpdate.
-        steerInput = Input.GetAxisRaw("Horizontal_P" + controllerSlot);
+        if (controllerSlot == -1)
+        {
+            steerInput = Input.GetAxisRaw("Horizontal_WASD");
+        }
+        else if (controllerSlot == -2)
+        {
+            steerInput = Input.GetAxisRaw("Horizontal_ArrowKey");
+        } else {
+            steerInput = Input.GetAxisRaw("Horizontal_P" + controllerSlot);
+        }
 
         CheckNearbyPlayers();
         CheckRunOverPlayers();
@@ -250,12 +264,16 @@ public class PennyfarthingRide : MonoBehaviour
         foreach (Collider hit in hits)
         {
             PlayerHealth target = hit.GetComponentInParent<PlayerHealth>();
+            PlayerRagdoll ragdoll = hit.GetComponentInParent<PlayerRagdoll>();
 
             if (target == null || target == riderHealth ||
-                target.IsDead || hitPlayers.Contains(target))
+                target.IsDead || hitPlayers.Contains(target) 
+                || ragdoll.CanBeHit)
                 continue;
 
-            hitPlayers.Add(target);
+
+            //allows players to be hit multiple times by a bike
+            //hitPlayers.Add(target); 
             PlayImpactSound();
 
             Vector3 direction =
