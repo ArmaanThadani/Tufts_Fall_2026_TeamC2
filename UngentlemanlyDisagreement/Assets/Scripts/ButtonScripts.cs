@@ -17,6 +17,7 @@ public class ButtonScripts : MonoBehaviour
 
     public void ButtonPress_SceneChange(){
 		//SceneManager.LoadScene(nextScene);
+
 		StartCoroutine(PlaySound(soundFXskip, nextScene));
 	}
 
@@ -38,7 +39,7 @@ public class ButtonScripts : MonoBehaviour
 		if (GameObject.FindWithTag("MusicManager") != null){
 		GameObject.FindWithTag("MusicManager").GetComponent<AudioManager>().UpdateMusicTime();
 		}
-
+		
 		SceneManager.LoadScene(levelName);
 	}
 

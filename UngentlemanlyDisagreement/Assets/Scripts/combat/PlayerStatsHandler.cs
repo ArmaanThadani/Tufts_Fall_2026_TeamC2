@@ -38,4 +38,10 @@ public class PlayerStatsHandler : MonoBehaviour
         Debug.LogError("Invalid player number passed to PlayerStatsHandler!");
     
     }
+
+    //call after exiting back to main menu
+    public void ClearPlayerStats() {
+        Debug.Log("Clearing Player Stats...");
+        playerStats.Clear();
+    }
 }

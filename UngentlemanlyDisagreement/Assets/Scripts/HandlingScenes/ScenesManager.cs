@@ -14,24 +14,38 @@ public class ScenesManager : MonoBehaviour
 	public AudioSource soundFX3;
 	public AudioSource soundFX4;
 
+
+	public void GoMainMenu() {
+
+		Debug.Log("Going back to main menu...");
+		SceneManager.LoadScene("MainMenu");
+		FindFirstObjectByType<PlayerStatsHandler>().ClearPlayerStats();
+
+	}
 	public void UpgradeSceneGlobal()
 	{
 		FindFirstObjectByType<ScenesManager>().UpgradeScene();
 	}
 	public void NextLevel()
 	{
+
+
 		SceneManager.LoadScene(levels[levelCounter]);
 		levelCounter++;
 		Debug.Log("LevelCounter: " + levelCounter);
 	}
 
 	public void UpgradeScene()
-	{
-		if (levelCounter > 3) {
-			SceneManager.LoadScene("MainMenu");
+	{	
+		if (FindFirstObjectByType<GameHandler>().devTesting == true ||
+		    levelCounter > 3) 
+		{
+			GoMainMenu();
 			levelCounter = 0;
 			return;
 		}
+
+
 		SceneManager.LoadScene("UpgradeSelection");
 		Debug.Log("Loaded Upgrade Scene");
 	}
@@ -40,6 +54,7 @@ public class ScenesManager : MonoBehaviour
 	{
         	Debug.Log("MAIN MENU START BUTTON CLICKED!");
 
+		FindFirstObjectByType<GameHandler>().devTesting = false;
 		//StartCoroutine(PlaySound(soundFX1));
         
 		SceneManager.LoadScene("ControllerLobby");
@@ -122,6 +137,10 @@ public class ScenesManager : MonoBehaviour
 			soundFX.Play();
 
 		yield return new WaitForSeconds(0.3f);
+	}
+
+	public void SetDevTestFalse() {
+		FindFirstObjectByType<GameHandler>().devTesting = false;
 	}
 
 }
