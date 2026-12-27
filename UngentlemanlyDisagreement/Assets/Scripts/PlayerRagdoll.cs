@@ -319,7 +319,7 @@ public class PlayerRagdoll : MonoBehaviour
         return false;
     }
 
-    private void Recover()
+    public void Recover()
     {
         if (hipsBody != null)
         {

@@ -62,8 +62,6 @@ public class PlayerDeath : MonoBehaviour
         Transform spawnPoint = 
             FindFirstObjectByType<GameRoomSpawner>().spawnPoints[playerNumber - 1];
 
-        transform.position = spawnPoint.position;
-
         Instantiate(
             playerRespawnParticles, 
             spawnPoint.position,
@@ -75,6 +73,9 @@ public class PlayerDeath : MonoBehaviour
         movement.isDead = false;
         combat.isDead = false;
         health.Respawn();
+
+        //change position after health.Respawn as it alters position too.
+        transform.position = spawnPoint.position; 
 
         health.currentHealth = health.maxHealth;
     }

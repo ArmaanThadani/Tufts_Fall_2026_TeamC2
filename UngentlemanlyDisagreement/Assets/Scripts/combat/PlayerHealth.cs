@@ -22,6 +22,8 @@ public class PlayerHealth : MonoBehaviour
 
     private PlayerStats stats;
 
+    PlayerRagdoll ragdoll;
+
     private void Awake()
     {
         
@@ -40,6 +42,9 @@ public class PlayerHealth : MonoBehaviour
         {
             healthBarManager = FindFirstObjectByType<HealthBarManager>();
         }
+
+        if (ragdoll == null)
+            ragdoll = GetComponent<PlayerRagdoll>();
     }
 
     public void SetStats(int playerNumber)
@@ -56,7 +61,7 @@ public class PlayerHealth : MonoBehaviour
         if (IsDead || damage <= 0f)
             return;
 
-        PlayerRagdoll ragdoll = GetComponent<PlayerRagdoll>();
+        
 
         if (ragdoll != null && !ragdoll.CanBeHit)
             return;
@@ -148,5 +153,6 @@ public class PlayerHealth : MonoBehaviour
     public void Respawn() {
         IsDead = false;
         healthBarManager.ChangeHealthBar(stats.playerNumber, 1);
+        ragdoll.Recover();
     }
 }
