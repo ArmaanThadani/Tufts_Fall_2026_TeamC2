@@ -7387,8 +7387,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1.3376567, y: 2.023096, z: 9.722338}
+  m_Center: {x: 0.006752947, y: 0.51154554, z: -4.361169}
 --- !u!23 &2062009282
 MeshRenderer:
   m_ObjectHideFlags: 0
